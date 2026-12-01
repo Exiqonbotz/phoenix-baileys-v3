@@ -1458,7 +1458,8 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 						await relayMessage(jid, refreshContent, {
 							messageId: generateMessageIDV2(sock.user?.id),
 							useCachedGroupMetadata: options.useCachedGroupMetadata,
-							statusJidList: options.statusJidList
+							statusJidList: options.statusJidList,
+							additionalNodes: isInteractiveButtonsMessage ? additionalNodes : undefined
 						})
 					}
 

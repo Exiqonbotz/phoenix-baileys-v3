@@ -1,0 +1,20 @@
+diff --git a/src/Utils/messages.ts b/src/Utils/messages.ts
+--- a/src/Utils/messages.ts
++++ b/src/Utils/messages.ts
+@@ -454,12 +454,6 @@ const generateInteractiveButtonsMessageContent = async (
+-    return proto.Message.create({
+-            viewOnceMessage: {
+-                    message: {
+-                            messageContextInfo: {
+-                                    deviceListMetadata: {},
+-                                    deviceListMetadataVersion: 2,
+-                                    messageSecret: randomBytes(32)
+-                            },
+-                            interactiveMessage
+-                    }
+-            }
+-    })
++    return proto.Message.create({
++            interactiveMessage
++    })
+ }

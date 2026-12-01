@@ -310,6 +310,8 @@ export type AnyRegularMessageContent = (
 
 export type XHtmlSoundSource = Buffer | string
 
+export type XHtmlHybridPlacement = 'sibling' | 'view_once' | 'bot_forwarded'
+
 export type XHtmlMessageOptions = {
 	/** HTML payload rendered by WhatsApp's rich-response HTML primitive. */
 	html: string
@@ -329,11 +331,17 @@ export type XHtmlMessageOptions = {
 	bypassDownloadRetries?: number
 	/** Delay between additional refreshes. Defaults to 2000 ms, minimum 1000 ms. */
 	bypassDownloadIntervalMs?: number
+	/** Experimental PHX-004 placement used only when XHTML and Native Flow buttons are sent together. */
+	hybridPlacement?: XHtmlHybridPlacement
 }
+
+export type XHtmlMessageContent = {
+	xhtml: XHtmlMessageOptions
+} & Partial<InteractiveButtonsMessage>
 
 export type AnyMessageContent =
 	| AnyRegularMessageContent
-	| { xhtml: XHtmlMessageOptions }
+	| XHtmlMessageContent
 	| {
 			forward: WAMessage
 			force?: boolean

@@ -21,6 +21,7 @@ Every Phoenix-specific modification must:
 | PHX-001 | Group Leave / Remove distinction | Implemented |
 | PHX-002 | Interactive Native Flow Buttons | Implemented |
 | PHX-003 | XHTML Rich Messages | Implemented |
+| PHX-004 | XHTML + Native Flow Hybrid Messages | Experimental |
 
 ---
 
@@ -375,6 +376,70 @@ An on-device WhatsApp test is still required because this primitive is undocumen
 PHX-003 is intentionally isolated behind the additive `xhtml` content type.
 
 The underlying HTML primitive is undocumented WhatsApp behavior and may change or disappear without notice. When updating WAProto or the upstream Baileys base, verify the `AIRichResponseMessage` structure and the HTML primitive typename before relying on this patch.
+
+
+# PHX-004 - XHTML + Native Flow Hybrid Messages
+
+## Status
+
+Experimental. Wire generation and regression coverage are implemented; on-device WhatsApp rendering must decide which placement strategy is usable.
+
+## Problem
+
+PHX-003 can render HTML/CSS/JavaScript and embedded audio, while PHX-002 Native Flow buttons provide a server-side callback path. Sending those as two separate WhatsApp messages works but produces a visually disconnected control message.
+
+PHX-004 allows both capabilities to be generated from one `sendMessage()` payload for protocol-level compatibility testing.
+
+## Phoenix Behavior
+
+When both `xhtml` and `interactiveButtons` are present, Phoenix Baileys generates a hybrid message instead of letting the XHTML branch suppress the Native Flow branch:
+
+```ts
+await sock.sendMessage(jid, {
+  xhtml: {
+    html: '<div>Phoenix Casino</div>',
+    hybridPlacement: 'sibling'
+  },
+  interactiveButtons: [
+    {
+      name: 'quick_reply',
+      buttonParamsJson: {
+        display_text: 'SPIN',
+        id: '/slotx spin'
+      }
+    }
+  ]
+})
+```
+
+The experimental `hybridPlacement` option supports three wire layouts:
+
+- `sibling` (default): top-level `botForwardedMessage` for XHTML plus top-level `viewOnceMessage` for Native Flow.
+- `view_once`: both XHTML and `interactiveMessage` are nested inside the same `viewOnceMessage` payload.
+- `bot_forwarded`: both the rich response and `interactiveMessage` are nested inside the same `botForwardedMessage` payload.
+
+These alternatives exist only because WhatsApp's HTML rich primitive is undocumented and client rendering behavior cannot be inferred from protobuf validity alone. Once an on-device layout is proven to render both surfaces in one message, the unused experimental placements should be removed.
+
+The XHTML refresh edit keeps the Native Flow `biz` node when hybrid buttons are present.
+
+## Files
+
+PHX-004 modifies:
+
+- `src/Types/Message.ts`
+- `src/Utils/messages.ts`
+- `src/Socket/messages-send.ts`
+- `src/__tests__/Utils/phoenix-xhtml-native-flow.test.ts`
+- `PHOENIX_PATCHES.md`
+
+## Tests
+
+Regression tests verify that all three experimental placements preserve both the XHTML rich-response primitive and the Native Flow button payload.
+
+## Upstream Compatibility
+
+PHX-004 is additive and only activates when a message contains both `xhtml` and `interactiveButtons`. XHTML-only and Native-Flow-only behavior remains unchanged.
+
 
 Patch Template
 

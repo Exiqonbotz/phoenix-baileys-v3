@@ -1,0 +1,26 @@
+diff --git a/src/Utils/messages.ts b/src/Utils/messages.ts
+index a07ac52..b7d1d3e 100644
+--- a/src/Utils/messages.ts
++++ b/src/Utils/messages.ts
+@@ -451,16 +451,7 @@ const generateInteractiveButtonsMessageContent = async (
+ 		contextInfo: Object.keys(interactiveContextInfo).length ? interactiveContextInfo : undefined
+ 	})
+
+-	return proto.Message.create({
+-		viewOnceMessage: {
+-			message: {
+-				messageContextInfo: {
+-					deviceListMetadata: {},
+-					deviceListMetadataVersion: 2,
+-					messageSecret: randomBytes(32)
+-				},
+-				interactiveMessage
+-			}
+-		}
+-	})
++	return proto.Message.create({
++		interactiveMessage
++	})
+ }
+
+ const combineXHtmlAndInteractiveContent = (

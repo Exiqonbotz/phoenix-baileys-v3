@@ -14,6 +14,7 @@ import {
 import type {
 	AnyMediaMessageContent,
 	AnyMessageContent,
+	InteractiveButtonsMessage,
 	DownloadableMessage,
 	MessageContentGenerationOptions,
 	MessageGenerationOptions,
@@ -393,6 +394,145 @@ function hasOptionalProperty<T, K extends PropertyKey>(obj: T, key: K): obj is W
 	return typeof obj === 'object' && obj !== null && key in obj && (obj as any)[key] !== null
 }
 
+const generateInteractiveButtonsMessageContent = async (
+	message: InteractiveButtonsMessage,
+	options: MessageContentGenerationOptions
+): Promise<WAMessageContent> => {
+	const buttons = message.interactiveButtons.map(button => ({
+		name: button.name,
+		buttonParamsJson:
+			typeof button.buttonParamsJson === 'string'
+				? button.buttonParamsJson
+				: JSON.stringify(button.buttonParamsJson)
+	}))
+
+	let hasMediaAttachment =
+		typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : false
+	const headerContent: proto.Message.InteractiveMessage.IHeader = {
+		title: message.title || '',
+		subtitle: message.subtitle || '',
+		hasMediaAttachment
+	}
+
+	if (message.image) {
+		const { imageMessage } = await prepareWAMessageMedia({ image: message.image }, options)
+		headerContent.imageMessage = imageMessage
+		hasMediaAttachment =
+			typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : true
+		headerContent.hasMediaAttachment = hasMediaAttachment
+	} else if (message.video) {
+		const { videoMessage } = await prepareWAMessageMedia({ video: message.video }, options)
+		headerContent.videoMessage = videoMessage
+		hasMediaAttachment =
+			typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : true
+		headerContent.hasMediaAttachment = hasMediaAttachment
+	}
+
+	const interactiveContextInfo: proto.IContextInfo = {
+		...(message.contextInfo || {})
+	}
+	if (message.mentions?.length) {
+		interactiveContextInfo.mentionedJid = message.mentions
+	}
+	if (message.mentionAll) {
+		interactiveContextInfo.nonJidMentions = 1
+	}
+
+	const interactiveMessage = proto.Message.InteractiveMessage.create({
+		body: {
+			text: message.text || message.caption || ''
+		},
+		footer: message.footer ? { text: message.footer } : undefined,
+		header: headerContent,
+		nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
+			buttons,
+			messageParamsJson: ''
+		}),
+		contextInfo: Object.keys(interactiveContextInfo).length ? interactiveContextInfo : undefined
+	})
+
+	return proto.Message.create({
+		interactiveMessage
+	})
+}
+
+const combineXHtmlAndInteractiveContent = (
+	xhtmlContent: WAMessageContent,
+	interactiveContent: WAMessageContent,
+	placement: 'sibling' | 'view_once' | 'bot_forwarded' = 'sibling'
+): WAMessageContent => {
+	const interactiveInner =
+		interactiveContent.viewOnceMessage?.message ||
+		interactiveContent
+
+	const interactiveMessage = interactiveInner?.interactiveMessage
+
+	if (!interactiveMessage) {
+		throw new Boom(
+			'interactiveButtons could not be converted to a Native Flow message',
+			{ statusCode: 500 }
+		)
+	}
+
+	const xhtmlContext = xhtmlContent.messageContextInfo || {}
+	const interactiveContext = interactiveInner?.messageContextInfo || {}
+
+	const mergedMessageContextInfo = {
+		...interactiveContext,
+		...xhtmlContext,
+		botMetadata: {
+			...(interactiveContext.botMetadata || {}),
+			...(xhtmlContext.botMetadata || {})
+		}
+	}
+
+	if (placement === 'view_once') {
+		return proto.Message.create({
+			viewOnceMessage: {
+				message: {
+					messageContextInfo: mergedMessageContextInfo,
+					botForwardedMessage: xhtmlContent.botForwardedMessage,
+					interactiveMessage
+				}
+			}
+		})
+	}
+
+	if (placement === 'bot_forwarded') {
+		const botForwarded = xhtmlContent.botForwardedMessage
+
+		if (!botForwarded?.message) {
+			throw new Boom(
+				'xhtml content is missing botForwardedMessage',
+				{ statusCode: 500 }
+			)
+		}
+
+		return proto.Message.create({
+			messageContextInfo: xhtmlContext,
+			botForwardedMessage: {
+				...botForwarded,
+				message: {
+					...botForwarded.message,
+					messageContextInfo: interactiveContext,
+					interactiveMessage
+				}
+			}
+		})
+	}
+
+	return proto.Message.create({
+		viewOnceMessage: {
+			message: {
+				messageContextInfo: mergedMessageContextInfo,
+				botForwardedMessage: xhtmlContent.botForwardedMessage,
+				interactiveMessage
+			}
+		}
+	})
+}
+
+
 export const generateWAMessageContent = async (
 	message: AnyMessageContent,
 	options: MessageContentGenerationOptions
@@ -401,74 +541,18 @@ export const generateWAMessageContent = async (
 	const isXHtmlMessage = hasNonNullishProperty(message, 'xhtml')
 	const isInteractiveButtonsMessage = hasNonNullishProperty(message, 'interactiveButtons')
 
-	if (isXHtmlMessage) {
+	if (isXHtmlMessage && isInteractiveButtonsMessage) {
+		const xhtmlContent = await generateXHtmlMessageContent(message.xhtml)
+		const interactiveContent = await generateInteractiveButtonsMessageContent(message, options)
+		m = combineXHtmlAndInteractiveContent(
+			xhtmlContent,
+			interactiveContent,
+			message.xhtml.hybridPlacement || 'sibling'
+		)
+	} else if (isXHtmlMessage) {
 		m = await generateXHtmlMessageContent(message.xhtml)
 	} else if (isInteractiveButtonsMessage) {
-		const buttons = message.interactiveButtons.map(button => ({
-			name: button.name,
-			buttonParamsJson:
-				typeof button.buttonParamsJson === 'string'
-					? button.buttonParamsJson
-					: JSON.stringify(button.buttonParamsJson)
-		}))
-
-		let hasMediaAttachment =
-			typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : false
-		const headerContent: proto.Message.InteractiveMessage.IHeader = {
-			title: message.title || '',
-			subtitle: message.subtitle || '',
-			hasMediaAttachment
-		}
-
-		if (message.image) {
-			const { imageMessage } = await prepareWAMessageMedia({ image: message.image }, options)
-			headerContent.imageMessage = imageMessage
-			hasMediaAttachment =
-				typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : true
-			headerContent.hasMediaAttachment = hasMediaAttachment
-		} else if (message.video) {
-			const { videoMessage } = await prepareWAMessageMedia({ video: message.video }, options)
-			headerContent.videoMessage = videoMessage
-			hasMediaAttachment =
-				typeof message.hasMediaAttachment === 'boolean' ? message.hasMediaAttachment : true
-			headerContent.hasMediaAttachment = hasMediaAttachment
-		}
-
-		const interactiveContextInfo: proto.IContextInfo = {
-			...(message.contextInfo || {})
-		}
-		if (message.mentions?.length) {
-			interactiveContextInfo.mentionedJid = message.mentions
-		}
-		if (message.mentionAll) {
-			interactiveContextInfo.nonJidMentions = 1
-		}
-
-		const interactiveMessage = proto.Message.InteractiveMessage.create({
-			body: {
-				text: message.text || message.caption || ''
-			},
-			footer: message.footer ? { text: message.footer } : undefined,
-			header: headerContent,
-			nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
-				buttons,
-				messageParamsJson: ''
-			}),
-			contextInfo: Object.keys(interactiveContextInfo).length ? interactiveContextInfo : undefined
-		})
-
-		m = {
-			viewOnceMessage: {
-				message: {
-					messageContextInfo: {
-						deviceListMetadata: {},
-						deviceListMetadataVersion: 2,
-						messageSecret: randomBytes(32)
-					},
-					interactiveMessage
-				}
-			}
-		}
+		m = await generateInteractiveButtonsMessageContent(message, options)
 	} else if (hasNonNullishProperty(message, 'text')) {
 		const extContent = { text: message.text } as WATextMessage
 
