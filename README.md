@@ -7,7 +7,7 @@ The project follows upstream Baileys closely while maintaining a small set of do
 Current version:
 
 ```text
-3.0.0-beta.1
+3.0.0
 ```
 
 ## Goals

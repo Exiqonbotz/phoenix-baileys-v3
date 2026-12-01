@@ -4,6 +4,13 @@ All notable Phoenix-specific changes to Phoenix Baileys V3 are documented in thi
 
 Phoenix Baileys V3 follows upstream Baileys closely. Upstream changes are not duplicated here unless they directly affect a Phoenix patch or release.
 
+## 3.0.0 - 2026-12-01
+
+- Synchronize WhatsApp Web version defaults with Baileys 7.0.0 (`2.3000.1056491763`).
+- Fix media downloads using the placeholder host `a.whatsapp.net` when a valid direct path is available; add upstream regression tests.
+- Preserve Phoenix-specific message and event extensions, WAProto definitions and npm dependencies.
+- Restore upstream MIT copyright attribution alongside Phoenix attribution.
+
 ## 3.0.0-beta.1 - 2026-09-08
 
 Initial Phoenix Baileys V3 beta release.

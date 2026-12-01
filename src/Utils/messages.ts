@@ -522,10 +522,16 @@ const combineXHtmlAndInteractiveContent = (
 	}
 
 	return proto.Message.create({
+		messageContextInfo: xhtmlContext,
+		botForwardedMessage: xhtmlContent.botForwardedMessage,
 		viewOnceMessage: {
 			message: {
-				messageContextInfo: mergedMessageContextInfo,
-				botForwardedMessage: xhtmlContent.botForwardedMessage,
+				messageContextInfo: {
+					deviceListMetadata: {},
+					deviceListMetadataVersion: 2,
+					messageSecret: randomBytes(32),
+					...interactiveContext
+				},
 				interactiveMessage
 			}
 		}

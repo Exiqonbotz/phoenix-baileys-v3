@@ -40,8 +40,9 @@ describe('PHX-002 - Interactive Buttons', () => {
 		)
 
 		const interactive =
-			message.viewOnceMessage?.message?.interactiveMessage
+			message.interactiveMessage
 
+		expect(message.viewOnceMessage).toBeNull()
 		expect(interactive).toBeDefined()
 		expect(interactive?.body?.text).toBe('Phoenix Menu')
 		expect(interactive?.footer?.text).toBe('Vivere diu Phoenix')
@@ -104,7 +105,7 @@ describe('PHX-002 - Interactive Buttons', () => {
 		)
 
 		const interactive =
-			message.viewOnceMessage?.message?.interactiveMessage
+			message.interactiveMessage
 
 		expect(interactive?.contextInfo?.mentionedJid).toEqual([jid])
 	})

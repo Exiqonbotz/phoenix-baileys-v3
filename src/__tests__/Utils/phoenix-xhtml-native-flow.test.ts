@@ -23,6 +23,7 @@ describe('PHX-004 - XHTML + Native Flow hybrid messages', () => {
 		expect(message.botForwardedMessage?.message?.richResponseMessage).toBeDefined()
 
 		const interactive = message.viewOnceMessage?.message?.interactiveMessage
+		expect(message.viewOnceMessage?.message?.botForwardedMessage).toBeFalsy()
 		expect(interactive).toBeDefined()
 		expect(interactive?.nativeFlowMessage?.buttons).toHaveLength(1)
 		expect(interactive?.nativeFlowMessage?.buttons?.[0]?.name).toBe('quick_reply')
