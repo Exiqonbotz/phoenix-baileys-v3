@@ -761,77 +761,112 @@ export const makeSocket = (config: SocketConfig) => {
 		void end(new Boom(msg || 'Intentional Logout', { statusCode: DisconnectReason.loggedOut }))
 	}
 
-	const requestPairingCode = async (phoneNumber: string, customPairingCode?: string): Promise<string> => {
-		const pairingCode = customPairingCode ?? bytesToCrockford(randomBytes(5))
+const requestPairingCode = async (phoneNumber: string, customPairingCode?: string): Promise<string> => {
+	const pairingCode = customPairingCode ?? bytesToCrockford(randomBytes(5))
 
-		if (customPairingCode && customPairingCode?.length !== 8) {
-			throw new Error('Custom pairing code must be exactly 8 chars')
+	if (customPairingCode && customPairingCode.length !== 8) {
+		throw new Error('Custom pairing code must be exactly 8 chars')
+	}
+
+	const previous = {
+		me: authState.creds.me,
+		pairingCode: authState.creds.pairingCode
+	}
+
+	const me = {
+		id: jidEncode(phoneNumber, 's.whatsapp.net'),
+		name: '~'
+	}
+
+	authState.creds.pairingCode = pairingCode
+	authState.creds.me = me
+	ev.emit('creds.update', authState.creds)
+
+	try {
+		const response = await sendCompanionHello(me.id, pairingCode)
+
+		if (!response) {
+			throw new Boom('Timed out waiting for pairing code registration response', {
+				statusCode: DisconnectReason.timedOut
+			})
+		}
+	} catch (error) {
+		if (
+			authState.creds.pairingCode === pairingCode &&
+			authState.creds.me === me
+		) {
+			authState.creds.pairingCode = previous.pairingCode
+			authState.creds.me = previous.me
+			ev.emit('creds.update', authState.creds)
 		}
 
-		authState.creds.pairingCode = pairingCode
+		throw error
+	}
 
-		authState.creds.me = {
-			id: jidEncode(phoneNumber, 's.whatsapp.net'),
-			name: '~'
-		}
-		ev.emit('creds.update', authState.creds)
-		await sendNode({
-			tag: 'iq',
-			attrs: {
-				to: S_WHATSAPP_NET,
-				type: 'set',
-				id: generateMessageTag(),
-				xmlns: 'md'
-			},
-			content: [
-				{
-					tag: 'link_code_companion_reg',
-					attrs: {
-						jid: authState.creds.me.id,
-						stage: 'companion_hello',
+	return pairingCode
+}
 
-						should_show_push_notification: 'true'
+const sendCompanionHello = async (jid: string, pairingCode: string) =>
+	query({
+		tag: 'iq',
+		attrs: {
+			to: S_WHATSAPP_NET,
+			type: 'set',
+			id: generateMessageTag(),
+			xmlns: 'md'
+		},
+		content: [
+			{
+				tag: 'link_code_companion_reg',
+				attrs: {
+					jid,
+					stage: 'companion_hello',
+					should_show_push_notification: 'true'
+				},
+				content: [
+					{
+						tag: 'link_code_pairing_wrapped_companion_ephemeral_pub',
+						attrs: {},
+						content: await generatePairingKey(pairingCode)
 					},
-					content: [
-						{
-							tag: 'link_code_pairing_wrapped_companion_ephemeral_pub',
-							attrs: {},
-							content: await generatePairingKey()
-						},
-						{
-							tag: 'companion_server_auth_key_pub',
-							attrs: {},
-							content: authState.creds.noiseKey.public
-						},
-						{
-							tag: 'companion_platform_id',
-							attrs: {},
-							content: getCompanionPlatformId(browser)
-						},
-						{
-							tag: 'companion_platform_display',
-							attrs: {},
-							content: `${browser[1]} (${browser[0]})`
-						},
-						{
-							tag: 'link_code_pairing_nonce',
-							attrs: {},
-							content: '0'
-						}
-					]
-				}
-			]
-		})
-		return authState.creds.pairingCode
-	}
+					{
+						tag: 'companion_server_auth_key_pub',
+						attrs: {},
+						content: authState.creds.noiseKey.public
+					},
+					{
+						tag: 'companion_platform_id',
+						attrs: {},
+						content: getCompanionPlatformId(browser)
+					},
+					{
+						tag: 'companion_platform_display',
+						attrs: {},
+						content: `${browser[1]} (${browser[0]})`
+					},
+					{
+						tag: 'link_code_pairing_nonce',
+						attrs: {},
+						content: '0'
+					}
+				]
+			}
+		]
+	})
 
-	async function generatePairingKey() {
-		const salt = randomBytes(32)
-		const randomIv = randomBytes(16)
-		const key = await derivePairingCodeKey(authState.creds.pairingCode!, salt)
-		const ciphered = aesEncryptCTR(authState.creds.pairingEphemeralKeyPair.public, key, randomIv)
-		return Buffer.concat([salt, randomIv, ciphered])
-	}
+async function generatePairingKey(pairingCode: string) {
+	const salt = randomBytes(32)
+	const randomIv = randomBytes(16)
+	const key = await derivePairingCodeKey(pairingCode, salt)
+	const ciphered = aesEncryptCTR(
+		authState.creds.pairingEphemeralKeyPair.public,
+		key,
+		randomIv
+	)
+
+	return Buffer.concat([salt, randomIv, ciphered])
+}
+
 
 	const sendWAMBuffer = (wamBuffer: Buffer) => {
 		return query({
