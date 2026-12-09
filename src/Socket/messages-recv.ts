@@ -544,7 +544,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	}
 
 	const sendMessageAck = async (node: BinaryNode, errorCode?: number) => {
-		const stanza = buildAckStanza(node, errorCode, authState.creds.me!.id)
+		const stanza = buildAckStanza(node, errorCode, authState.creds.me?.id)
 		logger.debug({ recv: { tag: node.tag, attrs: node.attrs }, sent: stanza.attrs }, 'sent ack')
 		await sendNode(stanza)
 	}
@@ -1755,7 +1755,14 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 						}
 
 						acked = true
-						await sendReceipt(msg.key.remoteJid!, participant!, [msg.key.id!], type)
+						await sendReceipt(
+							msg.key.remoteJid!,
+							participant!,
+							[msg.key.id!],
+							type,
+							// PHX-FIX: statuses (incl. <status> stanzas) get a class="status" delivery receipt
+							node.tag === 'status' || isJidStatusBroadcast(msg.key.remoteJid!) ? 'status' : undefined
+						)
 
 						// send ack for history message
 						const isAnyHistoryMsg = getHistoryMsg(msg.message!)
@@ -1951,6 +1958,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	const offlineNodeProcessor = makeOfflineNodeProcessor(
 		new Map<MessageType, (node: BinaryNode) => Promise<void>>([
 			['message', handleMessage],
+			['status', handleMessage],
 			['call', handleCall],
 			['receipt', handleReceipt],
 			['notification', handleNotification]
@@ -1998,6 +2006,14 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	// recv a message
 	ws.on('CB:message', async (node: BinaryNode) => {
 		await processNode('message', node, 'processing message', handleMessage)
+	})
+
+	// PHX-FIX: WhatsApp delivers contacts' status updates as a <status> stanza shaped like a
+	// status@broadcast <message>. Until it is acked, the server stops delivering the offline
+	// backlog and every live message queued behind it (incl. the initial history sync and
+	// app-state keys from the phone right after pairing -> the phone then unlinks the device).
+	ws.on('CB:status', async (node: BinaryNode) => {
+		await processNode('status', node, 'processing status', handleMessage)
 	})
 
 	ws.on('CB:call', async (node: BinaryNode) => {

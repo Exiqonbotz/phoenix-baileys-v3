@@ -1,0 +1,184 @@
+diff -ruN a/src/Socket/messages-recv.ts b/src/Socket/messages-recv.ts
+--- a/src/Socket/messages-recv.ts	2026-12-09 18:43:01.000000000 +0100
++++ b/src/Socket/messages-recv.ts	2026-12-09 19:05:16.934087463 +0100
+@@ -544,7 +544,7 @@
+ 	}
+ 
+ 	const sendMessageAck = async (node: BinaryNode, errorCode?: number) => {
+-		const stanza = buildAckStanza(node, errorCode, authState.creds.me!.id)
++		const stanza = buildAckStanza(node, errorCode, authState.creds.me?.id)
+ 		logger.debug({ recv: { tag: node.tag, attrs: node.attrs }, sent: stanza.attrs }, 'sent ack')
+ 		await sendNode(stanza)
+ 	}
+@@ -1755,7 +1755,14 @@
+ 						}
+ 
+ 						acked = true
+-						await sendReceipt(msg.key.remoteJid!, participant!, [msg.key.id!], type)
++						await sendReceipt(
++							msg.key.remoteJid!,
++							participant!,
++							[msg.key.id!],
++							type,
++							// PHX-FIX: statuses (incl. <status> stanzas) get a class="status" delivery receipt
++							node.tag === 'status' || isJidStatusBroadcast(msg.key.remoteJid!) ? 'status' : undefined
++						)
+ 
+ 						// send ack for history message
+ 						const isAnyHistoryMsg = getHistoryMsg(msg.message!)
+@@ -1951,6 +1958,7 @@
+ 	const offlineNodeProcessor = makeOfflineNodeProcessor(
+ 		new Map<MessageType, (node: BinaryNode) => Promise<void>>([
+ 			['message', handleMessage],
++			['status', handleMessage],
+ 			['call', handleCall],
+ 			['receipt', handleReceipt],
+ 			['notification', handleNotification]
+@@ -2000,6 +2008,14 @@
+ 		await processNode('message', node, 'processing message', handleMessage)
+ 	})
+ 
++	// PHX-FIX: WhatsApp delivers contacts' status updates as a <status> stanza shaped like a
++	// status@broadcast <message>. Until it is acked, the server stops delivering the offline
++	// backlog and every live message queued behind it (incl. the initial history sync and
++	// app-state keys from the phone right after pairing -> the phone then unlinks the device).
++	ws.on('CB:status', async (node: BinaryNode) => {
++		await processNode('status', node, 'processing status', handleMessage)
++	})
++
+ 	ws.on('CB:call', async (node: BinaryNode) => {
+ 		await processNode('call', node, 'handling call', handleCall)
+ 	})
+diff -ruN a/src/Socket/messages-send.ts b/src/Socket/messages-send.ts
+--- a/src/Socket/messages-send.ts	2026-12-09 18:43:01.000000000 +0100
++++ b/src/Socket/messages-send.ts	2026-12-09 19:05:16.932648266 +0100
+@@ -167,7 +167,9 @@
+ 		jid: string,
+ 		participant: string | undefined,
+ 		messageIds: string[],
+-		type: MessageReceiptType
++		type: MessageReceiptType,
++		/** PHX-FIX: `class` attribute, WA Web sends `status` on delivery receipts for statuses */
++		receiptClass?: 'status'
+ 	) => {
+ 		if (!messageIds || messageIds.length === 0) {
+ 			throw new Boom('missing ids in receipt')
+@@ -179,6 +181,9 @@
+ 				id: messageIds[0]!
+ 			}
+ 		}
++		if (receiptClass) {
++			node.attrs.class = receiptClass
++		}
+ 		const isReadReceipt = type === 'read' || type === 'read-self'
+ 		if (isReadReceipt) {
+ 			node.attrs.t = unixTimestampSeconds().toString()
+diff -ruN a/src/Socket/socket.ts b/src/Socket/socket.ts
+--- a/src/Socket/socket.ts	2026-12-09 18:43:01.000000000 +0100
++++ b/src/Socket/socket.ts	2026-12-09 19:05:16.934985072 +0100
+@@ -585,11 +585,63 @@
+ 		}
+ 	}
+ 
++	// PHX-FIX: the server delivers the offline catch-up one batch per offline_batch request and
++	// holds the rest (live stanzas included) until asked again. Keep asking until <offline/> arrives.
++	let offlineCatchUpActive = false
++	let offlineStanzasSinceRequest = 0
++	let offlineBatchTimer: NodeJS.Timeout | undefined
++
++	const stopOfflineCatchUp = () => {
++		offlineCatchUpActive = false
++		offlineStanzasSinceRequest = 0
++		clearTimeout(offlineBatchTimer)
++		offlineBatchTimer = undefined
++	}
++
++	const requestOfflineBatch = async (): Promise<void> => {
++		offlineStanzasSinceRequest = 0
++		try {
++			await sendNode({
++				tag: 'ib',
++				attrs: {},
++				content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
++			})
++		} catch (error) {
++			logger.warn({ error }, 'failed to request offline batch')
++			if (offlineCatchUpActive && !closed && ws.isOpen) {
++				clearTimeout(offlineBatchTimer)
++				offlineBatchTimer = setTimeout(() => {
++					offlineBatchTimer = undefined
++					if (offlineCatchUpActive && !closed) void requestOfflineBatch()
++				}, 1000)
++			}
++		}
++	}
++
++	const noteOfflineStanza = (frame: BinaryNode) => {
++		if (!offlineCatchUpActive || frame.attrs?.offline === undefined) {
++			return
++		}
++
++		offlineStanzasSinceRequest += 1
++		clearTimeout(offlineBatchTimer)
++		offlineBatchTimer = setTimeout(() => {
++			offlineBatchTimer = undefined
++			if (closed || !offlineCatchUpActive || !offlineStanzasSinceRequest) return
++			logger.debug({ received: offlineStanzasSinceRequest }, 'requesting next offline batch')
++			void requestOfflineBatch()
++		}, 100)
++	}
++
+ 	const onMessageReceived = async (data: Buffer) => {
+ 		await noise.decodeFrame(data, frame => {
+ 			// reset ping timeout
+ 			lastDateRecv = new Date()
+ 
++			if (!(frame instanceof Uint8Array)) {
++				noteOfflineStanza(frame)
++			}
++
+ 			let anyTriggered = false
+ 
+ 			anyTriggered = ws.emit('frame', frame)
+@@ -635,6 +687,7 @@
+ 
+ 		clearInterval(keepAliveReq)
+ 		clearTimeout(qrTimer)
++		stopOfflineCatchUp()
+ 
+ 		ws.removeAllListeners('close')
+ 		ws.removeAllListeners('open')
+@@ -1040,11 +1093,9 @@
+ 
+ 	ws.on('CB:ib,,offline_preview', async (node: BinaryNode) => {
+ 		logger.info('offline preview received', JSON.stringify(node))
+-		await sendNode({
+-			tag: 'ib',
+-			attrs: {},
+-			content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
+-		})
++		stopOfflineCatchUp()
++		offlineCatchUpActive = true
++		await requestOfflineBatch()
+ 	})
+ 
+ 	ws.on('CB:ib,,edge_routing', (node: BinaryNode) => {
+@@ -1070,6 +1121,7 @@
+ 
+ 	// called when all offline notifs are handled
+ 	ws.on('CB:ib,,offline', (node: BinaryNode) => {
++		stopOfflineCatchUp()
+ 		const child = getBinaryNodeChild(node, 'offline')
+ 		const offlineNotifs = +(child?.attrs.count || 0)
+ 
+diff -ruN a/src/Utils/offline-node-processor.ts b/src/Utils/offline-node-processor.ts
+--- a/src/Utils/offline-node-processor.ts	2026-12-09 18:43:01.000000000 +0100
++++ b/src/Utils/offline-node-processor.ts	2026-12-09 19:05:16.932019121 +0100
+@@ -1,6 +1,6 @@
+ import type { BinaryNode } from '../WABinary'
+ 
+-export type MessageType = 'message' | 'call' | 'receipt' | 'notification'
++export type MessageType = 'message' | 'status' | 'call' | 'receipt' | 'notification'
+ 
+ type OfflineNode = {
+ 	type: MessageType

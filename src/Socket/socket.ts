@@ -390,6 +390,8 @@ export const makeSocket = (config: SocketConfig) => {
 	let epoch = 1
 	let keepAliveReq: NodeJS.Timeout
 	let qrTimer: NodeJS.Timeout
+	/** PHX-FIX: re-renders the QR on screen with the current adv secret (companion_reg_refresh) */
+	let refreshPairingQR: (() => void) | undefined
 	let closed = false
 
 	const socketEndHandlers: Array<(error: Error | undefined) => void | Promise<void>> = []
@@ -585,10 +587,62 @@ export const makeSocket = (config: SocketConfig) => {
 		}
 	}
 
+	// PHX-FIX: the server delivers the offline catch-up one batch per offline_batch request and
+	// holds the rest (live stanzas included) until asked again. Keep asking until <offline/> arrives.
+	let offlineCatchUpActive = false
+	let offlineStanzasSinceRequest = 0
+	let offlineBatchTimer: NodeJS.Timeout | undefined
+
+	const stopOfflineCatchUp = () => {
+		offlineCatchUpActive = false
+		offlineStanzasSinceRequest = 0
+		clearTimeout(offlineBatchTimer)
+		offlineBatchTimer = undefined
+	}
+
+	const requestOfflineBatch = async (): Promise<void> => {
+		offlineStanzasSinceRequest = 0
+		try {
+			await sendNode({
+				tag: 'ib',
+				attrs: {},
+				content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
+			})
+		} catch (error) {
+			logger.warn({ error }, 'failed to request offline batch')
+			if (offlineCatchUpActive && !closed && ws.isOpen) {
+				clearTimeout(offlineBatchTimer)
+				offlineBatchTimer = setTimeout(() => {
+					offlineBatchTimer = undefined
+					if (offlineCatchUpActive && !closed) void requestOfflineBatch()
+				}, 1000)
+			}
+		}
+	}
+
+	const noteOfflineStanza = (frame: BinaryNode) => {
+		if (!offlineCatchUpActive || frame.attrs?.offline === undefined) {
+			return
+		}
+
+		offlineStanzasSinceRequest += 1
+		clearTimeout(offlineBatchTimer)
+		offlineBatchTimer = setTimeout(() => {
+			offlineBatchTimer = undefined
+			if (closed || !offlineCatchUpActive || !offlineStanzasSinceRequest) return
+			logger.debug({ received: offlineStanzasSinceRequest }, 'requesting next offline batch')
+			void requestOfflineBatch()
+		}, 100)
+	}
+
 	const onMessageReceived = async (data: Buffer) => {
 		await noise.decodeFrame(data, frame => {
 			// reset ping timeout
 			lastDateRecv = new Date()
+
+			if (!(frame instanceof Uint8Array)) {
+				noteOfflineStanza(frame)
+			}
 
 			let anyTriggered = false
 
@@ -635,6 +689,9 @@ export const makeSocket = (config: SocketConfig) => {
 
 		clearInterval(keepAliveReq)
 		clearTimeout(qrTimer)
+		// the QR on screen belonged to this connection; the next one gets its own from pair-device
+		refreshPairingQR = undefined
+		stopOfflineCatchUp()
 
 		ws.removeAllListeners('close')
 		ws.removeAllListeners('open')
@@ -919,7 +976,18 @@ async function generatePairingKey(pairingCode: string) {
 		const refNodes = getBinaryNodeChildren(pairDeviceNode, 'ref')
 		const noiseKeyB64 = Buffer.from(creds.noiseKey.public).toString('base64')
 		const identityKeyB64 = Buffer.from(creds.signedIdentityKey.public).toString('base64')
-		const advB64 = creds.advSecretKey
+		let currentRef: string | undefined
+		// PHX-FIX: the adv secret is read per render: companion_reg_refresh rotates it while a QR is shown
+		const renderQR = (ref: string) => {
+			const qr = buildPairingQRData(ref, noiseKeyB64, identityKeyB64, creds.advSecretKey, browser)
+			ev.emit('connection.update', { qr })
+		}
+
+		refreshPairingQR = () => {
+			if (currentRef && ws.isOpen) {
+				renderQR(currentRef)
+			}
+		}
 
 		let qrMs = qrTimeout || 60_000 // time to let a QR live
 		const genPairQR = () => {
@@ -933,16 +1001,35 @@ async function generatePairingKey(pairingCode: string) {
 				return
 			}
 
-			const ref = (refNode.content as Buffer).toString('utf-8')
-			const qr = buildPairingQRData(ref, noiseKeyB64, identityKeyB64, advB64, browser)
-
-			ev.emit('connection.update', { qr })
+			currentRef = (refNode.content as Buffer).toString('utf-8')
+			renderQR(currentRef)
 
 			qrTimer = setTimeout(genPairQR, qrMs)
 			qrMs = qrTimeout || 20_000 // shorter subsequent qrs
 		}
 
 		genPairQR()
+	})
+	// PHX-FIX: The server retires the registration material of an unpaired companion. WA Web
+	// (WAWebHandleCompanionReqRefreshNotification) accepts it with a companion_reg_refresh or
+	// pair-device-rotate-qr child, generates a new adv secret and re-renders the QR from it.
+	// Without this, a QR shown after the refresh carries a stale secret and the phone refuses it.
+	ws.on('CB:notification,type:companion_reg_refresh', (node: BinaryNode) => {
+		if (!getBinaryNodeChild(node, 'companion_reg_refresh') && !getBinaryNodeChild(node, 'pair-device-rotate-qr')) {
+			logger.warn({ attrs: node.attrs }, 'companion_reg_refresh without an expected child, ignoring')
+			return
+		}
+
+		// a paired session, or a pending pairing-code link, is verified against the current secret
+		if (creds.me) {
+			logger.debug('ignoring companion_reg_refresh: pairing already completed or in progress')
+			return
+		}
+
+		creds.advSecretKey = randomBytes(32).toString('base64')
+		ev.emit('creds.update', { advSecretKey: creds.advSecretKey })
+		logger.info('rotated adv secret on companion_reg_refresh')
+		refreshPairingQR?.()
 	})
 	// device paired for the first time
 	// if device pairs successfully, the server asks to restart the connection
@@ -1040,11 +1127,9 @@ async function generatePairingKey(pairingCode: string) {
 
 	ws.on('CB:ib,,offline_preview', async (node: BinaryNode) => {
 		logger.info('offline preview received', JSON.stringify(node))
-		await sendNode({
-			tag: 'ib',
-			attrs: {},
-			content: [{ tag: 'offline_batch', attrs: { count: '100' } }]
-		})
+		stopOfflineCatchUp()
+		offlineCatchUpActive = true
+		await requestOfflineBatch()
 	})
 
 	ws.on('CB:ib,,edge_routing', (node: BinaryNode) => {
@@ -1070,6 +1155,7 @@ async function generatePairingKey(pairingCode: string) {
 
 	// called when all offline notifs are handled
 	ws.on('CB:ib,,offline', (node: BinaryNode) => {
+		stopOfflineCatchUp()
 		const child = getBinaryNodeChild(node, 'offline')
 		const offlineNotifs = +(child?.attrs.count || 0)
 
