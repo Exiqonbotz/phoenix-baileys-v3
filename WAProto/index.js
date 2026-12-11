@@ -6292,12 +6292,19 @@ export const proto = $root.proto = (() => {
         }
 
         AIRichResponseUnifiedResponse.prototype.data = null;
+        AIRichResponseUnifiedResponse.prototype.gzipData = null;
 
         let $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_data", {
             get: $util.oneOfGetter($oneOfFields = ["data"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_gzipData", {
+            get: $util.oneOfGetter($oneOfFields = ["gzipData"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -6314,6 +6321,8 @@ export const proto = $root.proto = (() => {
                 throw Error("max depth exceeded");
             if (m.data != null && Object.hasOwnProperty.call(m, "data"))
                 w.uint32(10).bytes(m.data);
+            if (m.gzipData != null && Object.hasOwnProperty.call(m, "gzipData"))
+                w.uint32(18).bytes(m.gzipData);
             return w;
         };
 
@@ -6342,6 +6351,10 @@ export const proto = $root.proto = (() => {
                 switch (t >>> 3) {
                 case 1: {
                         m.data = r.bytes();
+                        break;
+                    }
+                case 2: {
+                        m.gzipData = r.bytes();
                         break;
                     }
                 default:
@@ -6373,6 +6386,12 @@ export const proto = $root.proto = (() => {
                 else if (d.data.length >= 0)
                     m.data = d.data;
             }
+            if (d.gzipData != null) {
+                if (typeof d.gzipData === "string")
+                    $util.base64.decode(d.gzipData, m.gzipData = $util.newBuffer($util.base64.length(d.gzipData)), 0);
+                else if (d.gzipData.length >= 0)
+                    m.gzipData = d.gzipData;
+            }
             return m;
         };
 
@@ -6388,6 +6407,11 @@ export const proto = $root.proto = (() => {
                 d.data = o.bytes === String ? $util.base64.encode(m.data, 0, m.data.length) : o.bytes === Array ? Array.prototype.slice.call(m.data) : m.data;
                 if (o.oneofs)
                     d._data = "data";
+            }
+            if (m.gzipData != null && Object.hasOwnProperty.call(m, "gzipData")) {
+                d.gzipData = o.bytes === String ? $util.base64.encode(m.gzipData, 0, m.gzipData.length) : o.bytes === Array ? Array.prototype.slice.call(m.gzipData) : m.gzipData;
+                if (o.oneofs)
+                    d._gzipData = "gzipData";
             }
             return d;
         };
@@ -6821,6 +6845,10 @@ export const proto = $root.proto = (() => {
                 case 3:
                     m.type = 3;
                     break;
+                case "PRIVATE_SEARCH_CHAT":
+                case 4:
+                    m.type = 4;
+                    break;
                 }
                 if (d.sourceChatJid != null) {
                     m.sourceChatJid = String(d.sourceChatJid);
@@ -6866,6 +6894,7 @@ export const proto = $root.proto = (() => {
                 values[valuesById[1] = "DEFAULT"] = 1;
                 values[valuesById[2] = "INCOGNITO"] = 2;
                 values[valuesById[3] = "SIDE_CHAT"] = 3;
+                values[valuesById[4] = "PRIVATE_SEARCH_CHAT"] = 4;
                 return values;
             })();
 
@@ -7009,6 +7038,7 @@ export const proto = $root.proto = (() => {
         Account.prototype.username = null;
         Account.prototype.countryCode = null;
         Account.prototype.isUsernameDeleted = null;
+        Account.prototype.pnLearnState = null;
 
         let $oneOfFields;
 
@@ -7036,6 +7066,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Account.prototype, "_pnLearnState", {
+            get: $util.oneOfGetter($oneOfFields = ["pnLearnState"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Account.create = function create(properties) {
             return new Account(properties);
         };
@@ -7055,6 +7091,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(26).string(m.countryCode);
             if (m.isUsernameDeleted != null && Object.hasOwnProperty.call(m, "isUsernameDeleted"))
                 w.uint32(32).bool(m.isUsernameDeleted);
+            if (m.pnLearnState != null && Object.hasOwnProperty.call(m, "pnLearnState"))
+                w.uint32(48).int32(m.pnLearnState);
             return w;
         };
 
@@ -7097,6 +7135,10 @@ export const proto = $root.proto = (() => {
                         m.isUsernameDeleted = r.bool();
                         break;
                     }
+                case 6: {
+                        m.pnLearnState = r.int32();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -7132,6 +7174,26 @@ export const proto = $root.proto = (() => {
             if (d.isUsernameDeleted != null) {
                 m.isUsernameDeleted = Boolean(d.isUsernameDeleted);
             }
+            switch (d.pnLearnState) {
+            default:
+                if (typeof d.pnLearnState === "number") {
+                    m.pnLearnState = d.pnLearnState;
+                    break;
+                }
+                break;
+            case "UNSET":
+            case 0:
+                m.pnLearnState = 0;
+                break;
+            case "SHARED":
+            case 1:
+                m.pnLearnState = 1;
+                break;
+            case "HIDDEN":
+            case 2:
+                m.pnLearnState = 2;
+                break;
+            }
             return m;
         };
 
@@ -7163,6 +7225,11 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._isUsernameDeleted = "isUsernameDeleted";
             }
+            if (m.pnLearnState != null && Object.hasOwnProperty.call(m, "pnLearnState")) {
+                d.pnLearnState = o.enums === String ? $root.proto.Account.PnLearnState[m.pnLearnState] === undefined ? m.pnLearnState : $root.proto.Account.PnLearnState[m.pnLearnState] : m.pnLearnState;
+                if (o.oneofs)
+                    d._pnLearnState = "pnLearnState";
+            }
             return d;
         };
 
@@ -7176,6 +7243,14 @@ export const proto = $root.proto = (() => {
             }
             return typeUrlPrefix + "/proto.Account";
         };
+
+        Account.PnLearnState = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNSET"] = 0;
+            values[valuesById[1] = "SHARED"] = 1;
+            values[valuesById[2] = "HIDDEN"] = 2;
+            return values;
+        })();
 
         return Account;
     })();
@@ -8074,6 +8149,7 @@ export const proto = $root.proto = (() => {
         BizAccountLinkInfo.prototype.issueTime = null;
         BizAccountLinkInfo.prototype.hostStorage = null;
         BizAccountLinkInfo.prototype.accountType = null;
+        BizAccountLinkInfo.prototype.whatsappAcctEmail = null;
 
         let $oneOfFields;
 
@@ -8107,6 +8183,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BizAccountLinkInfo.prototype, "_whatsappAcctEmail", {
+            get: $util.oneOfGetter($oneOfFields = ["whatsappAcctEmail"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         BizAccountLinkInfo.create = function create(properties) {
             return new BizAccountLinkInfo(properties);
         };
@@ -8128,6 +8210,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(32).int32(m.hostStorage);
             if (m.accountType != null && Object.hasOwnProperty.call(m, "accountType"))
                 w.uint32(40).int32(m.accountType);
+            if (m.whatsappAcctEmail != null && Object.hasOwnProperty.call(m, "whatsappAcctEmail"))
+                w.uint32(50).string(m.whatsappAcctEmail);
             return w;
         };
 
@@ -8172,6 +8256,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 5: {
                         m.accountType = r.int32();
+                        break;
+                    }
+                case 6: {
+                        m.whatsappAcctEmail = r.string();
                         break;
                     }
                 default:
@@ -8248,6 +8336,9 @@ export const proto = $root.proto = (() => {
                 m.accountType = 0;
                 break;
             }
+            if (d.whatsappAcctEmail != null) {
+                m.whatsappAcctEmail = String(d.whatsappAcctEmail);
+            }
             return m;
         };
 
@@ -8293,6 +8384,11 @@ export const proto = $root.proto = (() => {
                 d.accountType = o.enums === String ? $root.proto.BizAccountLinkInfo.AccountType[m.accountType] === undefined ? m.accountType : $root.proto.BizAccountLinkInfo.AccountType[m.accountType] : m.accountType;
                 if (o.oneofs)
                     d._accountType = "accountType";
+            }
+            if (m.whatsappAcctEmail != null && Object.hasOwnProperty.call(m, "whatsappAcctEmail")) {
+                d.whatsappAcctEmail = m.whatsappAcctEmail;
+                if (o.oneofs)
+                    d._whatsappAcctEmail = "whatsappAcctEmail";
             }
             return d;
         };
@@ -9675,6 +9771,110 @@ export const proto = $root.proto = (() => {
                     case 71:
                         m.capabilities[i] = 71;
                         break;
+                    case "HATCH_NOTIFICATION_METADATA_EVENT_ENABLED":
+                    case 72:
+                        m.capabilities[i] = 72;
+                        break;
+                    case "AI_SUGGESTED_REPLIES_ENABLED":
+                    case 73:
+                        m.capabilities[i] = 73;
+                        break;
+                    case "RICH_RESPONSE_IN_APP_SURVEY_BLOKS":
+                    case 74:
+                        m.capabilities[i] = 74;
+                        break;
+                    case "RICH_RESPONSE_IMAGE_SOURCE_ATTRIBUTION":
+                    case 75:
+                        m.capabilities[i] = 75;
+                        break;
+                    case "HATCH_CONNECTOR_ACTION_CARD_ENABLED":
+                    case 76:
+                        m.capabilities[i] = 76;
+                        break;
+                    case "HATCH_SECURE_CREDENTIAL_CARD_ENABLED":
+                    case 77:
+                        m.capabilities[i] = 77;
+                        break;
+                    case "HATCH_BROWSER_TASK_CARD_ENABLED":
+                    case 78:
+                        m.capabilities[i] = 78;
+                        break;
+                    case "HATCH_ARTIFACT_CARD_ENABLED":
+                    case 79:
+                        m.capabilities[i] = 79;
+                        break;
+                    case "AI_STUDY_CENTER_ENABLED":
+                    case 80:
+                        m.capabilities[i] = 80;
+                        break;
+                    case "AI_MUSE_JARVIS_SCHEMA_ENABLED":
+                    case 81:
+                        m.capabilities[i] = 81;
+                        break;
+                    case "AI_STUDY_QUIZ_ENABLED":
+                    case 82:
+                        m.capabilities[i] = 82;
+                        break;
+                    case "HATCH_CVM_ENABLED":
+                    case 83:
+                        m.capabilities[i] = 83;
+                        break;
+                    case "RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED":
+                    case 84:
+                        m.capabilities[i] = 84;
+                        break;
+                    case "AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED":
+                    case 85:
+                        m.capabilities[i] = 85;
+                        break;
+                    case "AI_INTERJECTIONS_ENABLED":
+                    case 86:
+                        m.capabilities[i] = 86;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ENABLED":
+                    case 87:
+                        m.capabilities[i] = 87;
+                        break;
+                    case "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED":
+                    case 88:
+                        m.capabilities[i] = 88;
+                        break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH":
+                    case 89:
+                        m.capabilities[i] = 89;
+                        break;
+                    case "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED":
+                    case 90:
+                        m.capabilities[i] = 90;
+                        break;
+                    case "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED":
+                    case 91:
+                        m.capabilities[i] = 91;
+                        break;
+                    case "HATCH_DEVICE_NODE_HOST":
+                    case 92:
+                        m.capabilities[i] = 92;
+                        break;
+                    case "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED":
+                    case 93:
+                        m.capabilities[i] = 93;
+                        break;
+                    case "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED":
+                    case 94:
+                        m.capabilities[i] = 94;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED":
+                    case 95:
+                        m.capabilities[i] = 95;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED":
+                    case 96:
+                        m.capabilities[i] = 96;
+                        break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        m.capabilities[i] = 97;
+                        break;
                     }
                 }
             }
@@ -9786,6 +9986,32 @@ export const proto = $root.proto = (() => {
             values[valuesById[69] = "AI_RICH_RESPONSE_REMINDERS_ENABLED"] = 69;
             values[valuesById[70] = "AI_STOP_GENERATION_ENABLED"] = 70;
             values[valuesById[71] = "AI_RICH_RESPONSE_3P_LINKING_CARD_ENABLED"] = 71;
+            values[valuesById[72] = "HATCH_NOTIFICATION_METADATA_EVENT_ENABLED"] = 72;
+            values[valuesById[73] = "AI_SUGGESTED_REPLIES_ENABLED"] = 73;
+            values[valuesById[74] = "RICH_RESPONSE_IN_APP_SURVEY_BLOKS"] = 74;
+            values[valuesById[75] = "RICH_RESPONSE_IMAGE_SOURCE_ATTRIBUTION"] = 75;
+            values[valuesById[76] = "HATCH_CONNECTOR_ACTION_CARD_ENABLED"] = 76;
+            values[valuesById[77] = "HATCH_SECURE_CREDENTIAL_CARD_ENABLED"] = 77;
+            values[valuesById[78] = "HATCH_BROWSER_TASK_CARD_ENABLED"] = 78;
+            values[valuesById[79] = "HATCH_ARTIFACT_CARD_ENABLED"] = 79;
+            values[valuesById[80] = "AI_STUDY_CENTER_ENABLED"] = 80;
+            values[valuesById[81] = "AI_MUSE_JARVIS_SCHEMA_ENABLED"] = 81;
+            values[valuesById[82] = "AI_STUDY_QUIZ_ENABLED"] = 82;
+            values[valuesById[83] = "HATCH_CVM_ENABLED"] = 83;
+            values[valuesById[84] = "RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED"] = 84;
+            values[valuesById[85] = "AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED"] = 85;
+            values[valuesById[86] = "AI_INTERJECTIONS_ENABLED"] = 86;
+            values[valuesById[87] = "AI_RICH_RESPONSE_READ_ALOUD_ENABLED"] = 87;
+            values[valuesById[88] = "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED"] = 88;
+            values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
+            values[valuesById[90] = "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED"] = 90;
+            values[valuesById[91] = "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED"] = 91;
+            values[valuesById[92] = "HATCH_DEVICE_NODE_HOST"] = 92;
+            values[valuesById[93] = "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED"] = 93;
+            values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
+            values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
+            values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
             return values;
         })();
 
@@ -12607,6 +12833,156 @@ export const proto = $root.proto = (() => {
         return BotInfrastructureDiagnostics;
     })();
 
+    proto.BotInterjectionMetadata = (function() {
+
+        function BotInterjectionMetadata(p) {
+            this.foldedPromptMessageIds = [];
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        BotInterjectionMetadata.prototype.targetPromptMessageId = null;
+        BotInterjectionMetadata.prototype.foldedPromptMessageIds = $util.emptyArray;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotInterjectionMetadata.prototype, "_targetPromptMessageId", {
+            get: $util.oneOfGetter($oneOfFields = ["targetPromptMessageId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        BotInterjectionMetadata.create = function create(properties) {
+            return new BotInterjectionMetadata(properties);
+        };
+
+        BotInterjectionMetadata.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.targetPromptMessageId != null && Object.hasOwnProperty.call(m, "targetPromptMessageId"))
+                w.uint32(10).string(m.targetPromptMessageId);
+            if (m.foldedPromptMessageIds != null && m.foldedPromptMessageIds.length) {
+                for (var i = 0; i < m.foldedPromptMessageIds.length; ++i)
+                    w.uint32(18).string(m.foldedPromptMessageIds[i]);
+            }
+            return w;
+        };
+
+        BotInterjectionMetadata.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.BotInterjectionMetadata();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.targetPromptMessageId = r.string();
+                        break;
+                    }
+                case 2: {
+                        if (!(m.foldedPromptMessageIds && m.foldedPromptMessageIds.length))
+                            m.foldedPromptMessageIds = [];
+                        m.foldedPromptMessageIds.push(r.string());
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        BotInterjectionMetadata.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.BotInterjectionMetadata)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.BotInterjectionMetadata: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.BotInterjectionMetadata();
+            if (d.targetPromptMessageId != null) {
+                m.targetPromptMessageId = String(d.targetPromptMessageId);
+            }
+            if (d.foldedPromptMessageIds) {
+                if (!Array.isArray(d.foldedPromptMessageIds))
+                    throw TypeError(".proto.BotInterjectionMetadata.foldedPromptMessageIds: array expected");
+                m.foldedPromptMessageIds = [];
+                for (var i = 0; i < d.foldedPromptMessageIds.length; ++i) {
+                    m.foldedPromptMessageIds[i] = String(d.foldedPromptMessageIds[i]);
+                }
+            }
+            return m;
+        };
+
+        BotInterjectionMetadata.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (o.arrays || o.defaults) {
+                d.foldedPromptMessageIds = [];
+            }
+            if (m.targetPromptMessageId != null && Object.hasOwnProperty.call(m, "targetPromptMessageId")) {
+                d.targetPromptMessageId = m.targetPromptMessageId;
+                if (o.oneofs)
+                    d._targetPromptMessageId = "targetPromptMessageId";
+            }
+            if (m.foldedPromptMessageIds && m.foldedPromptMessageIds.length) {
+                d.foldedPromptMessageIds = [];
+                for (var j = 0; j < m.foldedPromptMessageIds.length; ++j) {
+                    d.foldedPromptMessageIds[j] = m.foldedPromptMessageIds[j];
+                }
+            }
+            return d;
+        };
+
+        BotInterjectionMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        BotInterjectionMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.BotInterjectionMetadata";
+        };
+
+        return BotInterjectionMetadata;
+    })();
+
     proto.BotLinkedAccount = (function() {
 
         function BotLinkedAccount(p) {
@@ -13665,12 +14041,19 @@ export const proto = $root.proto = (() => {
         }
 
         BotMessageOrigin.prototype.type = null;
+        BotMessageOrigin.prototype.proactiveMessageCampaignId = null;
 
         let $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMessageOrigin.prototype, "_type", {
             get: $util.oneOfGetter($oneOfFields = ["type"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMessageOrigin.prototype, "_proactiveMessageCampaignId", {
+            get: $util.oneOfGetter($oneOfFields = ["proactiveMessageCampaignId"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -13687,6 +14070,8 @@ export const proto = $root.proto = (() => {
                 throw Error("max depth exceeded");
             if (m.type != null && Object.hasOwnProperty.call(m, "type"))
                 w.uint32(8).int32(m.type);
+            if (m.proactiveMessageCampaignId != null && Object.hasOwnProperty.call(m, "proactiveMessageCampaignId"))
+                w.uint32(18).string(m.proactiveMessageCampaignId);
             return w;
         };
 
@@ -13715,6 +14100,10 @@ export const proto = $root.proto = (() => {
                 switch (t >>> 3) {
                 case 1: {
                         m.type = r.int32();
+                        break;
+                    }
+                case 2: {
+                        m.proactiveMessageCampaignId = r.string();
                         break;
                     }
                 default:
@@ -13751,6 +14140,13 @@ export const proto = $root.proto = (() => {
             case 0:
                 m.type = 0;
                 break;
+            case "BOT_MESSAGE_ORIGIN_TYPE_META_AI_THREAD_WELCOME":
+            case 1:
+                m.type = 1;
+                break;
+            }
+            if (d.proactiveMessageCampaignId != null) {
+                m.proactiveMessageCampaignId = String(d.proactiveMessageCampaignId);
             }
             return m;
         };
@@ -13767,6 +14163,11 @@ export const proto = $root.proto = (() => {
                 d.type = o.enums === String ? $root.proto.BotMessageOrigin.BotMessageOriginType[m.type] === undefined ? m.type : $root.proto.BotMessageOrigin.BotMessageOriginType[m.type] : m.type;
                 if (o.oneofs)
                     d._type = "type";
+            }
+            if (m.proactiveMessageCampaignId != null && Object.hasOwnProperty.call(m, "proactiveMessageCampaignId")) {
+                d.proactiveMessageCampaignId = m.proactiveMessageCampaignId;
+                if (o.oneofs)
+                    d._proactiveMessageCampaignId = "proactiveMessageCampaignId";
             }
             return d;
         };
@@ -13785,6 +14186,7 @@ export const proto = $root.proto = (() => {
         BotMessageOrigin.BotMessageOriginType = (function() {
             const valuesById = {}, values = Object.create(valuesById);
             values[valuesById[0] = "BOT_MESSAGE_ORIGIN_TYPE_AI_INITIATED"] = 0;
+            values[valuesById[1] = "BOT_MESSAGE_ORIGIN_TYPE_META_AI_THREAD_WELCOME"] = 1;
             return values;
         })();
 
@@ -14225,6 +14627,14 @@ export const proto = $root.proto = (() => {
             case 58:
                 m.botEntryPointOrigin = 58;
                 break;
+            case "SHARE":
+            case 59:
+                m.botEntryPointOrigin = 59;
+                break;
+            case "BIRTHDAY_BANNER":
+            case 60:
+                m.botEntryPointOrigin = 60;
+                break;
             }
             if (d.forwardScore != null) {
                 m.forwardScore = d.forwardScore >>> 0;
@@ -14319,6 +14729,7 @@ export const proto = $root.proto = (() => {
         BotMetadata.prototype.pttPromptMetadata = null;
         BotMetadata.prototype.botHistoryShareMetadata = null;
         BotMetadata.prototype.responseStoppedByUser = null;
+        BotMetadata.prototype.interjectionMetadata = null;
         BotMetadata.prototype.internalMetadata = null;
 
         let $oneOfFields;
@@ -14582,6 +14993,12 @@ export const proto = $root.proto = (() => {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_interjectionMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["interjectionMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -14684,6 +15101,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.BotHistoryShareMetadata.encode(m.botHistoryShareMetadata, w.uint32(346).fork(), q + 1).ldelim();
             if (m.responseStoppedByUser != null && Object.hasOwnProperty.call(m, "responseStoppedByUser"))
                 w.uint32(352).bool(m.responseStoppedByUser);
+            if (m.interjectionMetadata != null && Object.hasOwnProperty.call(m, "interjectionMetadata"))
+                $root.proto.BotInterjectionMetadata.encode(m.interjectionMetadata, w.uint32(362).fork(), q + 1).ldelim();
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata"))
                 w.uint32(7994).bytes(m.internalMetadata);
             return w;
@@ -14882,6 +15301,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 44: {
                         m.responseStoppedByUser = r.bool();
+                        break;
+                    }
+                case 45: {
+                        m.interjectionMetadata = $root.proto.BotInterjectionMetadata.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 case 999: {
@@ -15112,6 +15535,11 @@ export const proto = $root.proto = (() => {
             }
             if (d.responseStoppedByUser != null) {
                 m.responseStoppedByUser = Boolean(d.responseStoppedByUser);
+            }
+            if (d.interjectionMetadata != null) {
+                if (!$util.isObject(d.interjectionMetadata))
+                    throw TypeError(".proto.BotMetadata.interjectionMetadata: object expected");
+                m.interjectionMetadata = $root.proto.BotInterjectionMetadata.fromObject(d.interjectionMetadata, n + 1);
             }
             if (d.internalMetadata != null) {
                 if (typeof d.internalMetadata === "string")
@@ -15345,6 +15773,11 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._responseStoppedByUser = "responseStoppedByUser";
             }
+            if (m.interjectionMetadata != null && Object.hasOwnProperty.call(m, "interjectionMetadata")) {
+                d.interjectionMetadata = $root.proto.BotInterjectionMetadata.toObject(m.interjectionMetadata, o, q + 1);
+                if (o.oneofs)
+                    d._interjectionMetadata = "interjectionMetadata";
+            }
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata")) {
                 d.internalMetadata = o.bytes === String ? $util.base64.encode(m.internalMetadata, 0, m.internalMetadata.length) : o.bytes === Array ? Array.prototype.slice.call(m.internalMetadata) : m.internalMetadata;
                 if (o.oneofs)
@@ -15419,6 +15852,8 @@ export const proto = $root.proto = (() => {
         values[valuesById[56] = "NEW_CHAT_LIST"] = 56;
         values[valuesById[57] = "CONTACTS_TAB"] = 57;
         values[valuesById[58] = "NEW_3P_AGENT_CREATION"] = 58;
+        values[valuesById[59] = "SHARE"] = 59;
+        values[valuesById[60] = "BIRTHDAY_BANNER"] = 60;
         return values;
     })();
 
@@ -15742,6 +16177,14 @@ export const proto = $root.proto = (() => {
             case "NEW_3P_AGENT_CREATION":
             case 58:
                 m.destinationEntryPoint = 58;
+                break;
+            case "SHARE":
+            case 59:
+                m.destinationEntryPoint = 59;
+                break;
+            case "BIRTHDAY_BANNER":
+            case 60:
+                m.destinationEntryPoint = 60;
                 break;
             }
             switch (d.threadOrigin) {
@@ -21859,6 +22302,127 @@ export const proto = $root.proto = (() => {
             return values;
         })();
 
+        CallLogRecord.GuestInfo = (function() {
+
+            function GuestInfo(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            GuestInfo.prototype.pushName = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(GuestInfo.prototype, "_pushName", {
+                get: $util.oneOfGetter($oneOfFields = ["pushName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            GuestInfo.create = function create(properties) {
+                return new GuestInfo(properties);
+            };
+
+            GuestInfo.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.pushName != null && Object.hasOwnProperty.call(m, "pushName"))
+                    w.uint32(10).string(m.pushName);
+                return w;
+            };
+
+            GuestInfo.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.CallLogRecord.GuestInfo();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.pushName = r.string();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            GuestInfo.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.CallLogRecord.GuestInfo)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.CallLogRecord.GuestInfo: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.CallLogRecord.GuestInfo();
+                if (d.pushName != null) {
+                    m.pushName = String(d.pushName);
+                }
+                return m;
+            };
+
+            GuestInfo.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.pushName != null && Object.hasOwnProperty.call(m, "pushName")) {
+                    d.pushName = m.pushName;
+                    if (o.oneofs)
+                        d._pushName = "pushName";
+                }
+                return d;
+            };
+
+            GuestInfo.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            GuestInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.CallLogRecord.GuestInfo";
+            };
+
+            return GuestInfo;
+        })();
+
         CallLogRecord.ParticipantInfo = (function() {
 
             function ParticipantInfo(p) {
@@ -21870,6 +22434,7 @@ export const proto = $root.proto = (() => {
 
             ParticipantInfo.prototype.userJid = null;
             ParticipantInfo.prototype.callResult = null;
+            ParticipantInfo.prototype.guestInfo = null;
 
             let $oneOfFields;
 
@@ -21882,6 +22447,12 @@ export const proto = $root.proto = (() => {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(ParticipantInfo.prototype, "_callResult", {
                 get: $util.oneOfGetter($oneOfFields = ["callResult"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ParticipantInfo.prototype, "_guestInfo", {
+                get: $util.oneOfGetter($oneOfFields = ["guestInfo"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -21900,6 +22471,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(10).string(m.userJid);
                 if (m.callResult != null && Object.hasOwnProperty.call(m, "callResult"))
                     w.uint32(16).int32(m.callResult);
+                if (m.guestInfo != null && Object.hasOwnProperty.call(m, "guestInfo"))
+                    $root.proto.CallLogRecord.GuestInfo.encode(m.guestInfo, w.uint32(26).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -21932,6 +22505,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 2: {
                             m.callResult = r.int32();
+                            break;
+                        }
+                    case 3: {
+                            m.guestInfo = $root.proto.CallLogRecord.GuestInfo.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -22012,6 +22589,11 @@ export const proto = $root.proto = (() => {
                     m.callResult = 10;
                     break;
                 }
+                if (d.guestInfo != null) {
+                    if (!$util.isObject(d.guestInfo))
+                        throw TypeError(".proto.CallLogRecord.ParticipantInfo.guestInfo: object expected");
+                    m.guestInfo = $root.proto.CallLogRecord.GuestInfo.fromObject(d.guestInfo, n + 1);
+                }
                 return m;
             };
 
@@ -22032,6 +22614,11 @@ export const proto = $root.proto = (() => {
                     d.callResult = o.enums === String ? $root.proto.CallLogRecord.CallResult[m.callResult] === undefined ? m.callResult : $root.proto.CallLogRecord.CallResult[m.callResult] : m.callResult;
                     if (o.oneofs)
                         d._callResult = "callResult";
+                }
+                if (m.guestInfo != null && Object.hasOwnProperty.call(m, "guestInfo")) {
+                    d.guestInfo = $root.proto.CallLogRecord.GuestInfo.toObject(m.guestInfo, o, q + 1);
+                    if (o.oneofs)
+                        d._guestInfo = "guestInfo";
                 }
                 return d;
             };
@@ -23839,6 +24426,9 @@ export const proto = $root.proto = (() => {
         ClientPairingProps.prototype.isHsThumbnailSyncEnabled = null;
         ClientPairingProps.prototype.subscriptionSyncPayload = null;
         ClientPairingProps.prototype.isBotJidDbMigrated = null;
+        ClientPairingProps.prototype.companionAddPeerPayload = null;
+        ClientPairingProps.prototype.isCompanionRegistrationFgsEnabled = null;
+        ClientPairingProps.prototype.isCompanionPairingProgressUiEnabled = null;
 
         let $oneOfFields;
 
@@ -23878,6 +24468,24 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPairingProps.prototype, "_companionAddPeerPayload", {
+            get: $util.oneOfGetter($oneOfFields = ["companionAddPeerPayload"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPairingProps.prototype, "_isCompanionRegistrationFgsEnabled", {
+            get: $util.oneOfGetter($oneOfFields = ["isCompanionRegistrationFgsEnabled"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPairingProps.prototype, "_isCompanionPairingProgressUiEnabled", {
+            get: $util.oneOfGetter($oneOfFields = ["isCompanionPairingProgressUiEnabled"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         ClientPairingProps.create = function create(properties) {
             return new ClientPairingProps(properties);
         };
@@ -23901,6 +24509,12 @@ export const proto = $root.proto = (() => {
                 w.uint32(42).bytes(m.subscriptionSyncPayload);
             if (m.isBotJidDbMigrated != null && Object.hasOwnProperty.call(m, "isBotJidDbMigrated"))
                 w.uint32(48).bool(m.isBotJidDbMigrated);
+            if (m.companionAddPeerPayload != null && Object.hasOwnProperty.call(m, "companionAddPeerPayload"))
+                w.uint32(58).bytes(m.companionAddPeerPayload);
+            if (m.isCompanionRegistrationFgsEnabled != null && Object.hasOwnProperty.call(m, "isCompanionRegistrationFgsEnabled"))
+                w.uint32(64).bool(m.isCompanionRegistrationFgsEnabled);
+            if (m.isCompanionPairingProgressUiEnabled != null && Object.hasOwnProperty.call(m, "isCompanionPairingProgressUiEnabled"))
+                w.uint32(80).bool(m.isCompanionPairingProgressUiEnabled);
             return w;
         };
 
@@ -23951,6 +24565,18 @@ export const proto = $root.proto = (() => {
                         m.isBotJidDbMigrated = r.bool();
                         break;
                     }
+                case 7: {
+                        m.companionAddPeerPayload = r.bytes();
+                        break;
+                    }
+                case 8: {
+                        m.isCompanionRegistrationFgsEnabled = r.bool();
+                        break;
+                    }
+                case 10: {
+                        m.isCompanionPairingProgressUiEnabled = r.bool();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -23995,6 +24621,18 @@ export const proto = $root.proto = (() => {
             if (d.isBotJidDbMigrated != null) {
                 m.isBotJidDbMigrated = Boolean(d.isBotJidDbMigrated);
             }
+            if (d.companionAddPeerPayload != null) {
+                if (typeof d.companionAddPeerPayload === "string")
+                    $util.base64.decode(d.companionAddPeerPayload, m.companionAddPeerPayload = $util.newBuffer($util.base64.length(d.companionAddPeerPayload)), 0);
+                else if (d.companionAddPeerPayload.length >= 0)
+                    m.companionAddPeerPayload = d.companionAddPeerPayload;
+            }
+            if (d.isCompanionRegistrationFgsEnabled != null) {
+                m.isCompanionRegistrationFgsEnabled = Boolean(d.isCompanionRegistrationFgsEnabled);
+            }
+            if (d.isCompanionPairingProgressUiEnabled != null) {
+                m.isCompanionPairingProgressUiEnabled = Boolean(d.isCompanionPairingProgressUiEnabled);
+            }
             return m;
         };
 
@@ -24035,6 +24673,21 @@ export const proto = $root.proto = (() => {
                 d.isBotJidDbMigrated = m.isBotJidDbMigrated;
                 if (o.oneofs)
                     d._isBotJidDbMigrated = "isBotJidDbMigrated";
+            }
+            if (m.companionAddPeerPayload != null && Object.hasOwnProperty.call(m, "companionAddPeerPayload")) {
+                d.companionAddPeerPayload = o.bytes === String ? $util.base64.encode(m.companionAddPeerPayload, 0, m.companionAddPeerPayload.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionAddPeerPayload) : m.companionAddPeerPayload;
+                if (o.oneofs)
+                    d._companionAddPeerPayload = "companionAddPeerPayload";
+            }
+            if (m.isCompanionRegistrationFgsEnabled != null && Object.hasOwnProperty.call(m, "isCompanionRegistrationFgsEnabled")) {
+                d.isCompanionRegistrationFgsEnabled = m.isCompanionRegistrationFgsEnabled;
+                if (o.oneofs)
+                    d._isCompanionRegistrationFgsEnabled = "isCompanionRegistrationFgsEnabled";
+            }
+            if (m.isCompanionPairingProgressUiEnabled != null && Object.hasOwnProperty.call(m, "isCompanionPairingProgressUiEnabled")) {
+                d.isCompanionPairingProgressUiEnabled = m.isCompanionPairingProgressUiEnabled;
+                if (o.oneofs)
+                    d._isCompanionPairingProgressUiEnabled = "isCompanionPairingProgressUiEnabled";
             }
             return d;
         };
@@ -24100,6 +24753,8 @@ export const proto = $root.proto = (() => {
         ClientPayload.prototype.processingQueueSize = null;
         ClientPayload.prototype.pairedPeripherals = $util.emptyArray;
         ClientPayload.prototype.testIsolationId = null;
+        ClientPayload.prototype.messageSts = null;
+        ClientPayload.prototype.integrationAttestation = null;
 
         let $oneOfFields;
 
@@ -24307,6 +24962,18 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPayload.prototype, "_messageSts", {
+            get: $util.oneOfGetter($oneOfFields = ["messageSts"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPayload.prototype, "_integrationAttestation", {
+            get: $util.oneOfGetter($oneOfFields = ["integrationAttestation"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         ClientPayload.create = function create(properties) {
             return new ClientPayload(properties);
         };
@@ -24396,6 +25063,10 @@ export const proto = $root.proto = (() => {
             }
             if (m.testIsolationId != null && Object.hasOwnProperty.call(m, "testIsolationId"))
                 w.uint32(386).bytes(m.testIsolationId);
+            if (m.messageSts != null && Object.hasOwnProperty.call(m, "messageSts"))
+                w.uint32(392).int64(m.messageSts);
+            if (m.integrationAttestation != null && Object.hasOwnProperty.call(m, "integrationAttestation"))
+                $root.proto.ClientPayload.IntegrationAttestation.encode(m.integrationAttestation, w.uint32(402).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -24579,6 +25250,14 @@ export const proto = $root.proto = (() => {
                     }
                 case 48: {
                         m.testIsolationId = r.bytes();
+                        break;
+                    }
+                case 49: {
+                        m.messageSts = r.int64();
+                        break;
+                    }
+                case 50: {
+                        m.integrationAttestation = $root.proto.ClientPayload.IntegrationAttestation.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -24927,6 +25606,21 @@ export const proto = $root.proto = (() => {
                 else if (d.testIsolationId.length >= 0)
                     m.testIsolationId = d.testIsolationId;
             }
+            if (d.messageSts != null) {
+                if ($util.Long)
+                    m.messageSts = $util.Long.fromValue(d.messageSts, false);
+                else if (typeof d.messageSts === "string")
+                    m.messageSts = parseInt(d.messageSts, 10);
+                else if (typeof d.messageSts === "number")
+                    m.messageSts = d.messageSts;
+                else if (typeof d.messageSts === "object")
+                    m.messageSts = new $util.LongBits(d.messageSts.low >>> 0, d.messageSts.high >>> 0).toNumber();
+            }
+            if (d.integrationAttestation != null) {
+                if (!$util.isObject(d.integrationAttestation))
+                    throw TypeError(".proto.ClientPayload.integrationAttestation: object expected");
+                m.integrationAttestation = $root.proto.ClientPayload.IntegrationAttestation.fromObject(d.integrationAttestation, n + 1);
+            }
             return m;
         };
 
@@ -25133,6 +25827,21 @@ export const proto = $root.proto = (() => {
                 d.testIsolationId = o.bytes === String ? $util.base64.encode(m.testIsolationId, 0, m.testIsolationId.length) : o.bytes === Array ? Array.prototype.slice.call(m.testIsolationId) : m.testIsolationId;
                 if (o.oneofs)
                     d._testIsolationId = "testIsolationId";
+            }
+            if (m.messageSts != null && Object.hasOwnProperty.call(m, "messageSts")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.messageSts = typeof m.messageSts === "number" ? BigInt(m.messageSts) : $util.Long.fromBits(m.messageSts.low >>> 0, m.messageSts.high >>> 0, false).toBigInt();
+                else if (typeof m.messageSts === "number")
+                    d.messageSts = o.longs === String ? String(m.messageSts) : m.messageSts;
+                else
+                    d.messageSts = o.longs === String ? longToString(m.messageSts) : o.longs === Number ? longToNumber(m.messageSts) : m.messageSts;
+                if (o.oneofs)
+                    d._messageSts = "messageSts";
+            }
+            if (m.integrationAttestation != null && Object.hasOwnProperty.call(m, "integrationAttestation")) {
+                d.integrationAttestation = $root.proto.ClientPayload.IntegrationAttestation.toObject(m.integrationAttestation, o, q + 1);
+                if (o.oneofs)
+                    d._integrationAttestation = "integrationAttestation";
             }
             return d;
         };
@@ -25677,6 +26386,148 @@ export const proto = $root.proto = (() => {
             values[valuesById[1] = "SERVICE_EXTENSION"] = 1;
             values[valuesById[2] = "INTENTS_EXTENSION"] = 2;
             return values;
+        })();
+
+        ClientPayload.IntegrationAttestation = (function() {
+
+            function IntegrationAttestation(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            IntegrationAttestation.prototype.staticUnbound = null;
+            IntegrationAttestation.prototype.onlineSigned = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(IntegrationAttestation.prototype, "_staticUnbound", {
+                get: $util.oneOfGetter($oneOfFields = ["staticUnbound"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(IntegrationAttestation.prototype, "_onlineSigned", {
+                get: $util.oneOfGetter($oneOfFields = ["onlineSigned"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            IntegrationAttestation.create = function create(properties) {
+                return new IntegrationAttestation(properties);
+            };
+
+            IntegrationAttestation.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.staticUnbound != null && Object.hasOwnProperty.call(m, "staticUnbound"))
+                    w.uint32(10).string(m.staticUnbound);
+                if (m.onlineSigned != null && Object.hasOwnProperty.call(m, "onlineSigned"))
+                    w.uint32(26).string(m.onlineSigned);
+                return w;
+            };
+
+            IntegrationAttestation.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.ClientPayload.IntegrationAttestation();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.staticUnbound = r.string();
+                            break;
+                        }
+                    case 3: {
+                            m.onlineSigned = r.string();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            IntegrationAttestation.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.ClientPayload.IntegrationAttestation)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.ClientPayload.IntegrationAttestation: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.ClientPayload.IntegrationAttestation();
+                if (d.staticUnbound != null) {
+                    m.staticUnbound = String(d.staticUnbound);
+                }
+                if (d.onlineSigned != null) {
+                    m.onlineSigned = String(d.onlineSigned);
+                }
+                return m;
+            };
+
+            IntegrationAttestation.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.staticUnbound != null && Object.hasOwnProperty.call(m, "staticUnbound")) {
+                    d.staticUnbound = m.staticUnbound;
+                    if (o.oneofs)
+                        d._staticUnbound = "staticUnbound";
+                }
+                if (m.onlineSigned != null && Object.hasOwnProperty.call(m, "onlineSigned")) {
+                    d.onlineSigned = m.onlineSigned;
+                    if (o.oneofs)
+                        d._onlineSigned = "onlineSigned";
+                }
+                return d;
+            };
+
+            IntegrationAttestation.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            IntegrationAttestation.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.ClientPayload.IntegrationAttestation";
+            };
+
+            return IntegrationAttestation;
         })();
 
         ClientPayload.InteropData = (function() {
@@ -26338,6 +27189,22 @@ export const proto = $root.proto = (() => {
                 case 40:
                     m.platform = 40;
                     break;
+                case "AUTOMOTIVE":
+                case 41:
+                    m.platform = 41;
+                    break;
+                case "WAIL_ALEXA":
+                case 42:
+                    m.platform = 42;
+                    break;
+                case "WAIL_WAI":
+                case 43:
+                    m.platform = 43;
+                    break;
+                case "WAIL_WINDOWS":
+                case 44:
+                    m.platform = 44;
+                    break;
                 }
                 if (d.appVersion != null) {
                     if (!$util.isObject(d.appVersion))
@@ -26427,6 +27294,18 @@ export const proto = $root.proto = (() => {
                 case "VR":
                 case 4:
                     m.deviceType = 4;
+                    break;
+                case "SMART_DISPLAY":
+                case 5:
+                    m.deviceType = 5;
+                    break;
+                case "SMART_SPEAKER":
+                case 6:
+                    m.deviceType = 6;
+                    break;
+                case "AGENT":
+                case 7:
+                    m.deviceType = 7;
                     break;
                 }
                 if (d.deviceModelType != null) {
@@ -26778,6 +27657,9 @@ export const proto = $root.proto = (() => {
                 values[valuesById[2] = "DESKTOP"] = 2;
                 values[valuesById[3] = "WEARABLE"] = 3;
                 values[valuesById[4] = "VR"] = 4;
+                values[valuesById[5] = "SMART_DISPLAY"] = 5;
+                values[valuesById[6] = "SMART_SPEAKER"] = 6;
+                values[valuesById[7] = "AGENT"] = 7;
                 return values;
             })();
 
@@ -26833,6 +27715,10 @@ export const proto = $root.proto = (() => {
                 values[valuesById[38] = "WAIL"] = 38;
                 values[valuesById[39] = "WORK_ANDROID"] = 39;
                 values[valuesById[40] = "WORK_IOS"] = 40;
+                values[valuesById[41] = "AUTOMOTIVE"] = 41;
+                values[valuesById[42] = "WAIL_ALEXA"] = 42;
+                values[valuesById[43] = "WAIL_WAI"] = 43;
+                values[valuesById[44] = "WAIL_WINDOWS"] = 44;
                 return values;
             })();
 
@@ -28238,6 +29124,7 @@ export const proto = $root.proto = (() => {
         CompanionEphemeralIdentity.prototype.publicKey = null;
         CompanionEphemeralIdentity.prototype.deviceType = null;
         CompanionEphemeralIdentity.prototype.ref = null;
+        CompanionEphemeralIdentity.prototype.offeredSuite = null;
 
         let $oneOfFields;
 
@@ -28259,6 +29146,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionEphemeralIdentity.prototype, "_offeredSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["offeredSuite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         CompanionEphemeralIdentity.create = function create(properties) {
             return new CompanionEphemeralIdentity(properties);
         };
@@ -28276,6 +29169,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(16).int32(m.deviceType);
             if (m.ref != null && Object.hasOwnProperty.call(m, "ref"))
                 w.uint32(26).string(m.ref);
+            if (m.offeredSuite != null && Object.hasOwnProperty.call(m, "offeredSuite"))
+                w.uint32(32).int32(m.offeredSuite);
             return w;
         };
 
@@ -28312,6 +29207,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 3: {
                         m.ref = r.string();
+                        break;
+                    }
+                case 4: {
+                        m.offeredSuite = r.int32();
                         break;
                     }
                 default:
@@ -28462,9 +29361,33 @@ export const proto = $root.proto = (() => {
             case 27:
                 m.deviceType = 27;
                 break;
+            case "WAIL_WAI":
+            case 28:
+                m.deviceType = 28;
+                break;
+            case "WAIL_ALEXA":
+            case 29:
+                m.deviceType = 29;
+                break;
+            case "AUTOMOTIVE":
+            case 30:
+                m.deviceType = 30;
+                break;
             }
             if (d.ref != null) {
                 m.ref = String(d.ref);
+            }
+            switch (d.offeredSuite) {
+            default:
+                if (typeof d.offeredSuite === "number") {
+                    m.offeredSuite = d.offeredSuite;
+                    break;
+                }
+                break;
+            case "XWING":
+            case 1:
+                m.offeredSuite = 1;
+                break;
             }
             return m;
         };
@@ -28492,6 +29415,11 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._ref = "ref";
             }
+            if (m.offeredSuite != null && Object.hasOwnProperty.call(m, "offeredSuite")) {
+                d.offeredSuite = o.enums === String ? $root.proto.ShortcakeSuite[m.offeredSuite] === undefined ? m.offeredSuite : $root.proto.ShortcakeSuite[m.offeredSuite] : m.offeredSuite;
+                if (o.oneofs)
+                    d._offeredSuite = "offeredSuite";
+            }
             return d;
         };
 
@@ -28509,6 +29437,560 @@ export const proto = $root.proto = (() => {
         return CompanionEphemeralIdentity;
     })();
 
+    proto.CompanionRecoverySession = (function() {
+
+        function CompanionRecoverySession(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        CompanionRecoverySession.prototype.recoverySessionPubKey = null;
+        CompanionRecoverySession.prototype.timestamp = null;
+        CompanionRecoverySession.prototype.primaryRecoveryPubKey = null;
+        CompanionRecoverySession.prototype.primaryIdentityPubKey = null;
+        CompanionRecoverySession.prototype.originalCompanionIdentityPubKey = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_recoverySessionPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["recoverySessionPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_timestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["timestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_primaryRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_primaryIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySession.prototype, "_originalCompanionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["originalCompanionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        CompanionRecoverySession.create = function create(properties) {
+            return new CompanionRecoverySession(properties);
+        };
+
+        CompanionRecoverySession.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.recoverySessionPubKey != null && Object.hasOwnProperty.call(m, "recoverySessionPubKey"))
+                w.uint32(10).bytes(m.recoverySessionPubKey);
+            if (m.timestamp != null && Object.hasOwnProperty.call(m, "timestamp"))
+                w.uint32(16).int64(m.timestamp);
+            if (m.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryPubKey"))
+                w.uint32(26).bytes(m.primaryRecoveryPubKey);
+            if (m.primaryIdentityPubKey != null && Object.hasOwnProperty.call(m, "primaryIdentityPubKey"))
+                w.uint32(34).bytes(m.primaryIdentityPubKey);
+            if (m.originalCompanionIdentityPubKey != null && Object.hasOwnProperty.call(m, "originalCompanionIdentityPubKey"))
+                w.uint32(42).bytes(m.originalCompanionIdentityPubKey);
+            return w;
+        };
+
+        CompanionRecoverySession.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.CompanionRecoverySession();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.recoverySessionPubKey = r.bytes();
+                        break;
+                    }
+                case 2: {
+                        m.timestamp = r.int64();
+                        break;
+                    }
+                case 3: {
+                        m.primaryRecoveryPubKey = r.bytes();
+                        break;
+                    }
+                case 4: {
+                        m.primaryIdentityPubKey = r.bytes();
+                        break;
+                    }
+                case 5: {
+                        m.originalCompanionIdentityPubKey = r.bytes();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        CompanionRecoverySession.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.CompanionRecoverySession)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.CompanionRecoverySession: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.CompanionRecoverySession();
+            if (d.recoverySessionPubKey != null) {
+                if (typeof d.recoverySessionPubKey === "string")
+                    $util.base64.decode(d.recoverySessionPubKey, m.recoverySessionPubKey = $util.newBuffer($util.base64.length(d.recoverySessionPubKey)), 0);
+                else if (d.recoverySessionPubKey.length >= 0)
+                    m.recoverySessionPubKey = d.recoverySessionPubKey;
+            }
+            if (d.timestamp != null) {
+                if ($util.Long)
+                    m.timestamp = $util.Long.fromValue(d.timestamp, false);
+                else if (typeof d.timestamp === "string")
+                    m.timestamp = parseInt(d.timestamp, 10);
+                else if (typeof d.timestamp === "number")
+                    m.timestamp = d.timestamp;
+                else if (typeof d.timestamp === "object")
+                    m.timestamp = new $util.LongBits(d.timestamp.low >>> 0, d.timestamp.high >>> 0).toNumber();
+            }
+            if (d.primaryRecoveryPubKey != null) {
+                if (typeof d.primaryRecoveryPubKey === "string")
+                    $util.base64.decode(d.primaryRecoveryPubKey, m.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(d.primaryRecoveryPubKey)), 0);
+                else if (d.primaryRecoveryPubKey.length >= 0)
+                    m.primaryRecoveryPubKey = d.primaryRecoveryPubKey;
+            }
+            if (d.primaryIdentityPubKey != null) {
+                if (typeof d.primaryIdentityPubKey === "string")
+                    $util.base64.decode(d.primaryIdentityPubKey, m.primaryIdentityPubKey = $util.newBuffer($util.base64.length(d.primaryIdentityPubKey)), 0);
+                else if (d.primaryIdentityPubKey.length >= 0)
+                    m.primaryIdentityPubKey = d.primaryIdentityPubKey;
+            }
+            if (d.originalCompanionIdentityPubKey != null) {
+                if (typeof d.originalCompanionIdentityPubKey === "string")
+                    $util.base64.decode(d.originalCompanionIdentityPubKey, m.originalCompanionIdentityPubKey = $util.newBuffer($util.base64.length(d.originalCompanionIdentityPubKey)), 0);
+                else if (d.originalCompanionIdentityPubKey.length >= 0)
+                    m.originalCompanionIdentityPubKey = d.originalCompanionIdentityPubKey;
+            }
+            return m;
+        };
+
+        CompanionRecoverySession.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.recoverySessionPubKey != null && Object.hasOwnProperty.call(m, "recoverySessionPubKey")) {
+                d.recoverySessionPubKey = o.bytes === String ? $util.base64.encode(m.recoverySessionPubKey, 0, m.recoverySessionPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.recoverySessionPubKey) : m.recoverySessionPubKey;
+                if (o.oneofs)
+                    d._recoverySessionPubKey = "recoverySessionPubKey";
+            }
+            if (m.timestamp != null && Object.hasOwnProperty.call(m, "timestamp")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.timestamp = typeof m.timestamp === "number" ? BigInt(m.timestamp) : $util.Long.fromBits(m.timestamp.low >>> 0, m.timestamp.high >>> 0, false).toBigInt();
+                else if (typeof m.timestamp === "number")
+                    d.timestamp = o.longs === String ? String(m.timestamp) : m.timestamp;
+                else
+                    d.timestamp = o.longs === String ? longToString(m.timestamp) : o.longs === Number ? longToNumber(m.timestamp) : m.timestamp;
+                if (o.oneofs)
+                    d._timestamp = "timestamp";
+            }
+            if (m.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryPubKey")) {
+                d.primaryRecoveryPubKey = o.bytes === String ? $util.base64.encode(m.primaryRecoveryPubKey, 0, m.primaryRecoveryPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.primaryRecoveryPubKey) : m.primaryRecoveryPubKey;
+                if (o.oneofs)
+                    d._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+            }
+            if (m.primaryIdentityPubKey != null && Object.hasOwnProperty.call(m, "primaryIdentityPubKey")) {
+                d.primaryIdentityPubKey = o.bytes === String ? $util.base64.encode(m.primaryIdentityPubKey, 0, m.primaryIdentityPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.primaryIdentityPubKey) : m.primaryIdentityPubKey;
+                if (o.oneofs)
+                    d._primaryIdentityPubKey = "primaryIdentityPubKey";
+            }
+            if (m.originalCompanionIdentityPubKey != null && Object.hasOwnProperty.call(m, "originalCompanionIdentityPubKey")) {
+                d.originalCompanionIdentityPubKey = o.bytes === String ? $util.base64.encode(m.originalCompanionIdentityPubKey, 0, m.originalCompanionIdentityPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.originalCompanionIdentityPubKey) : m.originalCompanionIdentityPubKey;
+                if (o.oneofs)
+                    d._originalCompanionIdentityPubKey = "originalCompanionIdentityPubKey";
+            }
+            return d;
+        };
+
+        CompanionRecoverySession.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        CompanionRecoverySession.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.CompanionRecoverySession";
+        };
+
+        return CompanionRecoverySession;
+    })();
+
+    proto.CompanionRecoverySessionSigned = (function() {
+
+        function CompanionRecoverySessionSigned(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        CompanionRecoverySessionSigned.prototype.companionRecoverySession = null;
+        CompanionRecoverySessionSigned.prototype.sessionSignature = null;
+        CompanionRecoverySessionSigned.prototype.delegationSignature = null;
+        CompanionRecoverySessionSigned.prototype.companionRecoveryPubKey = null;
+        CompanionRecoverySessionSigned.prototype.companionRecoveryTimestamp = null;
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyOriginalSig = null;
+        CompanionRecoverySessionSigned.prototype.companionRecoveryKeyNewSig = null;
+        CompanionRecoverySessionSigned.prototype.companionIdentityPubKey = null;
+        CompanionRecoverySessionSigned.prototype.companionKemCiphertext = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoverySession", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoverySession"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_sessionSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["sessionSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_delegationSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["delegationSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyOriginalSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyOriginalSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionRecoveryKeyNewSig", {
+            get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyNewSig"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionIdentityPubKey", {
+            get: $util.oneOfGetter($oneOfFields = ["companionIdentityPubKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(CompanionRecoverySessionSigned.prototype, "_companionKemCiphertext", {
+            get: $util.oneOfGetter($oneOfFields = ["companionKemCiphertext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        CompanionRecoverySessionSigned.create = function create(properties) {
+            return new CompanionRecoverySessionSigned(properties);
+        };
+
+        CompanionRecoverySessionSigned.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.companionRecoverySession != null && Object.hasOwnProperty.call(m, "companionRecoverySession"))
+                w.uint32(10).bytes(m.companionRecoverySession);
+            if (m.sessionSignature != null && Object.hasOwnProperty.call(m, "sessionSignature"))
+                w.uint32(18).bytes(m.sessionSignature);
+            if (m.delegationSignature != null && Object.hasOwnProperty.call(m, "delegationSignature"))
+                w.uint32(26).bytes(m.delegationSignature);
+            if (m.companionRecoveryPubKey != null && Object.hasOwnProperty.call(m, "companionRecoveryPubKey"))
+                w.uint32(34).bytes(m.companionRecoveryPubKey);
+            if (m.companionRecoveryTimestamp != null && Object.hasOwnProperty.call(m, "companionRecoveryTimestamp"))
+                w.uint32(40).int64(m.companionRecoveryTimestamp);
+            if (m.companionRecoveryKeyOriginalSig != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyOriginalSig"))
+                w.uint32(50).bytes(m.companionRecoveryKeyOriginalSig);
+            if (m.companionRecoveryKeyNewSig != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyNewSig"))
+                w.uint32(58).bytes(m.companionRecoveryKeyNewSig);
+            if (m.companionIdentityPubKey != null && Object.hasOwnProperty.call(m, "companionIdentityPubKey"))
+                w.uint32(66).bytes(m.companionIdentityPubKey);
+            if (m.companionKemCiphertext != null && Object.hasOwnProperty.call(m, "companionKemCiphertext"))
+                w.uint32(74).bytes(m.companionKemCiphertext);
+            return w;
+        };
+
+        CompanionRecoverySessionSigned.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.CompanionRecoverySessionSigned();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.companionRecoverySession = r.bytes();
+                        break;
+                    }
+                case 2: {
+                        m.sessionSignature = r.bytes();
+                        break;
+                    }
+                case 3: {
+                        m.delegationSignature = r.bytes();
+                        break;
+                    }
+                case 4: {
+                        m.companionRecoveryPubKey = r.bytes();
+                        break;
+                    }
+                case 5: {
+                        m.companionRecoveryTimestamp = r.int64();
+                        break;
+                    }
+                case 6: {
+                        m.companionRecoveryKeyOriginalSig = r.bytes();
+                        break;
+                    }
+                case 7: {
+                        m.companionRecoveryKeyNewSig = r.bytes();
+                        break;
+                    }
+                case 8: {
+                        m.companionIdentityPubKey = r.bytes();
+                        break;
+                    }
+                case 9: {
+                        m.companionKemCiphertext = r.bytes();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        CompanionRecoverySessionSigned.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.CompanionRecoverySessionSigned)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.CompanionRecoverySessionSigned: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.CompanionRecoverySessionSigned();
+            if (d.companionRecoverySession != null) {
+                if (typeof d.companionRecoverySession === "string")
+                    $util.base64.decode(d.companionRecoverySession, m.companionRecoverySession = $util.newBuffer($util.base64.length(d.companionRecoverySession)), 0);
+                else if (d.companionRecoverySession.length >= 0)
+                    m.companionRecoverySession = d.companionRecoverySession;
+            }
+            if (d.sessionSignature != null) {
+                if (typeof d.sessionSignature === "string")
+                    $util.base64.decode(d.sessionSignature, m.sessionSignature = $util.newBuffer($util.base64.length(d.sessionSignature)), 0);
+                else if (d.sessionSignature.length >= 0)
+                    m.sessionSignature = d.sessionSignature;
+            }
+            if (d.delegationSignature != null) {
+                if (typeof d.delegationSignature === "string")
+                    $util.base64.decode(d.delegationSignature, m.delegationSignature = $util.newBuffer($util.base64.length(d.delegationSignature)), 0);
+                else if (d.delegationSignature.length >= 0)
+                    m.delegationSignature = d.delegationSignature;
+            }
+            if (d.companionRecoveryPubKey != null) {
+                if (typeof d.companionRecoveryPubKey === "string")
+                    $util.base64.decode(d.companionRecoveryPubKey, m.companionRecoveryPubKey = $util.newBuffer($util.base64.length(d.companionRecoveryPubKey)), 0);
+                else if (d.companionRecoveryPubKey.length >= 0)
+                    m.companionRecoveryPubKey = d.companionRecoveryPubKey;
+            }
+            if (d.companionRecoveryTimestamp != null) {
+                if ($util.Long)
+                    m.companionRecoveryTimestamp = $util.Long.fromValue(d.companionRecoveryTimestamp, false);
+                else if (typeof d.companionRecoveryTimestamp === "string")
+                    m.companionRecoveryTimestamp = parseInt(d.companionRecoveryTimestamp, 10);
+                else if (typeof d.companionRecoveryTimestamp === "number")
+                    m.companionRecoveryTimestamp = d.companionRecoveryTimestamp;
+                else if (typeof d.companionRecoveryTimestamp === "object")
+                    m.companionRecoveryTimestamp = new $util.LongBits(d.companionRecoveryTimestamp.low >>> 0, d.companionRecoveryTimestamp.high >>> 0).toNumber();
+            }
+            if (d.companionRecoveryKeyOriginalSig != null) {
+                if (typeof d.companionRecoveryKeyOriginalSig === "string")
+                    $util.base64.decode(d.companionRecoveryKeyOriginalSig, m.companionRecoveryKeyOriginalSig = $util.newBuffer($util.base64.length(d.companionRecoveryKeyOriginalSig)), 0);
+                else if (d.companionRecoveryKeyOriginalSig.length >= 0)
+                    m.companionRecoveryKeyOriginalSig = d.companionRecoveryKeyOriginalSig;
+            }
+            if (d.companionRecoveryKeyNewSig != null) {
+                if (typeof d.companionRecoveryKeyNewSig === "string")
+                    $util.base64.decode(d.companionRecoveryKeyNewSig, m.companionRecoveryKeyNewSig = $util.newBuffer($util.base64.length(d.companionRecoveryKeyNewSig)), 0);
+                else if (d.companionRecoveryKeyNewSig.length >= 0)
+                    m.companionRecoveryKeyNewSig = d.companionRecoveryKeyNewSig;
+            }
+            if (d.companionIdentityPubKey != null) {
+                if (typeof d.companionIdentityPubKey === "string")
+                    $util.base64.decode(d.companionIdentityPubKey, m.companionIdentityPubKey = $util.newBuffer($util.base64.length(d.companionIdentityPubKey)), 0);
+                else if (d.companionIdentityPubKey.length >= 0)
+                    m.companionIdentityPubKey = d.companionIdentityPubKey;
+            }
+            if (d.companionKemCiphertext != null) {
+                if (typeof d.companionKemCiphertext === "string")
+                    $util.base64.decode(d.companionKemCiphertext, m.companionKemCiphertext = $util.newBuffer($util.base64.length(d.companionKemCiphertext)), 0);
+                else if (d.companionKemCiphertext.length >= 0)
+                    m.companionKemCiphertext = d.companionKemCiphertext;
+            }
+            return m;
+        };
+
+        CompanionRecoverySessionSigned.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.companionRecoverySession != null && Object.hasOwnProperty.call(m, "companionRecoverySession")) {
+                d.companionRecoverySession = o.bytes === String ? $util.base64.encode(m.companionRecoverySession, 0, m.companionRecoverySession.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionRecoverySession) : m.companionRecoverySession;
+                if (o.oneofs)
+                    d._companionRecoverySession = "companionRecoverySession";
+            }
+            if (m.sessionSignature != null && Object.hasOwnProperty.call(m, "sessionSignature")) {
+                d.sessionSignature = o.bytes === String ? $util.base64.encode(m.sessionSignature, 0, m.sessionSignature.length) : o.bytes === Array ? Array.prototype.slice.call(m.sessionSignature) : m.sessionSignature;
+                if (o.oneofs)
+                    d._sessionSignature = "sessionSignature";
+            }
+            if (m.delegationSignature != null && Object.hasOwnProperty.call(m, "delegationSignature")) {
+                d.delegationSignature = o.bytes === String ? $util.base64.encode(m.delegationSignature, 0, m.delegationSignature.length) : o.bytes === Array ? Array.prototype.slice.call(m.delegationSignature) : m.delegationSignature;
+                if (o.oneofs)
+                    d._delegationSignature = "delegationSignature";
+            }
+            if (m.companionRecoveryPubKey != null && Object.hasOwnProperty.call(m, "companionRecoveryPubKey")) {
+                d.companionRecoveryPubKey = o.bytes === String ? $util.base64.encode(m.companionRecoveryPubKey, 0, m.companionRecoveryPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionRecoveryPubKey) : m.companionRecoveryPubKey;
+                if (o.oneofs)
+                    d._companionRecoveryPubKey = "companionRecoveryPubKey";
+            }
+            if (m.companionRecoveryTimestamp != null && Object.hasOwnProperty.call(m, "companionRecoveryTimestamp")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.companionRecoveryTimestamp = typeof m.companionRecoveryTimestamp === "number" ? BigInt(m.companionRecoveryTimestamp) : $util.Long.fromBits(m.companionRecoveryTimestamp.low >>> 0, m.companionRecoveryTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof m.companionRecoveryTimestamp === "number")
+                    d.companionRecoveryTimestamp = o.longs === String ? String(m.companionRecoveryTimestamp) : m.companionRecoveryTimestamp;
+                else
+                    d.companionRecoveryTimestamp = o.longs === String ? longToString(m.companionRecoveryTimestamp) : o.longs === Number ? longToNumber(m.companionRecoveryTimestamp) : m.companionRecoveryTimestamp;
+                if (o.oneofs)
+                    d._companionRecoveryTimestamp = "companionRecoveryTimestamp";
+            }
+            if (m.companionRecoveryKeyOriginalSig != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyOriginalSig")) {
+                d.companionRecoveryKeyOriginalSig = o.bytes === String ? $util.base64.encode(m.companionRecoveryKeyOriginalSig, 0, m.companionRecoveryKeyOriginalSig.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionRecoveryKeyOriginalSig) : m.companionRecoveryKeyOriginalSig;
+                if (o.oneofs)
+                    d._companionRecoveryKeyOriginalSig = "companionRecoveryKeyOriginalSig";
+            }
+            if (m.companionRecoveryKeyNewSig != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyNewSig")) {
+                d.companionRecoveryKeyNewSig = o.bytes === String ? $util.base64.encode(m.companionRecoveryKeyNewSig, 0, m.companionRecoveryKeyNewSig.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionRecoveryKeyNewSig) : m.companionRecoveryKeyNewSig;
+                if (o.oneofs)
+                    d._companionRecoveryKeyNewSig = "companionRecoveryKeyNewSig";
+            }
+            if (m.companionIdentityPubKey != null && Object.hasOwnProperty.call(m, "companionIdentityPubKey")) {
+                d.companionIdentityPubKey = o.bytes === String ? $util.base64.encode(m.companionIdentityPubKey, 0, m.companionIdentityPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionIdentityPubKey) : m.companionIdentityPubKey;
+                if (o.oneofs)
+                    d._companionIdentityPubKey = "companionIdentityPubKey";
+            }
+            if (m.companionKemCiphertext != null && Object.hasOwnProperty.call(m, "companionKemCiphertext")) {
+                d.companionKemCiphertext = o.bytes === String ? $util.base64.encode(m.companionKemCiphertext, 0, m.companionKemCiphertext.length) : o.bytes === Array ? Array.prototype.slice.call(m.companionKemCiphertext) : m.companionKemCiphertext;
+                if (o.oneofs)
+                    d._companionKemCiphertext = "companionKemCiphertext";
+            }
+            return d;
+        };
+
+        CompanionRecoverySessionSigned.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        CompanionRecoverySessionSigned.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.CompanionRecoverySessionSigned";
+        };
+
+        return CompanionRecoverySessionSigned;
+    })();
+
     proto.Config = (function() {
 
         function Config(p) {
@@ -28520,15 +30002,6 @@ export const proto = $root.proto = (() => {
         }
 
         Config.prototype.field = $util.emptyObject;
-        Config.prototype.version = null;
-
-        let $oneOfFields;
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Config.prototype, "_version", {
-            get: $util.oneOfGetter($oneOfFields = ["version"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
 
         Config.create = function create(properties) {
             return new Config(properties);
@@ -28547,8 +30020,6 @@ export const proto = $root.proto = (() => {
                     $root.proto.Field.encode(m.field[ks[i]], w.uint32(18).fork(), q + 1).ldelim().ldelim();
                 }
             }
-            if (m.version != null && Object.hasOwnProperty.call(m, "version"))
-                w.uint32(16).uint32(m.version);
             return w;
         };
 
@@ -28604,10 +30075,6 @@ export const proto = $root.proto = (() => {
                         m.field[k] = value;
                         break;
                     }
-                case 2: {
-                        m.version = r.uint32();
-                        break;
-                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -28643,9 +30110,6 @@ export const proto = $root.proto = (() => {
                     m.field[ks[i]] = $root.proto.Field.fromObject(d.field[ks[i]], n + 1);
                 }
             }
-            if (d.version != null) {
-                m.version = d.version >>> 0;
-            }
             return m;
         };
 
@@ -28668,11 +30132,6 @@ export const proto = $root.proto = (() => {
                         $util.makeProp(d.field, ks2[j]);
                     d.field[ks2[j]] = $root.proto.Field.toObject(m.field[ks2[j]], o, q + 1);
                 }
-            }
-            if (m.version != null && Object.hasOwnProperty.call(m, "version")) {
-                d.version = m.version;
-                if (o.oneofs)
-                    d._version = "version";
             }
             return d;
         };
@@ -28698,6 +30157,7 @@ export const proto = $root.proto = (() => {
             this.groupMentions = [];
             this.statusAttributions = [];
             this.experienceIds = [];
+            this.sourceExperienceIds = [];
             if (p)
                 for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
                     if (p[ks[i]] != null && ks[i] !== "__proto__")
@@ -28769,6 +30229,11 @@ export const proto = $root.proto = (() => {
         ContextInfo.prototype.instagramThreadLink = null;
         ContextInfo.prototype.aiProvenance = null;
         ContextInfo.prototype.experienceIds = $util.emptyArray;
+        ContextInfo.prototype.partnerDeepLinkToken = null;
+        ContextInfo.prototype.sourceExperienceId = null;
+        ContextInfo.prototype.sourceExperienceIds = $util.emptyArray;
+        ContextInfo.prototype.foaMutualsSignature = null;
+        ContextInfo.prototype.forwardReachScore = null;
 
         let $oneOfFields;
 
@@ -29138,6 +30603,30 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_partnerDeepLinkToken", {
+            get: $util.oneOfGetter($oneOfFields = ["partnerDeepLinkToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_sourceExperienceId", {
+            get: $util.oneOfGetter($oneOfFields = ["sourceExperienceId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_foaMutualsSignature", {
+            get: $util.oneOfGetter($oneOfFields = ["foaMutualsSignature"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ContextInfo.prototype, "_forwardReachScore", {
+            get: $util.oneOfGetter($oneOfFields = ["forwardReachScore"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         ContextInfo.create = function create(properties) {
             return new ContextInfo(properties);
         };
@@ -29289,6 +30778,20 @@ export const proto = $root.proto = (() => {
                     w.uint32(m.experienceIds[i]);
                 w.ldelim();
             }
+            if (m.partnerDeepLinkToken != null && Object.hasOwnProperty.call(m, "partnerDeepLinkToken"))
+                w.uint32(666).string(m.partnerDeepLinkToken);
+            if (m.sourceExperienceId != null && Object.hasOwnProperty.call(m, "sourceExperienceId"))
+                w.uint32(672).uint32(m.sourceExperienceId);
+            if (m.sourceExperienceIds != null && m.sourceExperienceIds.length) {
+                w.uint32(682).fork();
+                for (var i = 0; i < m.sourceExperienceIds.length; ++i)
+                    w.uint32(m.sourceExperienceIds[i]);
+                w.ldelim();
+            }
+            if (m.foaMutualsSignature != null && Object.hasOwnProperty.call(m, "foaMutualsSignature"))
+                w.uint32(690).bytes(m.foaMutualsSignature);
+            if (m.forwardReachScore != null && Object.hasOwnProperty.call(m, "forwardReachScore"))
+                w.uint32(701).fixed32(m.forwardReachScore);
             return w;
         };
 
@@ -29594,6 +31097,39 @@ export const proto = $root.proto = (() => {
                             m.experienceIds.push(r.uint32());
                         break;
                     }
+                case 83: {
+                        m.partnerDeepLinkToken = r.string();
+                        break;
+                    }
+                case 84: {
+                        m.sourceExperienceId = r.uint32();
+                        break;
+                    }
+                case 85: {
+                        if (!(m.sourceExperienceIds && m.sourceExperienceIds.length))
+                            m.sourceExperienceIds = [];
+                        if ((t & 7) === 2) {
+                            var c2 = r.uint32() + r.pos;
+                            if (c2 > r.len)
+                                throw RangeError("index out of range");
+                            r.len = c2;
+                            while (r.pos < c2)
+                                m.sourceExperienceIds.push(r.uint32());
+                            if (r.pos !== c2)
+                                throw RangeError("index out of range");
+                            r.len = c;
+                        } else
+                            m.sourceExperienceIds.push(r.uint32());
+                        break;
+                    }
+                case 86: {
+                        m.foaMutualsSignature = r.bytes();
+                        break;
+                    }
+                case 87: {
+                        m.forwardReachScore = r.fixed32();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -29865,6 +31401,34 @@ export const proto = $root.proto = (() => {
             case 8:
                 m.pairedMediaType = 8;
                 break;
+            case "AV1_VIDEO_PARENT":
+            case 9:
+                m.pairedMediaType = 9;
+                break;
+            case "AV1_VIDEO_CHILD":
+            case 10:
+                m.pairedMediaType = 10;
+                break;
+            case "STREAMED_VIDEO_PARENT":
+            case 11:
+                m.pairedMediaType = 11;
+                break;
+            case "STREAMED_VIDEO_CHILD":
+            case 12:
+                m.pairedMediaType = 12;
+                break;
+            case "ORIGINAL_VIDEO_CHILD":
+            case 13:
+                m.pairedMediaType = 13;
+                break;
+            case "ORIGINAL_IMAGE_CHILD":
+            case 14:
+                m.pairedMediaType = 14;
+                break;
+            case "STREAMED_HEVC_VIDEO_CHILD":
+            case 15:
+                m.pairedMediaType = 15;
+                break;
             }
             if (d.rankingVersion != null) {
                 m.rankingVersion = d.rankingVersion >>> 0;
@@ -30050,6 +31614,29 @@ export const proto = $root.proto = (() => {
                     m.experienceIds[i] = d.experienceIds[i] >>> 0;
                 }
             }
+            if (d.partnerDeepLinkToken != null) {
+                m.partnerDeepLinkToken = String(d.partnerDeepLinkToken);
+            }
+            if (d.sourceExperienceId != null) {
+                m.sourceExperienceId = d.sourceExperienceId >>> 0;
+            }
+            if (d.sourceExperienceIds) {
+                if (!Array.isArray(d.sourceExperienceIds))
+                    throw TypeError(".proto.ContextInfo.sourceExperienceIds: array expected");
+                m.sourceExperienceIds = [];
+                for (var i = 0; i < d.sourceExperienceIds.length; ++i) {
+                    m.sourceExperienceIds[i] = d.sourceExperienceIds[i] >>> 0;
+                }
+            }
+            if (d.foaMutualsSignature != null) {
+                if (typeof d.foaMutualsSignature === "string")
+                    $util.base64.decode(d.foaMutualsSignature, m.foaMutualsSignature = $util.newBuffer($util.base64.length(d.foaMutualsSignature)), 0);
+                else if (d.foaMutualsSignature.length >= 0)
+                    m.foaMutualsSignature = d.foaMutualsSignature;
+            }
+            if (d.forwardReachScore != null) {
+                m.forwardReachScore = d.forwardReachScore >>> 0;
+            }
             return m;
         };
 
@@ -30066,6 +31653,7 @@ export const proto = $root.proto = (() => {
                 d.groupMentions = [];
                 d.statusAttributions = [];
                 d.experienceIds = [];
+                d.sourceExperienceIds = [];
             }
             if (m.stanzaId != null && Object.hasOwnProperty.call(m, "stanzaId")) {
                 d.stanzaId = m.stanzaId;
@@ -30400,6 +31988,32 @@ export const proto = $root.proto = (() => {
                 for (var j = 0; j < m.experienceIds.length; ++j) {
                     d.experienceIds[j] = m.experienceIds[j];
                 }
+            }
+            if (m.partnerDeepLinkToken != null && Object.hasOwnProperty.call(m, "partnerDeepLinkToken")) {
+                d.partnerDeepLinkToken = m.partnerDeepLinkToken;
+                if (o.oneofs)
+                    d._partnerDeepLinkToken = "partnerDeepLinkToken";
+            }
+            if (m.sourceExperienceId != null && Object.hasOwnProperty.call(m, "sourceExperienceId")) {
+                d.sourceExperienceId = m.sourceExperienceId;
+                if (o.oneofs)
+                    d._sourceExperienceId = "sourceExperienceId";
+            }
+            if (m.sourceExperienceIds && m.sourceExperienceIds.length) {
+                d.sourceExperienceIds = [];
+                for (var j = 0; j < m.sourceExperienceIds.length; ++j) {
+                    d.sourceExperienceIds[j] = m.sourceExperienceIds[j];
+                }
+            }
+            if (m.foaMutualsSignature != null && Object.hasOwnProperty.call(m, "foaMutualsSignature")) {
+                d.foaMutualsSignature = o.bytes === String ? $util.base64.encode(m.foaMutualsSignature, 0, m.foaMutualsSignature.length) : o.bytes === Array ? Array.prototype.slice.call(m.foaMutualsSignature) : m.foaMutualsSignature;
+                if (o.oneofs)
+                    d._foaMutualsSignature = "foaMutualsSignature";
+            }
+            if (m.forwardReachScore != null && Object.hasOwnProperty.call(m, "forwardReachScore")) {
+                d.forwardReachScore = m.forwardReachScore;
+                if (o.oneofs)
+                    d._forwardReachScore = "forwardReachScore";
             }
             return d;
         };
@@ -32066,6 +33680,14 @@ export const proto = $root.proto = (() => {
             ExternalAdReplyInfo.prototype.agmSubtitleStrategy = null;
             ExternalAdReplyInfo.prototype.agmHeaderInteractionStrategy = null;
             ExternalAdReplyInfo.prototype.containsCtwaFlowsAutoLabel = null;
+            ExternalAdReplyInfo.prototype.productId = null;
+            ExternalAdReplyInfo.prototype.containsCtwaPromo = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoResponseId = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoOfferId = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoAdEntryId = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoResponseExpiresAtSeconds = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoSchemaVersion = null;
+            ExternalAdReplyInfo.prototype.ctwaPromoAdgroupId = null;
 
             let $oneOfFields;
 
@@ -32267,6 +33889,54 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_productId", {
+                get: $util.oneOfGetter($oneOfFields = ["productId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_containsCtwaPromo", {
+                get: $util.oneOfGetter($oneOfFields = ["containsCtwaPromo"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoResponseId", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoResponseId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoOfferId", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoOfferId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoAdEntryId", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoAdEntryId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoResponseExpiresAtSeconds", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoResponseExpiresAtSeconds"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoSchemaVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoSchemaVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ExternalAdReplyInfo.prototype, "_ctwaPromoAdgroupId", {
+                get: $util.oneOfGetter($oneOfFields = ["ctwaPromoAdgroupId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             ExternalAdReplyInfo.create = function create(properties) {
                 return new ExternalAdReplyInfo(properties);
             };
@@ -32344,6 +34014,22 @@ export const proto = $root.proto = (() => {
                     w.uint32(256).int32(m.agmHeaderInteractionStrategy);
                 if (m.containsCtwaFlowsAutoLabel != null && Object.hasOwnProperty.call(m, "containsCtwaFlowsAutoLabel"))
                     w.uint32(264).bool(m.containsCtwaFlowsAutoLabel);
+                if (m.productId != null && Object.hasOwnProperty.call(m, "productId"))
+                    w.uint32(274).string(m.productId);
+                if (m.containsCtwaPromo != null && Object.hasOwnProperty.call(m, "containsCtwaPromo"))
+                    w.uint32(280).bool(m.containsCtwaPromo);
+                if (m.ctwaPromoResponseId != null && Object.hasOwnProperty.call(m, "ctwaPromoResponseId"))
+                    w.uint32(290).string(m.ctwaPromoResponseId);
+                if (m.ctwaPromoOfferId != null && Object.hasOwnProperty.call(m, "ctwaPromoOfferId"))
+                    w.uint32(298).string(m.ctwaPromoOfferId);
+                if (m.ctwaPromoAdEntryId != null && Object.hasOwnProperty.call(m, "ctwaPromoAdEntryId"))
+                    w.uint32(306).string(m.ctwaPromoAdEntryId);
+                if (m.ctwaPromoResponseExpiresAtSeconds != null && Object.hasOwnProperty.call(m, "ctwaPromoResponseExpiresAtSeconds"))
+                    w.uint32(312).uint64(m.ctwaPromoResponseExpiresAtSeconds);
+                if (m.ctwaPromoSchemaVersion != null && Object.hasOwnProperty.call(m, "ctwaPromoSchemaVersion"))
+                    w.uint32(320).uint32(m.ctwaPromoSchemaVersion);
+                if (m.ctwaPromoAdgroupId != null && Object.hasOwnProperty.call(m, "ctwaPromoAdgroupId"))
+                    w.uint32(330).string(m.ctwaPromoAdgroupId);
                 return w;
             };
 
@@ -32502,6 +34188,38 @@ export const proto = $root.proto = (() => {
                             m.containsCtwaFlowsAutoLabel = r.bool();
                             break;
                         }
+                    case 34: {
+                            m.productId = r.string();
+                            break;
+                        }
+                    case 35: {
+                            m.containsCtwaPromo = r.bool();
+                            break;
+                        }
+                    case 36: {
+                            m.ctwaPromoResponseId = r.string();
+                            break;
+                        }
+                    case 37: {
+                            m.ctwaPromoOfferId = r.string();
+                            break;
+                        }
+                    case 38: {
+                            m.ctwaPromoAdEntryId = r.string();
+                            break;
+                        }
+                    case 39: {
+                            m.ctwaPromoResponseExpiresAtSeconds = r.uint64();
+                            break;
+                        }
+                    case 40: {
+                            m.ctwaPromoSchemaVersion = r.uint32();
+                            break;
+                        }
+                    case 41: {
+                            m.ctwaPromoAdgroupId = r.string();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -32656,6 +34374,37 @@ export const proto = $root.proto = (() => {
                 }
                 if (d.containsCtwaFlowsAutoLabel != null) {
                     m.containsCtwaFlowsAutoLabel = Boolean(d.containsCtwaFlowsAutoLabel);
+                }
+                if (d.productId != null) {
+                    m.productId = String(d.productId);
+                }
+                if (d.containsCtwaPromo != null) {
+                    m.containsCtwaPromo = Boolean(d.containsCtwaPromo);
+                }
+                if (d.ctwaPromoResponseId != null) {
+                    m.ctwaPromoResponseId = String(d.ctwaPromoResponseId);
+                }
+                if (d.ctwaPromoOfferId != null) {
+                    m.ctwaPromoOfferId = String(d.ctwaPromoOfferId);
+                }
+                if (d.ctwaPromoAdEntryId != null) {
+                    m.ctwaPromoAdEntryId = String(d.ctwaPromoAdEntryId);
+                }
+                if (d.ctwaPromoResponseExpiresAtSeconds != null) {
+                    if ($util.Long)
+                        m.ctwaPromoResponseExpiresAtSeconds = $util.Long.fromValue(d.ctwaPromoResponseExpiresAtSeconds, true);
+                    else if (typeof d.ctwaPromoResponseExpiresAtSeconds === "string")
+                        m.ctwaPromoResponseExpiresAtSeconds = parseInt(d.ctwaPromoResponseExpiresAtSeconds, 10);
+                    else if (typeof d.ctwaPromoResponseExpiresAtSeconds === "number")
+                        m.ctwaPromoResponseExpiresAtSeconds = d.ctwaPromoResponseExpiresAtSeconds;
+                    else if (typeof d.ctwaPromoResponseExpiresAtSeconds === "object")
+                        m.ctwaPromoResponseExpiresAtSeconds = new $util.LongBits(d.ctwaPromoResponseExpiresAtSeconds.low >>> 0, d.ctwaPromoResponseExpiresAtSeconds.high >>> 0).toNumber(true);
+                }
+                if (d.ctwaPromoSchemaVersion != null) {
+                    m.ctwaPromoSchemaVersion = d.ctwaPromoSchemaVersion >>> 0;
+                }
+                if (d.ctwaPromoAdgroupId != null) {
+                    m.ctwaPromoAdgroupId = String(d.ctwaPromoAdgroupId);
                 }
                 return m;
             };
@@ -32833,6 +34582,51 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._containsCtwaFlowsAutoLabel = "containsCtwaFlowsAutoLabel";
                 }
+                if (m.productId != null && Object.hasOwnProperty.call(m, "productId")) {
+                    d.productId = m.productId;
+                    if (o.oneofs)
+                        d._productId = "productId";
+                }
+                if (m.containsCtwaPromo != null && Object.hasOwnProperty.call(m, "containsCtwaPromo")) {
+                    d.containsCtwaPromo = m.containsCtwaPromo;
+                    if (o.oneofs)
+                        d._containsCtwaPromo = "containsCtwaPromo";
+                }
+                if (m.ctwaPromoResponseId != null && Object.hasOwnProperty.call(m, "ctwaPromoResponseId")) {
+                    d.ctwaPromoResponseId = m.ctwaPromoResponseId;
+                    if (o.oneofs)
+                        d._ctwaPromoResponseId = "ctwaPromoResponseId";
+                }
+                if (m.ctwaPromoOfferId != null && Object.hasOwnProperty.call(m, "ctwaPromoOfferId")) {
+                    d.ctwaPromoOfferId = m.ctwaPromoOfferId;
+                    if (o.oneofs)
+                        d._ctwaPromoOfferId = "ctwaPromoOfferId";
+                }
+                if (m.ctwaPromoAdEntryId != null && Object.hasOwnProperty.call(m, "ctwaPromoAdEntryId")) {
+                    d.ctwaPromoAdEntryId = m.ctwaPromoAdEntryId;
+                    if (o.oneofs)
+                        d._ctwaPromoAdEntryId = "ctwaPromoAdEntryId";
+                }
+                if (m.ctwaPromoResponseExpiresAtSeconds != null && Object.hasOwnProperty.call(m, "ctwaPromoResponseExpiresAtSeconds")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.ctwaPromoResponseExpiresAtSeconds = typeof m.ctwaPromoResponseExpiresAtSeconds === "number" ? BigInt(m.ctwaPromoResponseExpiresAtSeconds) : $util.Long.fromBits(m.ctwaPromoResponseExpiresAtSeconds.low >>> 0, m.ctwaPromoResponseExpiresAtSeconds.high >>> 0, true).toBigInt();
+                    else if (typeof m.ctwaPromoResponseExpiresAtSeconds === "number")
+                        d.ctwaPromoResponseExpiresAtSeconds = o.longs === String ? String(m.ctwaPromoResponseExpiresAtSeconds) : m.ctwaPromoResponseExpiresAtSeconds;
+                    else
+                        d.ctwaPromoResponseExpiresAtSeconds = o.longs === String ? longToString(m.ctwaPromoResponseExpiresAtSeconds, true) : o.longs === Number ? longToNumber(m.ctwaPromoResponseExpiresAtSeconds, true) : m.ctwaPromoResponseExpiresAtSeconds;
+                    if (o.oneofs)
+                        d._ctwaPromoResponseExpiresAtSeconds = "ctwaPromoResponseExpiresAtSeconds";
+                }
+                if (m.ctwaPromoSchemaVersion != null && Object.hasOwnProperty.call(m, "ctwaPromoSchemaVersion")) {
+                    d.ctwaPromoSchemaVersion = m.ctwaPromoSchemaVersion;
+                    if (o.oneofs)
+                        d._ctwaPromoSchemaVersion = "ctwaPromoSchemaVersion";
+                }
+                if (m.ctwaPromoAdgroupId != null && Object.hasOwnProperty.call(m, "ctwaPromoAdgroupId")) {
+                    d.ctwaPromoAdgroupId = m.ctwaPromoAdgroupId;
+                    if (o.oneofs)
+                        d._ctwaPromoAdgroupId = "ctwaPromoAdgroupId";
+                }
                 return d;
             };
 
@@ -32879,6 +34673,7 @@ export const proto = $root.proto = (() => {
             FeatureEligibilities.prototype.canRequestFeedback = null;
             FeatureEligibilities.prototype.canBeReshared = null;
             FeatureEligibilities.prototype.canReceiveMultiReact = null;
+            FeatureEligibilities.prototype.canReceivePersonalizedQuickReplyEmojis = null;
 
             let $oneOfFields;
 
@@ -32912,6 +34707,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(FeatureEligibilities.prototype, "_canReceivePersonalizedQuickReplyEmojis", {
+                get: $util.oneOfGetter($oneOfFields = ["canReceivePersonalizedQuickReplyEmojis"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             FeatureEligibilities.create = function create(properties) {
                 return new FeatureEligibilities(properties);
             };
@@ -32933,6 +34734,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(32).bool(m.canBeReshared);
                 if (m.canReceiveMultiReact != null && Object.hasOwnProperty.call(m, "canReceiveMultiReact"))
                     w.uint32(40).bool(m.canReceiveMultiReact);
+                if (m.canReceivePersonalizedQuickReplyEmojis != null && Object.hasOwnProperty.call(m, "canReceivePersonalizedQuickReplyEmojis"))
+                    w.uint32(48).bool(m.canReceivePersonalizedQuickReplyEmojis);
                 return w;
             };
 
@@ -32979,6 +34782,10 @@ export const proto = $root.proto = (() => {
                             m.canReceiveMultiReact = r.bool();
                             break;
                         }
+                    case 6: {
+                            m.canReceivePersonalizedQuickReplyEmojis = r.bool();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -33017,6 +34824,9 @@ export const proto = $root.proto = (() => {
                 if (d.canReceiveMultiReact != null) {
                     m.canReceiveMultiReact = Boolean(d.canReceiveMultiReact);
                 }
+                if (d.canReceivePersonalizedQuickReplyEmojis != null) {
+                    m.canReceivePersonalizedQuickReplyEmojis = Boolean(d.canReceivePersonalizedQuickReplyEmojis);
+                }
                 return m;
             };
 
@@ -33052,6 +34862,11 @@ export const proto = $root.proto = (() => {
                     d.canReceiveMultiReact = m.canReceiveMultiReact;
                     if (o.oneofs)
                         d._canReceiveMultiReact = "canReceiveMultiReact";
+                }
+                if (m.canReceivePersonalizedQuickReplyEmojis != null && Object.hasOwnProperty.call(m, "canReceivePersonalizedQuickReplyEmojis")) {
+                    d.canReceivePersonalizedQuickReplyEmojis = m.canReceivePersonalizedQuickReplyEmojis;
+                    if (o.oneofs)
+                        d._canReceivePersonalizedQuickReplyEmojis = "canReceivePersonalizedQuickReplyEmojis";
                 }
                 return d;
             };
@@ -33464,6 +35279,13 @@ export const proto = $root.proto = (() => {
             values[valuesById[6] = "MOTION_PHOTO_CHILD"] = 6;
             values[valuesById[7] = "HEVC_VIDEO_PARENT"] = 7;
             values[valuesById[8] = "HEVC_VIDEO_CHILD"] = 8;
+            values[valuesById[9] = "AV1_VIDEO_PARENT"] = 9;
+            values[valuesById[10] = "AV1_VIDEO_CHILD"] = 10;
+            values[valuesById[11] = "STREAMED_VIDEO_PARENT"] = 11;
+            values[valuesById[12] = "STREAMED_VIDEO_CHILD"] = 12;
+            values[valuesById[13] = "ORIGINAL_VIDEO_CHILD"] = 13;
+            values[valuesById[14] = "ORIGINAL_IMAGE_CHILD"] = 14;
+            values[valuesById[15] = "STREAMED_HEVC_VIDEO_CHILD"] = 15;
             return values;
         })();
 
@@ -33784,6 +35606,7 @@ export const proto = $root.proto = (() => {
             StatusAudienceMetadata.prototype.audienceType = null;
             StatusAudienceMetadata.prototype.listName = null;
             StatusAudienceMetadata.prototype.listEmoji = null;
+            StatusAudienceMetadata.prototype.orgId = null;
 
             let $oneOfFields;
 
@@ -33805,6 +35628,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusAudienceMetadata.prototype, "_orgId", {
+                get: $util.oneOfGetter($oneOfFields = ["orgId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             StatusAudienceMetadata.create = function create(properties) {
                 return new StatusAudienceMetadata(properties);
             };
@@ -33822,6 +35651,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(18).string(m.listName);
                 if (m.listEmoji != null && Object.hasOwnProperty.call(m, "listEmoji"))
                     w.uint32(26).string(m.listEmoji);
+                if (m.orgId != null && Object.hasOwnProperty.call(m, "orgId"))
+                    w.uint32(34).string(m.orgId);
                 return w;
             };
 
@@ -33858,6 +35689,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 3: {
                             m.listEmoji = r.string();
+                            break;
+                        }
+                    case 4: {
+                            m.orgId = r.string();
                             break;
                         }
                     default:
@@ -33898,12 +35733,23 @@ export const proto = $root.proto = (() => {
                 case 1:
                     m.audienceType = 1;
                     break;
+                case "CUSTOM_LIST":
+                case 2:
+                    m.audienceType = 2;
+                    break;
+                case "ORG":
+                case 3:
+                    m.audienceType = 3;
+                    break;
                 }
                 if (d.listName != null) {
                     m.listName = String(d.listName);
                 }
                 if (d.listEmoji != null) {
                     m.listEmoji = String(d.listEmoji);
+                }
+                if (d.orgId != null) {
+                    m.orgId = String(d.orgId);
                 }
                 return m;
             };
@@ -33931,6 +35777,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._listEmoji = "listEmoji";
                 }
+                if (m.orgId != null && Object.hasOwnProperty.call(m, "orgId")) {
+                    d.orgId = m.orgId;
+                    if (o.oneofs)
+                        d._orgId = "orgId";
+                }
                 return d;
             };
 
@@ -33949,6 +35800,8 @@ export const proto = $root.proto = (() => {
                 const valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "UNKNOWN"] = 0;
                 values[valuesById[1] = "CLOSE_FRIENDS"] = 1;
+                values[valuesById[2] = "CUSTOM_LIST"] = 2;
+                values[valuesById[3] = "ORG"] = 3;
                 return values;
             })();
 
@@ -34116,6 +35969,7 @@ export const proto = $root.proto = (() => {
         function Conversation(p) {
             this.messages = [];
             this.participant = [];
+            this.groupRootKeys = [];
             if (p)
                 for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
                     if (p[ks[i]] != null && ks[i] !== "__proto__")
@@ -34186,6 +36040,13 @@ export const proto = $root.proto = (() => {
         Conversation.prototype.authAgentObaPhoneNumber = null;
         Conversation.prototype.identityVerification = null;
         Conversation.prototype.acp2Setting = null;
+        Conversation.prototype.acp2HistoryWithheld = null;
+        Conversation.prototype.groupRootKeys = $util.emptyArray;
+        Conversation.prototype.isWorkGroup = null;
+        Conversation.prototype.nonE2EeType = null;
+        Conversation.prototype.contactAccountEncryptionAttestationType = null;
+        Conversation.prototype.unreadReplyToMyMessageCount = null;
+        Conversation.prototype.draft = null;
 
         let $oneOfFields;
 
@@ -34561,6 +36422,42 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_acp2HistoryWithheld", {
+            get: $util.oneOfGetter($oneOfFields = ["acp2HistoryWithheld"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_isWorkGroup", {
+            get: $util.oneOfGetter($oneOfFields = ["isWorkGroup"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_nonE2EeType", {
+            get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_contactAccountEncryptionAttestationType", {
+            get: $util.oneOfGetter($oneOfFields = ["contactAccountEncryptionAttestationType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_unreadReplyToMyMessageCount", {
+            get: $util.oneOfGetter($oneOfFields = ["unreadReplyToMyMessageCount"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Conversation.prototype, "_draft", {
+            get: $util.oneOfGetter($oneOfFields = ["draft"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Conversation.create = function create(properties) {
             return new Conversation(properties);
         };
@@ -34704,6 +36601,22 @@ export const proto = $root.proto = (() => {
                 $root.proto.IdentityVerificationState.encode(m.identityVerification, w.uint32(506).fork(), q + 1).ldelim();
             if (m.acp2Setting != null && Object.hasOwnProperty.call(m, "acp2Setting"))
                 $root.proto.ACP2Setting.encode(m.acp2Setting, w.uint32(514).fork(), q + 1).ldelim();
+            if (m.acp2HistoryWithheld != null && Object.hasOwnProperty.call(m, "acp2HistoryWithheld"))
+                w.uint32(520).bool(m.acp2HistoryWithheld);
+            if (m.groupRootKeys != null && m.groupRootKeys.length) {
+                for (var i = 0; i < m.groupRootKeys.length; ++i)
+                    $root.proto.GroupRootKey.encode(m.groupRootKeys[i], w.uint32(530).fork(), q + 1).ldelim();
+            }
+            if (m.isWorkGroup != null && Object.hasOwnProperty.call(m, "isWorkGroup"))
+                w.uint32(536).bool(m.isWorkGroup);
+            if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType"))
+                w.uint32(544).int32(m.nonE2EeType);
+            if (m.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(m, "contactAccountEncryptionAttestationType"))
+                w.uint32(552).int32(m.contactAccountEncryptionAttestationType);
+            if (m.unreadReplyToMyMessageCount != null && Object.hasOwnProperty.call(m, "unreadReplyToMyMessageCount"))
+                w.uint32(560).uint32(m.unreadReplyToMyMessageCount);
+            if (m.draft != null && Object.hasOwnProperty.call(m, "draft"))
+                $root.proto.ConversationDraft.encode(m.draft, w.uint32(570).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -34988,6 +36901,36 @@ export const proto = $root.proto = (() => {
                     }
                 case 64: {
                         m.acp2Setting = $root.proto.ACP2Setting.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 65: {
+                        m.acp2HistoryWithheld = r.bool();
+                        break;
+                    }
+                case 66: {
+                        if (!(m.groupRootKeys && m.groupRootKeys.length))
+                            m.groupRootKeys = [];
+                        m.groupRootKeys.push($root.proto.GroupRootKey.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                case 67: {
+                        m.isWorkGroup = r.bool();
+                        break;
+                    }
+                case 68: {
+                        m.nonE2EeType = r.int32();
+                        break;
+                    }
+                case 69: {
+                        m.contactAccountEncryptionAttestationType = r.int32();
+                        break;
+                    }
+                case 70: {
+                        m.unreadReplyToMyMessageCount = r.uint32();
+                        break;
+                    }
+                case 71: {
+                        m.draft = $root.proto.ConversationDraft.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -35393,6 +37336,53 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.Conversation.acp2Setting: object expected");
                 m.acp2Setting = $root.proto.ACP2Setting.fromObject(d.acp2Setting, n + 1);
             }
+            if (d.acp2HistoryWithheld != null) {
+                m.acp2HistoryWithheld = Boolean(d.acp2HistoryWithheld);
+            }
+            if (d.groupRootKeys) {
+                if (!Array.isArray(d.groupRootKeys))
+                    throw TypeError(".proto.Conversation.groupRootKeys: array expected");
+                m.groupRootKeys = [];
+                for (var i = 0; i < d.groupRootKeys.length; ++i) {
+                    if (!$util.isObject(d.groupRootKeys[i]))
+                        throw TypeError(".proto.Conversation.groupRootKeys: object expected");
+                    m.groupRootKeys[i] = $root.proto.GroupRootKey.fromObject(d.groupRootKeys[i], n + 1);
+                }
+            }
+            if (d.isWorkGroup != null) {
+                m.isWorkGroup = Boolean(d.isWorkGroup);
+            }
+            if (d.nonE2EeType != null) {
+                m.nonE2EeType = d.nonE2EeType | 0;
+            }
+            switch (d.contactAccountEncryptionAttestationType) {
+            default:
+                if (typeof d.contactAccountEncryptionAttestationType === "number") {
+                    m.contactAccountEncryptionAttestationType = d.contactAccountEncryptionAttestationType;
+                    break;
+                }
+                break;
+            case "E2EE":
+            case 0:
+                m.contactAccountEncryptionAttestationType = 0;
+                break;
+            case "HYBRID_E2EE":
+            case 1:
+                m.contactAccountEncryptionAttestationType = 1;
+                break;
+            case "NON_E2EE":
+            case 2:
+                m.contactAccountEncryptionAttestationType = 2;
+                break;
+            }
+            if (d.unreadReplyToMyMessageCount != null) {
+                m.unreadReplyToMyMessageCount = d.unreadReplyToMyMessageCount >>> 0;
+            }
+            if (d.draft != null) {
+                if (!$util.isObject(d.draft))
+                    throw TypeError(".proto.Conversation.draft: object expected");
+                m.draft = $root.proto.ConversationDraft.fromObject(d.draft, n + 1);
+            }
             return m;
         };
 
@@ -35407,6 +37397,7 @@ export const proto = $root.proto = (() => {
             if (o.arrays || o.defaults) {
                 d.messages = [];
                 d.participant = [];
+                d.groupRootKeys = [];
             }
             if (m.id != null && Object.hasOwnProperty.call(m, "id")) {
                 d.id = m.id;
@@ -35775,6 +37766,42 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._acp2Setting = "acp2Setting";
             }
+            if (m.acp2HistoryWithheld != null && Object.hasOwnProperty.call(m, "acp2HistoryWithheld")) {
+                d.acp2HistoryWithheld = m.acp2HistoryWithheld;
+                if (o.oneofs)
+                    d._acp2HistoryWithheld = "acp2HistoryWithheld";
+            }
+            if (m.groupRootKeys && m.groupRootKeys.length) {
+                d.groupRootKeys = [];
+                for (var j = 0; j < m.groupRootKeys.length; ++j) {
+                    d.groupRootKeys[j] = $root.proto.GroupRootKey.toObject(m.groupRootKeys[j], o, q + 1);
+                }
+            }
+            if (m.isWorkGroup != null && Object.hasOwnProperty.call(m, "isWorkGroup")) {
+                d.isWorkGroup = m.isWorkGroup;
+                if (o.oneofs)
+                    d._isWorkGroup = "isWorkGroup";
+            }
+            if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType")) {
+                d.nonE2EeType = m.nonE2EeType;
+                if (o.oneofs)
+                    d._nonE2EeType = "nonE2EeType";
+            }
+            if (m.contactAccountEncryptionAttestationType != null && Object.hasOwnProperty.call(m, "contactAccountEncryptionAttestationType")) {
+                d.contactAccountEncryptionAttestationType = o.enums === String ? $root.proto.NonE2EEAttestation.AccountType[m.contactAccountEncryptionAttestationType] === undefined ? m.contactAccountEncryptionAttestationType : $root.proto.NonE2EEAttestation.AccountType[m.contactAccountEncryptionAttestationType] : m.contactAccountEncryptionAttestationType;
+                if (o.oneofs)
+                    d._contactAccountEncryptionAttestationType = "contactAccountEncryptionAttestationType";
+            }
+            if (m.unreadReplyToMyMessageCount != null && Object.hasOwnProperty.call(m, "unreadReplyToMyMessageCount")) {
+                d.unreadReplyToMyMessageCount = m.unreadReplyToMyMessageCount;
+                if (o.oneofs)
+                    d._unreadReplyToMyMessageCount = "unreadReplyToMyMessageCount";
+            }
+            if (m.draft != null && Object.hasOwnProperty.call(m, "draft")) {
+                d.draft = $root.proto.ConversationDraft.toObject(m.draft, o, q + 1);
+                if (o.oneofs)
+                    d._draft = "draft";
+            }
             return d;
         };
 
@@ -35810,6 +37837,183 @@ export const proto = $root.proto = (() => {
         return Conversation;
     })();
 
+    proto.ConversationDraft = (function() {
+
+        function ConversationDraft(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        ConversationDraft.prototype.content = null;
+        ConversationDraft.prototype.editTimestampMs = null;
+        ConversationDraft.prototype.editorDeviceId = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_content", {
+            get: $util.oneOfGetter($oneOfFields = ["content"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_editTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ConversationDraft.prototype, "_editorDeviceId", {
+            get: $util.oneOfGetter($oneOfFields = ["editorDeviceId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        ConversationDraft.create = function create(properties) {
+            return new ConversationDraft(properties);
+        };
+
+        ConversationDraft.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.content != null && Object.hasOwnProperty.call(m, "content"))
+                $root.proto.Message.encode(m.content, w.uint32(10).fork(), q + 1).ldelim();
+            if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs"))
+                w.uint32(16).int64(m.editTimestampMs);
+            if (m.editorDeviceId != null && Object.hasOwnProperty.call(m, "editorDeviceId"))
+                w.uint32(24).uint32(m.editorDeviceId);
+            return w;
+        };
+
+        ConversationDraft.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.ConversationDraft();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.content = $root.proto.Message.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 2: {
+                        m.editTimestampMs = r.int64();
+                        break;
+                    }
+                case 3: {
+                        m.editorDeviceId = r.uint32();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        ConversationDraft.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.ConversationDraft)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.ConversationDraft: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.ConversationDraft();
+            if (d.content != null) {
+                if (!$util.isObject(d.content))
+                    throw TypeError(".proto.ConversationDraft.content: object expected");
+                m.content = $root.proto.Message.fromObject(d.content, n + 1);
+            }
+            if (d.editTimestampMs != null) {
+                if ($util.Long)
+                    m.editTimestampMs = $util.Long.fromValue(d.editTimestampMs, false);
+                else if (typeof d.editTimestampMs === "string")
+                    m.editTimestampMs = parseInt(d.editTimestampMs, 10);
+                else if (typeof d.editTimestampMs === "number")
+                    m.editTimestampMs = d.editTimestampMs;
+                else if (typeof d.editTimestampMs === "object")
+                    m.editTimestampMs = new $util.LongBits(d.editTimestampMs.low >>> 0, d.editTimestampMs.high >>> 0).toNumber();
+            }
+            if (d.editorDeviceId != null) {
+                m.editorDeviceId = d.editorDeviceId >>> 0;
+            }
+            return m;
+        };
+
+        ConversationDraft.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.content != null && Object.hasOwnProperty.call(m, "content")) {
+                d.content = $root.proto.Message.toObject(m.content, o, q + 1);
+                if (o.oneofs)
+                    d._content = "content";
+            }
+            if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.editTimestampMs = typeof m.editTimestampMs === "number" ? BigInt(m.editTimestampMs) : $util.Long.fromBits(m.editTimestampMs.low >>> 0, m.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof m.editTimestampMs === "number")
+                    d.editTimestampMs = o.longs === String ? String(m.editTimestampMs) : m.editTimestampMs;
+                else
+                    d.editTimestampMs = o.longs === String ? longToString(m.editTimestampMs) : o.longs === Number ? longToNumber(m.editTimestampMs) : m.editTimestampMs;
+                if (o.oneofs)
+                    d._editTimestampMs = "editTimestampMs";
+            }
+            if (m.editorDeviceId != null && Object.hasOwnProperty.call(m, "editorDeviceId")) {
+                d.editorDeviceId = m.editorDeviceId;
+                if (o.oneofs)
+                    d._editorDeviceId = "editorDeviceId";
+            }
+            return d;
+        };
+
+        ConversationDraft.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        ConversationDraft.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.ConversationDraft";
+        };
+
+        return ConversationDraft;
+    })();
+
     proto.DeviceCapabilities = (function() {
 
         function DeviceCapabilities(p) {
@@ -35828,6 +38032,14 @@ export const proto = $root.proto = (() => {
         DeviceCapabilities.prototype.aiFbidMigration = null;
         DeviceCapabilities.prototype.bizAiSettingsSync = null;
         DeviceCapabilities.prototype.contactRefresh = null;
+        DeviceCapabilities.prototype.reverseHistorySync = null;
+        DeviceCapabilities.prototype.newsletterChatsMigration = null;
+        DeviceCapabilities.prototype.hostWriteMutationSupport = null;
+        DeviceCapabilities.prototype.bizAiWebOnboarding = null;
+        DeviceCapabilities.prototype.phoneNumberSharing = null;
+        DeviceCapabilities.prototype.recentConversationsOnDemand = null;
+        DeviceCapabilities.prototype.aiMuseJarvisGzip = null;
+        DeviceCapabilities.prototype.draftSync = null;
 
         let $oneOfFields;
 
@@ -35885,6 +38097,54 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_reverseHistorySync", {
+            get: $util.oneOfGetter($oneOfFields = ["reverseHistorySync"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_newsletterChatsMigration", {
+            get: $util.oneOfGetter($oneOfFields = ["newsletterChatsMigration"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_hostWriteMutationSupport", {
+            get: $util.oneOfGetter($oneOfFields = ["hostWriteMutationSupport"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_bizAiWebOnboarding", {
+            get: $util.oneOfGetter($oneOfFields = ["bizAiWebOnboarding"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_phoneNumberSharing", {
+            get: $util.oneOfGetter($oneOfFields = ["phoneNumberSharing"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_recentConversationsOnDemand", {
+            get: $util.oneOfGetter($oneOfFields = ["recentConversationsOnDemand"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_aiMuseJarvisGzip", {
+            get: $util.oneOfGetter($oneOfFields = ["aiMuseJarvisGzip"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_draftSync", {
+            get: $util.oneOfGetter($oneOfFields = ["draftSync"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         DeviceCapabilities.create = function create(properties) {
             return new DeviceCapabilities(properties);
         };
@@ -35914,6 +38174,22 @@ export const proto = $root.proto = (() => {
                 $root.proto.DeviceCapabilities.BizAiSettingsSync.encode(m.bizAiSettingsSync, w.uint32(66).fork(), q + 1).ldelim();
             if (m.contactRefresh != null && Object.hasOwnProperty.call(m, "contactRefresh"))
                 $root.proto.DeviceCapabilities.ContactRefresh.encode(m.contactRefresh, w.uint32(74).fork(), q + 1).ldelim();
+            if (m.reverseHistorySync != null && Object.hasOwnProperty.call(m, "reverseHistorySync"))
+                $root.proto.DeviceCapabilities.ReverseHistorySync.encode(m.reverseHistorySync, w.uint32(82).fork(), q + 1).ldelim();
+            if (m.newsletterChatsMigration != null && Object.hasOwnProperty.call(m, "newsletterChatsMigration"))
+                $root.proto.DeviceCapabilities.NewsletterChatsMigration.encode(m.newsletterChatsMigration, w.uint32(90).fork(), q + 1).ldelim();
+            if (m.hostWriteMutationSupport != null && Object.hasOwnProperty.call(m, "hostWriteMutationSupport"))
+                $root.proto.DeviceCapabilities.HostWriteMutationSupport.encode(m.hostWriteMutationSupport, w.uint32(98).fork(), q + 1).ldelim();
+            if (m.bizAiWebOnboarding != null && Object.hasOwnProperty.call(m, "bizAiWebOnboarding"))
+                $root.proto.DeviceCapabilities.BizAiWebOnboarding.encode(m.bizAiWebOnboarding, w.uint32(106).fork(), q + 1).ldelim();
+            if (m.phoneNumberSharing != null && Object.hasOwnProperty.call(m, "phoneNumberSharing"))
+                $root.proto.DeviceCapabilities.PhoneNumberSharing.encode(m.phoneNumberSharing, w.uint32(114).fork(), q + 1).ldelim();
+            if (m.recentConversationsOnDemand != null && Object.hasOwnProperty.call(m, "recentConversationsOnDemand"))
+                $root.proto.DeviceCapabilities.RecentConversationsOnDemand.encode(m.recentConversationsOnDemand, w.uint32(122).fork(), q + 1).ldelim();
+            if (m.aiMuseJarvisGzip != null && Object.hasOwnProperty.call(m, "aiMuseJarvisGzip"))
+                $root.proto.DeviceCapabilities.AiMuseJarvisGzip.encode(m.aiMuseJarvisGzip, w.uint32(130).fork(), q + 1).ldelim();
+            if (m.draftSync != null && Object.hasOwnProperty.call(m, "draftSync"))
+                $root.proto.DeviceCapabilities.DraftSync.encode(m.draftSync, w.uint32(138).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -35974,6 +38250,38 @@ export const proto = $root.proto = (() => {
                     }
                 case 9: {
                         m.contactRefresh = $root.proto.DeviceCapabilities.ContactRefresh.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 10: {
+                        m.reverseHistorySync = $root.proto.DeviceCapabilities.ReverseHistorySync.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 11: {
+                        m.newsletterChatsMigration = $root.proto.DeviceCapabilities.NewsletterChatsMigration.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 12: {
+                        m.hostWriteMutationSupport = $root.proto.DeviceCapabilities.HostWriteMutationSupport.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 13: {
+                        m.bizAiWebOnboarding = $root.proto.DeviceCapabilities.BizAiWebOnboarding.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 14: {
+                        m.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 15: {
+                        m.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 16: {
+                        m.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 17: {
+                        m.draftSync = $root.proto.DeviceCapabilities.DraftSync.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -36074,6 +38382,46 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.DeviceCapabilities.contactRefresh: object expected");
                 m.contactRefresh = $root.proto.DeviceCapabilities.ContactRefresh.fromObject(d.contactRefresh, n + 1);
             }
+            if (d.reverseHistorySync != null) {
+                if (!$util.isObject(d.reverseHistorySync))
+                    throw TypeError(".proto.DeviceCapabilities.reverseHistorySync: object expected");
+                m.reverseHistorySync = $root.proto.DeviceCapabilities.ReverseHistorySync.fromObject(d.reverseHistorySync, n + 1);
+            }
+            if (d.newsletterChatsMigration != null) {
+                if (!$util.isObject(d.newsletterChatsMigration))
+                    throw TypeError(".proto.DeviceCapabilities.newsletterChatsMigration: object expected");
+                m.newsletterChatsMigration = $root.proto.DeviceCapabilities.NewsletterChatsMigration.fromObject(d.newsletterChatsMigration, n + 1);
+            }
+            if (d.hostWriteMutationSupport != null) {
+                if (!$util.isObject(d.hostWriteMutationSupport))
+                    throw TypeError(".proto.DeviceCapabilities.hostWriteMutationSupport: object expected");
+                m.hostWriteMutationSupport = $root.proto.DeviceCapabilities.HostWriteMutationSupport.fromObject(d.hostWriteMutationSupport, n + 1);
+            }
+            if (d.bizAiWebOnboarding != null) {
+                if (!$util.isObject(d.bizAiWebOnboarding))
+                    throw TypeError(".proto.DeviceCapabilities.bizAiWebOnboarding: object expected");
+                m.bizAiWebOnboarding = $root.proto.DeviceCapabilities.BizAiWebOnboarding.fromObject(d.bizAiWebOnboarding, n + 1);
+            }
+            if (d.phoneNumberSharing != null) {
+                if (!$util.isObject(d.phoneNumberSharing))
+                    throw TypeError(".proto.DeviceCapabilities.phoneNumberSharing: object expected");
+                m.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.fromObject(d.phoneNumberSharing, n + 1);
+            }
+            if (d.recentConversationsOnDemand != null) {
+                if (!$util.isObject(d.recentConversationsOnDemand))
+                    throw TypeError(".proto.DeviceCapabilities.recentConversationsOnDemand: object expected");
+                m.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.fromObject(d.recentConversationsOnDemand, n + 1);
+            }
+            if (d.aiMuseJarvisGzip != null) {
+                if (!$util.isObject(d.aiMuseJarvisGzip))
+                    throw TypeError(".proto.DeviceCapabilities.aiMuseJarvisGzip: object expected");
+                m.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.fromObject(d.aiMuseJarvisGzip, n + 1);
+            }
+            if (d.draftSync != null) {
+                if (!$util.isObject(d.draftSync))
+                    throw TypeError(".proto.DeviceCapabilities.draftSync: object expected");
+                m.draftSync = $root.proto.DeviceCapabilities.DraftSync.fromObject(d.draftSync, n + 1);
+            }
             return m;
         };
 
@@ -36129,6 +38477,46 @@ export const proto = $root.proto = (() => {
                 d.contactRefresh = $root.proto.DeviceCapabilities.ContactRefresh.toObject(m.contactRefresh, o, q + 1);
                 if (o.oneofs)
                     d._contactRefresh = "contactRefresh";
+            }
+            if (m.reverseHistorySync != null && Object.hasOwnProperty.call(m, "reverseHistorySync")) {
+                d.reverseHistorySync = $root.proto.DeviceCapabilities.ReverseHistorySync.toObject(m.reverseHistorySync, o, q + 1);
+                if (o.oneofs)
+                    d._reverseHistorySync = "reverseHistorySync";
+            }
+            if (m.newsletterChatsMigration != null && Object.hasOwnProperty.call(m, "newsletterChatsMigration")) {
+                d.newsletterChatsMigration = $root.proto.DeviceCapabilities.NewsletterChatsMigration.toObject(m.newsletterChatsMigration, o, q + 1);
+                if (o.oneofs)
+                    d._newsletterChatsMigration = "newsletterChatsMigration";
+            }
+            if (m.hostWriteMutationSupport != null && Object.hasOwnProperty.call(m, "hostWriteMutationSupport")) {
+                d.hostWriteMutationSupport = $root.proto.DeviceCapabilities.HostWriteMutationSupport.toObject(m.hostWriteMutationSupport, o, q + 1);
+                if (o.oneofs)
+                    d._hostWriteMutationSupport = "hostWriteMutationSupport";
+            }
+            if (m.bizAiWebOnboarding != null && Object.hasOwnProperty.call(m, "bizAiWebOnboarding")) {
+                d.bizAiWebOnboarding = $root.proto.DeviceCapabilities.BizAiWebOnboarding.toObject(m.bizAiWebOnboarding, o, q + 1);
+                if (o.oneofs)
+                    d._bizAiWebOnboarding = "bizAiWebOnboarding";
+            }
+            if (m.phoneNumberSharing != null && Object.hasOwnProperty.call(m, "phoneNumberSharing")) {
+                d.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.toObject(m.phoneNumberSharing, o, q + 1);
+                if (o.oneofs)
+                    d._phoneNumberSharing = "phoneNumberSharing";
+            }
+            if (m.recentConversationsOnDemand != null && Object.hasOwnProperty.call(m, "recentConversationsOnDemand")) {
+                d.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.toObject(m.recentConversationsOnDemand, o, q + 1);
+                if (o.oneofs)
+                    d._recentConversationsOnDemand = "recentConversationsOnDemand";
+            }
+            if (m.aiMuseJarvisGzip != null && Object.hasOwnProperty.call(m, "aiMuseJarvisGzip")) {
+                d.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.toObject(m.aiMuseJarvisGzip, o, q + 1);
+                if (o.oneofs)
+                    d._aiMuseJarvisGzip = "aiMuseJarvisGzip";
+            }
+            if (m.draftSync != null && Object.hasOwnProperty.call(m, "draftSync")) {
+                d.draftSync = $root.proto.DeviceCapabilities.DraftSync.toObject(m.draftSync, o, q + 1);
+                if (o.oneofs)
+                    d._draftSync = "draftSync";
             }
             return d;
         };
@@ -36296,6 +38684,127 @@ export const proto = $root.proto = (() => {
             };
 
             return AiFbidMigration;
+        })();
+
+        DeviceCapabilities.AiMuseJarvisGzip = (function() {
+
+            function AiMuseJarvisGzip(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            AiMuseJarvisGzip.prototype.supportVersion = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(AiMuseJarvisGzip.prototype, "_supportVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["supportVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            AiMuseJarvisGzip.create = function create(properties) {
+                return new AiMuseJarvisGzip(properties);
+            };
+
+            AiMuseJarvisGzip.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.supportVersion != null && Object.hasOwnProperty.call(m, "supportVersion"))
+                    w.uint32(8).uint32(m.supportVersion);
+                return w;
+            };
+
+            AiMuseJarvisGzip.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.AiMuseJarvisGzip();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.supportVersion = r.uint32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            AiMuseJarvisGzip.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.AiMuseJarvisGzip)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.AiMuseJarvisGzip: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.AiMuseJarvisGzip();
+                if (d.supportVersion != null) {
+                    m.supportVersion = d.supportVersion >>> 0;
+                }
+                return m;
+            };
+
+            AiMuseJarvisGzip.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.supportVersion != null && Object.hasOwnProperty.call(m, "supportVersion")) {
+                    d.supportVersion = m.supportVersion;
+                    if (o.oneofs)
+                        d._supportVersion = "supportVersion";
+                }
+                return d;
+            };
+
+            AiMuseJarvisGzip.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            AiMuseJarvisGzip.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.AiMuseJarvisGzip";
+            };
+
+            return AiMuseJarvisGzip;
         })();
 
         DeviceCapabilities.AiThread = (function() {
@@ -36563,6 +39072,127 @@ export const proto = $root.proto = (() => {
             };
 
             return BizAiSettingsSync;
+        })();
+
+        DeviceCapabilities.BizAiWebOnboarding = (function() {
+
+            function BizAiWebOnboarding(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            BizAiWebOnboarding.prototype.version = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(BizAiWebOnboarding.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            BizAiWebOnboarding.create = function create(properties) {
+                return new BizAiWebOnboarding(properties);
+            };
+
+            BizAiWebOnboarding.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.version != null && Object.hasOwnProperty.call(m, "version"))
+                    w.uint32(8).uint32(m.version);
+                return w;
+            };
+
+            BizAiWebOnboarding.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.BizAiWebOnboarding();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.version = r.uint32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            BizAiWebOnboarding.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.BizAiWebOnboarding)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.BizAiWebOnboarding: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.BizAiWebOnboarding();
+                if (d.version != null) {
+                    m.version = d.version >>> 0;
+                }
+                return m;
+            };
+
+            BizAiWebOnboarding.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.version != null && Object.hasOwnProperty.call(m, "version")) {
+                    d.version = m.version;
+                    if (o.oneofs)
+                        d._version = "version";
+                }
+                return d;
+            };
+
+            BizAiWebOnboarding.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            BizAiWebOnboarding.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.BizAiWebOnboarding";
+            };
+
+            return BizAiWebOnboarding;
         })();
 
         DeviceCapabilities.BusinessBroadcast = (function() {
@@ -36920,6 +39550,254 @@ export const proto = $root.proto = (() => {
             return ContactRefresh;
         })();
 
+        DeviceCapabilities.DraftSync = (function() {
+
+            function DraftSync(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            DraftSync.prototype.version = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(DraftSync.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            DraftSync.create = function create(properties) {
+                return new DraftSync(properties);
+            };
+
+            DraftSync.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.version != null && Object.hasOwnProperty.call(m, "version"))
+                    w.uint32(8).uint32(m.version);
+                return w;
+            };
+
+            DraftSync.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.DraftSync();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.version = r.uint32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            DraftSync.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.DraftSync)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.DraftSync: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.DraftSync();
+                if (d.version != null) {
+                    m.version = d.version >>> 0;
+                }
+                return m;
+            };
+
+            DraftSync.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.version != null && Object.hasOwnProperty.call(m, "version")) {
+                    d.version = m.version;
+                    if (o.oneofs)
+                        d._version = "version";
+                }
+                return d;
+            };
+
+            DraftSync.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            DraftSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.DraftSync";
+            };
+
+            return DraftSync;
+        })();
+
+        DeviceCapabilities.HostWriteMutationSupport = (function() {
+
+            function HostWriteMutationSupport(p) {
+                this.mutationNames = [];
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            HostWriteMutationSupport.prototype.mutationNames = $util.emptyArray;
+
+            HostWriteMutationSupport.create = function create(properties) {
+                return new HostWriteMutationSupport(properties);
+            };
+
+            HostWriteMutationSupport.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.mutationNames != null && m.mutationNames.length) {
+                    for (var i = 0; i < m.mutationNames.length; ++i)
+                        w.uint32(10).string(m.mutationNames[i]);
+                }
+                return w;
+            };
+
+            HostWriteMutationSupport.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.HostWriteMutationSupport();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            if (!(m.mutationNames && m.mutationNames.length))
+                                m.mutationNames = [];
+                            m.mutationNames.push(r.string());
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            HostWriteMutationSupport.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.HostWriteMutationSupport)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.HostWriteMutationSupport: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.HostWriteMutationSupport();
+                if (d.mutationNames) {
+                    if (!Array.isArray(d.mutationNames))
+                        throw TypeError(".proto.DeviceCapabilities.HostWriteMutationSupport.mutationNames: array expected");
+                    m.mutationNames = [];
+                    for (var i = 0; i < d.mutationNames.length; ++i) {
+                        m.mutationNames[i] = String(d.mutationNames[i]);
+                    }
+                }
+                return m;
+            };
+
+            HostWriteMutationSupport.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.mutationNames = [];
+                }
+                if (m.mutationNames && m.mutationNames.length) {
+                    d.mutationNames = [];
+                    for (var j = 0; j < m.mutationNames.length; ++j) {
+                        d.mutationNames[j] = m.mutationNames[j];
+                    }
+                }
+                return d;
+            };
+
+            HostWriteMutationSupport.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            HostWriteMutationSupport.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.HostWriteMutationSupport";
+            };
+
+            return HostWriteMutationSupport;
+        })();
+
         DeviceCapabilities.LIDMigration = (function() {
 
             function LIDMigration(p) {
@@ -37059,6 +39937,584 @@ export const proto = $root.proto = (() => {
             values[valuesById[1] = "RECEIVER_ENABLED"] = 1;
             values[valuesById[2] = "SENDER_ENABLED"] = 2;
             return values;
+        })();
+
+        DeviceCapabilities.NewsletterChatsMigration = (function() {
+
+            function NewsletterChatsMigration(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            NewsletterChatsMigration.prototype.effectiveMigrated = null;
+            NewsletterChatsMigration.prototype.countdownEndsAt = null;
+            NewsletterChatsMigration.prototype.rolledBack = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_effectiveMigrated", {
+                get: $util.oneOfGetter($oneOfFields = ["effectiveMigrated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_countdownEndsAt", {
+                get: $util.oneOfGetter($oneOfFields = ["countdownEndsAt"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
+                get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            NewsletterChatsMigration.create = function create(properties) {
+                return new NewsletterChatsMigration(properties);
+            };
+
+            NewsletterChatsMigration.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.effectiveMigrated != null && Object.hasOwnProperty.call(m, "effectiveMigrated"))
+                    w.uint32(8).bool(m.effectiveMigrated);
+                if (m.countdownEndsAt != null && Object.hasOwnProperty.call(m, "countdownEndsAt"))
+                    w.uint32(16).int64(m.countdownEndsAt);
+                if (m.rolledBack != null && Object.hasOwnProperty.call(m, "rolledBack"))
+                    w.uint32(24).bool(m.rolledBack);
+                return w;
+            };
+
+            NewsletterChatsMigration.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.NewsletterChatsMigration();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.effectiveMigrated = r.bool();
+                            break;
+                        }
+                    case 2: {
+                            m.countdownEndsAt = r.int64();
+                            break;
+                        }
+                    case 3: {
+                            m.rolledBack = r.bool();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            NewsletterChatsMigration.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.NewsletterChatsMigration)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.NewsletterChatsMigration: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.NewsletterChatsMigration();
+                if (d.effectiveMigrated != null) {
+                    m.effectiveMigrated = Boolean(d.effectiveMigrated);
+                }
+                if (d.countdownEndsAt != null) {
+                    if ($util.Long)
+                        m.countdownEndsAt = $util.Long.fromValue(d.countdownEndsAt, false);
+                    else if (typeof d.countdownEndsAt === "string")
+                        m.countdownEndsAt = parseInt(d.countdownEndsAt, 10);
+                    else if (typeof d.countdownEndsAt === "number")
+                        m.countdownEndsAt = d.countdownEndsAt;
+                    else if (typeof d.countdownEndsAt === "object")
+                        m.countdownEndsAt = new $util.LongBits(d.countdownEndsAt.low >>> 0, d.countdownEndsAt.high >>> 0).toNumber();
+                }
+                if (d.rolledBack != null) {
+                    m.rolledBack = Boolean(d.rolledBack);
+                }
+                return m;
+            };
+
+            NewsletterChatsMigration.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.effectiveMigrated != null && Object.hasOwnProperty.call(m, "effectiveMigrated")) {
+                    d.effectiveMigrated = m.effectiveMigrated;
+                    if (o.oneofs)
+                        d._effectiveMigrated = "effectiveMigrated";
+                }
+                if (m.countdownEndsAt != null && Object.hasOwnProperty.call(m, "countdownEndsAt")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.countdownEndsAt = typeof m.countdownEndsAt === "number" ? BigInt(m.countdownEndsAt) : $util.Long.fromBits(m.countdownEndsAt.low >>> 0, m.countdownEndsAt.high >>> 0, false).toBigInt();
+                    else if (typeof m.countdownEndsAt === "number")
+                        d.countdownEndsAt = o.longs === String ? String(m.countdownEndsAt) : m.countdownEndsAt;
+                    else
+                        d.countdownEndsAt = o.longs === String ? longToString(m.countdownEndsAt) : o.longs === Number ? longToNumber(m.countdownEndsAt) : m.countdownEndsAt;
+                    if (o.oneofs)
+                        d._countdownEndsAt = "countdownEndsAt";
+                }
+                if (m.rolledBack != null && Object.hasOwnProperty.call(m, "rolledBack")) {
+                    d.rolledBack = m.rolledBack;
+                    if (o.oneofs)
+                        d._rolledBack = "rolledBack";
+                }
+                return d;
+            };
+
+            NewsletterChatsMigration.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            NewsletterChatsMigration.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.NewsletterChatsMigration";
+            };
+
+            return NewsletterChatsMigration;
+        })();
+
+        DeviceCapabilities.PhoneNumberSharing = (function() {
+
+            function PhoneNumberSharing(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            PhoneNumberSharing.prototype.phoneSharingSupported = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PhoneNumberSharing.prototype, "_phoneSharingSupported", {
+                get: $util.oneOfGetter($oneOfFields = ["phoneSharingSupported"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            PhoneNumberSharing.create = function create(properties) {
+                return new PhoneNumberSharing(properties);
+            };
+
+            PhoneNumberSharing.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.phoneSharingSupported != null && Object.hasOwnProperty.call(m, "phoneSharingSupported"))
+                    w.uint32(8).bool(m.phoneSharingSupported);
+                return w;
+            };
+
+            PhoneNumberSharing.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.PhoneNumberSharing();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.phoneSharingSupported = r.bool();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            PhoneNumberSharing.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.PhoneNumberSharing)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.PhoneNumberSharing: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.PhoneNumberSharing();
+                if (d.phoneSharingSupported != null) {
+                    m.phoneSharingSupported = Boolean(d.phoneSharingSupported);
+                }
+                return m;
+            };
+
+            PhoneNumberSharing.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.phoneSharingSupported != null && Object.hasOwnProperty.call(m, "phoneSharingSupported")) {
+                    d.phoneSharingSupported = m.phoneSharingSupported;
+                    if (o.oneofs)
+                        d._phoneSharingSupported = "phoneSharingSupported";
+                }
+                return d;
+            };
+
+            PhoneNumberSharing.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            PhoneNumberSharing.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.PhoneNumberSharing";
+            };
+
+            return PhoneNumberSharing;
+        })();
+
+        DeviceCapabilities.RecentConversationsOnDemand = (function() {
+
+            function RecentConversationsOnDemand(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            RecentConversationsOnDemand.prototype.supported = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RecentConversationsOnDemand.prototype, "_supported", {
+                get: $util.oneOfGetter($oneOfFields = ["supported"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            RecentConversationsOnDemand.create = function create(properties) {
+                return new RecentConversationsOnDemand(properties);
+            };
+
+            RecentConversationsOnDemand.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.supported != null && Object.hasOwnProperty.call(m, "supported"))
+                    w.uint32(8).bool(m.supported);
+                return w;
+            };
+
+            RecentConversationsOnDemand.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.RecentConversationsOnDemand();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.supported = r.bool();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            RecentConversationsOnDemand.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.RecentConversationsOnDemand)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.RecentConversationsOnDemand: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.RecentConversationsOnDemand();
+                if (d.supported != null) {
+                    m.supported = Boolean(d.supported);
+                }
+                return m;
+            };
+
+            RecentConversationsOnDemand.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.supported != null && Object.hasOwnProperty.call(m, "supported")) {
+                    d.supported = m.supported;
+                    if (o.oneofs)
+                        d._supported = "supported";
+                }
+                return d;
+            };
+
+            RecentConversationsOnDemand.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            RecentConversationsOnDemand.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.RecentConversationsOnDemand";
+            };
+
+            return RecentConversationsOnDemand;
+        })();
+
+        DeviceCapabilities.ReverseHistorySync = (function() {
+
+            function ReverseHistorySync(p) {
+                this.enabledProducts = [];
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            ReverseHistorySync.prototype.enabledProducts = $util.emptyArray;
+
+            ReverseHistorySync.create = function create(properties) {
+                return new ReverseHistorySync(properties);
+            };
+
+            ReverseHistorySync.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.enabledProducts != null && m.enabledProducts.length) {
+                    w.uint32(10).fork();
+                    for (var i = 0; i < m.enabledProducts.length; ++i)
+                        w.int32(m.enabledProducts[i]);
+                    w.ldelim();
+                }
+                return w;
+            };
+
+            ReverseHistorySync.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.DeviceCapabilities.ReverseHistorySync();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            if (!(m.enabledProducts && m.enabledProducts.length))
+                                m.enabledProducts = [];
+                            if ((t & 7) === 2) {
+                                var c2 = r.uint32() + r.pos;
+                                if (c2 > r.len)
+                                    throw RangeError("index out of range");
+                                r.len = c2;
+                                while (r.pos < c2)
+                                    m.enabledProducts.push(r.int32());
+                                if (r.pos !== c2)
+                                    throw RangeError("index out of range");
+                                r.len = c;
+                            } else
+                                m.enabledProducts.push(r.int32());
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            ReverseHistorySync.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.DeviceCapabilities.ReverseHistorySync)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.DeviceCapabilities.ReverseHistorySync: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.DeviceCapabilities.ReverseHistorySync();
+                if (d.enabledProducts) {
+                    if (!Array.isArray(d.enabledProducts))
+                        throw TypeError(".proto.DeviceCapabilities.ReverseHistorySync.enabledProducts: array expected");
+                    m.enabledProducts = [];
+                    for (var i = 0; i < d.enabledProducts.length; ++i) {
+                        switch (d.enabledProducts[i]) {
+                        default:
+                            if (typeof d.enabledProducts[i] === "number") {
+                                m.enabledProducts[i] = d.enabledProducts[i];
+                                break;
+                            }
+                        case "PRODUCT_UNSPECIFIED":
+                        case 0:
+                            m.enabledProducts[i] = 0;
+                            break;
+                        case "HATCH":
+                        case 1:
+                            m.enabledProducts[i] = 1;
+                            break;
+                        }
+                    }
+                }
+                return m;
+            };
+
+            ReverseHistorySync.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.enabledProducts = [];
+                }
+                if (m.enabledProducts && m.enabledProducts.length) {
+                    d.enabledProducts = [];
+                    for (var j = 0; j < m.enabledProducts.length; ++j) {
+                        d.enabledProducts[j] = o.enums === String ? $root.proto.DeviceCapabilities.ReverseHistorySync.Product[m.enabledProducts[j]] === undefined ? m.enabledProducts[j] : $root.proto.DeviceCapabilities.ReverseHistorySync.Product[m.enabledProducts[j]] : m.enabledProducts[j];
+                    }
+                }
+                return d;
+            };
+
+            ReverseHistorySync.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            ReverseHistorySync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.DeviceCapabilities.ReverseHistorySync";
+            };
+
+            ReverseHistorySync.Product = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "PRODUCT_UNSPECIFIED"] = 0;
+                values[valuesById[1] = "HATCH"] = 1;
+                return values;
+            })();
+
+            return ReverseHistorySync;
         })();
 
         DeviceCapabilities.UserHasAvatar = (function() {
@@ -37716,6 +41172,7 @@ export const proto = $root.proto = (() => {
         DeviceProps.prototype.platformType = null;
         DeviceProps.prototype.requireFullSync = null;
         DeviceProps.prototype.historySyncConfig = null;
+        DeviceProps.prototype.deviceName = null;
 
         let $oneOfFields;
 
@@ -37749,6 +41206,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceProps.prototype, "_deviceName", {
+            get: $util.oneOfGetter($oneOfFields = ["deviceName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         DeviceProps.create = function create(properties) {
             return new DeviceProps(properties);
         };
@@ -37770,6 +41233,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(32).bool(m.requireFullSync);
             if (m.historySyncConfig != null && Object.hasOwnProperty.call(m, "historySyncConfig"))
                 $root.proto.DeviceProps.HistorySyncConfig.encode(m.historySyncConfig, w.uint32(42).fork(), q + 1).ldelim();
+            if (m.deviceName != null && Object.hasOwnProperty.call(m, "deviceName"))
+                w.uint32(50).string(m.deviceName);
             return w;
         };
 
@@ -37814,6 +41279,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 5: {
                         m.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 6: {
+                        m.deviceName = r.string();
                         break;
                     }
                 default:
@@ -37966,6 +41435,18 @@ export const proto = $root.proto = (() => {
             case 27:
                 m.platformType = 27;
                 break;
+            case "WAIL_WAI":
+            case 28:
+                m.platformType = 28;
+                break;
+            case "WAIL_ALEXA":
+            case 29:
+                m.platformType = 29;
+                break;
+            case "AUTOMOTIVE":
+            case 30:
+                m.platformType = 30;
+                break;
             }
             if (d.requireFullSync != null) {
                 m.requireFullSync = Boolean(d.requireFullSync);
@@ -37974,6 +41455,9 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.historySyncConfig))
                     throw TypeError(".proto.DeviceProps.historySyncConfig: object expected");
                 m.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.fromObject(d.historySyncConfig, n + 1);
+            }
+            if (d.deviceName != null) {
+                m.deviceName = String(d.deviceName);
             }
             return m;
         };
@@ -38010,6 +41494,11 @@ export const proto = $root.proto = (() => {
                 d.historySyncConfig = $root.proto.DeviceProps.HistorySyncConfig.toObject(m.historySyncConfig, o, q + 1);
                 if (o.oneofs)
                     d._historySyncConfig = "historySyncConfig";
+            }
+            if (m.deviceName != null && Object.hasOwnProperty.call(m, "deviceName")) {
+                d.deviceName = m.deviceName;
+                if (o.oneofs)
+                    d._deviceName = "deviceName";
             }
             return d;
         };
@@ -38265,6 +41754,9 @@ export const proto = $root.proto = (() => {
             HistorySyncConfig.prototype.supportedBotChannelFbids = $util.emptyArray;
             HistorySyncConfig.prototype.supportInlineContacts = null;
             HistorySyncConfig.prototype.supportNewsletter = null;
+            HistorySyncConfig.prototype.supportUniversalReachChat = null;
+            HistorySyncConfig.prototype.supportOmittedConversationMetadata = null;
+            HistorySyncConfig.prototype.supportDraftSync = null;
 
             let $oneOfFields;
 
@@ -38412,6 +41904,24 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportUniversalReachChat", {
+                get: $util.oneOfGetter($oneOfFields = ["supportUniversalReachChat"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportOmittedConversationMetadata", {
+                get: $util.oneOfGetter($oneOfFields = ["supportOmittedConversationMetadata"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportDraftSync", {
+                get: $util.oneOfGetter($oneOfFields = ["supportDraftSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             HistorySyncConfig.create = function create(properties) {
                 return new HistorySyncConfig(properties);
             };
@@ -38475,6 +41985,12 @@ export const proto = $root.proto = (() => {
                     w.uint32(192).bool(m.supportInlineContacts);
                 if (m.supportNewsletter != null && Object.hasOwnProperty.call(m, "supportNewsletter"))
                     w.uint32(200).bool(m.supportNewsletter);
+                if (m.supportUniversalReachChat != null && Object.hasOwnProperty.call(m, "supportUniversalReachChat"))
+                    w.uint32(208).bool(m.supportUniversalReachChat);
+                if (m.supportOmittedConversationMetadata != null && Object.hasOwnProperty.call(m, "supportOmittedConversationMetadata"))
+                    w.uint32(224).bool(m.supportOmittedConversationMetadata);
+                if (m.supportDraftSync != null && Object.hasOwnProperty.call(m, "supportDraftSync"))
+                    w.uint32(232).bool(m.supportDraftSync);
                 return w;
             };
 
@@ -38603,6 +42119,18 @@ export const proto = $root.proto = (() => {
                             m.supportNewsletter = r.bool();
                             break;
                         }
+                    case 26: {
+                            m.supportUniversalReachChat = r.bool();
+                            break;
+                        }
+                    case 28: {
+                            m.supportOmittedConversationMetadata = r.bool();
+                            break;
+                        }
+                    case 29: {
+                            m.supportDraftSync = r.bool();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -38705,6 +42233,15 @@ export const proto = $root.proto = (() => {
                 }
                 if (d.supportNewsletter != null) {
                     m.supportNewsletter = Boolean(d.supportNewsletter);
+                }
+                if (d.supportUniversalReachChat != null) {
+                    m.supportUniversalReachChat = Boolean(d.supportUniversalReachChat);
+                }
+                if (d.supportOmittedConversationMetadata != null) {
+                    m.supportOmittedConversationMetadata = Boolean(d.supportOmittedConversationMetadata);
+                }
+                if (d.supportDraftSync != null) {
+                    m.supportDraftSync = Boolean(d.supportDraftSync);
                 }
                 return m;
             };
@@ -38846,6 +42383,21 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._supportNewsletter = "supportNewsletter";
                 }
+                if (m.supportUniversalReachChat != null && Object.hasOwnProperty.call(m, "supportUniversalReachChat")) {
+                    d.supportUniversalReachChat = m.supportUniversalReachChat;
+                    if (o.oneofs)
+                        d._supportUniversalReachChat = "supportUniversalReachChat";
+                }
+                if (m.supportOmittedConversationMetadata != null && Object.hasOwnProperty.call(m, "supportOmittedConversationMetadata")) {
+                    d.supportOmittedConversationMetadata = m.supportOmittedConversationMetadata;
+                    if (o.oneofs)
+                        d._supportOmittedConversationMetadata = "supportOmittedConversationMetadata";
+                }
+                if (m.supportDraftSync != null && Object.hasOwnProperty.call(m, "supportDraftSync")) {
+                    d.supportDraftSync = m.supportDraftSync;
+                    if (o.oneofs)
+                        d._supportDraftSync = "supportDraftSync";
+                }
                 return d;
             };
 
@@ -38893,6 +42445,9 @@ export const proto = $root.proto = (() => {
             values[valuesById[25] = "WAIL"] = 25;
             values[valuesById[26] = "WASS"] = 26;
             values[valuesById[27] = "BUSINESS_BACK_OFFICE"] = 27;
+            values[valuesById[28] = "WAIL_WAI"] = 28;
+            values[valuesById[29] = "WAIL_ALEXA"] = 29;
+            values[valuesById[30] = "AUTOMOTIVE"] = 30;
             return values;
         })();
 
@@ -39151,6 +42706,306 @@ export const proto = $root.proto = (() => {
         })();
 
         return DisappearingMode;
+    })();
+
+    proto.DraftMessageSync = (function() {
+
+        function DraftMessageSync(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        DraftMessageSync.prototype.chatJid = null;
+        DraftMessageSync.prototype.altChatJid = null;
+        DraftMessageSync.prototype.action = null;
+        DraftMessageSync.prototype.editTimestampMs = null;
+        DraftMessageSync.prototype.draft = null;
+        DraftMessageSync.prototype.clearReason = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_chatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["chatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_altChatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["altChatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_action", {
+            get: $util.oneOfGetter($oneOfFields = ["action"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_editTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_draft", {
+            get: $util.oneOfGetter($oneOfFields = ["draft"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_clearReason", {
+            get: $util.oneOfGetter($oneOfFields = ["clearReason"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        DraftMessageSync.create = function create(properties) {
+            return new DraftMessageSync(properties);
+        };
+
+        DraftMessageSync.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.chatJid != null && Object.hasOwnProperty.call(m, "chatJid"))
+                w.uint32(10).string(m.chatJid);
+            if (m.altChatJid != null && Object.hasOwnProperty.call(m, "altChatJid"))
+                w.uint32(18).string(m.altChatJid);
+            if (m.action != null && Object.hasOwnProperty.call(m, "action"))
+                w.uint32(24).int32(m.action);
+            if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs"))
+                w.uint32(32).int64(m.editTimestampMs);
+            if (m.draft != null && Object.hasOwnProperty.call(m, "draft"))
+                $root.proto.Message.encode(m.draft, w.uint32(42).fork(), q + 1).ldelim();
+            if (m.clearReason != null && Object.hasOwnProperty.call(m, "clearReason"))
+                w.uint32(48).int32(m.clearReason);
+            return w;
+        };
+
+        DraftMessageSync.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.DraftMessageSync();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.chatJid = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.altChatJid = r.string();
+                        break;
+                    }
+                case 3: {
+                        m.action = r.int32();
+                        break;
+                    }
+                case 4: {
+                        m.editTimestampMs = r.int64();
+                        break;
+                    }
+                case 5: {
+                        m.draft = $root.proto.Message.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 6: {
+                        m.clearReason = r.int32();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        DraftMessageSync.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.DraftMessageSync)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.DraftMessageSync: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.DraftMessageSync();
+            if (d.chatJid != null) {
+                m.chatJid = String(d.chatJid);
+            }
+            if (d.altChatJid != null) {
+                m.altChatJid = String(d.altChatJid);
+            }
+            switch (d.action) {
+            default:
+                if (typeof d.action === "number") {
+                    m.action = d.action;
+                    break;
+                }
+                break;
+            case "ACTION_UNKNOWN":
+            case 0:
+                m.action = 0;
+                break;
+            case "SET":
+            case 1:
+                m.action = 1;
+                break;
+            case "CLEAR":
+            case 2:
+                m.action = 2;
+                break;
+            }
+            if (d.editTimestampMs != null) {
+                if ($util.Long)
+                    m.editTimestampMs = $util.Long.fromValue(d.editTimestampMs, false);
+                else if (typeof d.editTimestampMs === "string")
+                    m.editTimestampMs = parseInt(d.editTimestampMs, 10);
+                else if (typeof d.editTimestampMs === "number")
+                    m.editTimestampMs = d.editTimestampMs;
+                else if (typeof d.editTimestampMs === "object")
+                    m.editTimestampMs = new $util.LongBits(d.editTimestampMs.low >>> 0, d.editTimestampMs.high >>> 0).toNumber();
+            }
+            if (d.draft != null) {
+                if (!$util.isObject(d.draft))
+                    throw TypeError(".proto.DraftMessageSync.draft: object expected");
+                m.draft = $root.proto.Message.fromObject(d.draft, n + 1);
+            }
+            switch (d.clearReason) {
+            default:
+                if (typeof d.clearReason === "number") {
+                    m.clearReason = d.clearReason;
+                    break;
+                }
+                break;
+            case "CLEAR_REASON_UNKNOWN":
+            case 0:
+                m.clearReason = 0;
+                break;
+            case "USER_CLEARED":
+            case 1:
+                m.clearReason = 1;
+                break;
+            case "SENT":
+            case 2:
+                m.clearReason = 2;
+                break;
+            case "CHAT_LOCKED":
+            case 3:
+                m.clearReason = 3;
+                break;
+            case "REPLACED_BY_NON_TEXT":
+            case 4:
+                m.clearReason = 4;
+                break;
+            }
+            return m;
+        };
+
+        DraftMessageSync.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.chatJid != null && Object.hasOwnProperty.call(m, "chatJid")) {
+                d.chatJid = m.chatJid;
+                if (o.oneofs)
+                    d._chatJid = "chatJid";
+            }
+            if (m.altChatJid != null && Object.hasOwnProperty.call(m, "altChatJid")) {
+                d.altChatJid = m.altChatJid;
+                if (o.oneofs)
+                    d._altChatJid = "altChatJid";
+            }
+            if (m.action != null && Object.hasOwnProperty.call(m, "action")) {
+                d.action = o.enums === String ? $root.proto.DraftMessageSync.Action[m.action] === undefined ? m.action : $root.proto.DraftMessageSync.Action[m.action] : m.action;
+                if (o.oneofs)
+                    d._action = "action";
+            }
+            if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.editTimestampMs = typeof m.editTimestampMs === "number" ? BigInt(m.editTimestampMs) : $util.Long.fromBits(m.editTimestampMs.low >>> 0, m.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof m.editTimestampMs === "number")
+                    d.editTimestampMs = o.longs === String ? String(m.editTimestampMs) : m.editTimestampMs;
+                else
+                    d.editTimestampMs = o.longs === String ? longToString(m.editTimestampMs) : o.longs === Number ? longToNumber(m.editTimestampMs) : m.editTimestampMs;
+                if (o.oneofs)
+                    d._editTimestampMs = "editTimestampMs";
+            }
+            if (m.draft != null && Object.hasOwnProperty.call(m, "draft")) {
+                d.draft = $root.proto.Message.toObject(m.draft, o, q + 1);
+                if (o.oneofs)
+                    d._draft = "draft";
+            }
+            if (m.clearReason != null && Object.hasOwnProperty.call(m, "clearReason")) {
+                d.clearReason = o.enums === String ? $root.proto.DraftMessageSync.ClearReason[m.clearReason] === undefined ? m.clearReason : $root.proto.DraftMessageSync.ClearReason[m.clearReason] : m.clearReason;
+                if (o.oneofs)
+                    d._clearReason = "clearReason";
+            }
+            return d;
+        };
+
+        DraftMessageSync.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        DraftMessageSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.DraftMessageSync";
+        };
+
+        DraftMessageSync.Action = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "ACTION_UNKNOWN"] = 0;
+            values[valuesById[1] = "SET"] = 1;
+            values[valuesById[2] = "CLEAR"] = 2;
+            return values;
+        })();
+
+        DraftMessageSync.ClearReason = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "CLEAR_REASON_UNKNOWN"] = 0;
+            values[valuesById[1] = "USER_CLEARED"] = 1;
+            values[valuesById[2] = "SENT"] = 2;
+            values[valuesById[3] = "CHAT_LOCKED"] = 3;
+            values[valuesById[4] = "REPLACED_BY_NON_TEXT"] = 4;
+            return values;
+        })();
+
+        return DraftMessageSync;
     })();
 
     proto.EmbeddedContent = (function() {
@@ -40301,6 +44156,293 @@ export const proto = $root.proto = (() => {
         return EventAdditionalMetadata;
     })();
 
+    proto.EventInviteAdditionalMetadata = (function() {
+
+        function EventInviteAdditionalMetadata(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        EventInviteAdditionalMetadata.prototype.isUpdated = null;
+        EventInviteAdditionalMetadata.prototype.selfAccessStatus = null;
+        EventInviteAdditionalMetadata.prototype.selfRsvpStatus = null;
+        EventInviteAdditionalMetadata.prototype.selfAdditionalGuestCount = null;
+        EventInviteAdditionalMetadata.prototype.selfInviteeLastUpdatedTsUsec = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_isUpdated", {
+            get: $util.oneOfGetter($oneOfFields = ["isUpdated"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfAccessStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["selfAccessStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfRsvpStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["selfRsvpStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfAdditionalGuestCount", {
+            get: $util.oneOfGetter($oneOfFields = ["selfAdditionalGuestCount"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(EventInviteAdditionalMetadata.prototype, "_selfInviteeLastUpdatedTsUsec", {
+            get: $util.oneOfGetter($oneOfFields = ["selfInviteeLastUpdatedTsUsec"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        EventInviteAdditionalMetadata.create = function create(properties) {
+            return new EventInviteAdditionalMetadata(properties);
+        };
+
+        EventInviteAdditionalMetadata.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.isUpdated != null && Object.hasOwnProperty.call(m, "isUpdated"))
+                w.uint32(8).bool(m.isUpdated);
+            if (m.selfAccessStatus != null && Object.hasOwnProperty.call(m, "selfAccessStatus"))
+                w.uint32(16).int32(m.selfAccessStatus);
+            if (m.selfRsvpStatus != null && Object.hasOwnProperty.call(m, "selfRsvpStatus"))
+                w.uint32(24).int32(m.selfRsvpStatus);
+            if (m.selfAdditionalGuestCount != null && Object.hasOwnProperty.call(m, "selfAdditionalGuestCount"))
+                w.uint32(32).uint32(m.selfAdditionalGuestCount);
+            if (m.selfInviteeLastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "selfInviteeLastUpdatedTsUsec"))
+                w.uint32(40).int64(m.selfInviteeLastUpdatedTsUsec);
+            return w;
+        };
+
+        EventInviteAdditionalMetadata.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.EventInviteAdditionalMetadata();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.isUpdated = r.bool();
+                        break;
+                    }
+                case 2: {
+                        m.selfAccessStatus = r.int32();
+                        break;
+                    }
+                case 3: {
+                        m.selfRsvpStatus = r.int32();
+                        break;
+                    }
+                case 4: {
+                        m.selfAdditionalGuestCount = r.uint32();
+                        break;
+                    }
+                case 5: {
+                        m.selfInviteeLastUpdatedTsUsec = r.int64();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        EventInviteAdditionalMetadata.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.EventInviteAdditionalMetadata)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.EventInviteAdditionalMetadata: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.EventInviteAdditionalMetadata();
+            if (d.isUpdated != null) {
+                m.isUpdated = Boolean(d.isUpdated);
+            }
+            switch (d.selfAccessStatus) {
+            default:
+                if (typeof d.selfAccessStatus === "number") {
+                    m.selfAccessStatus = d.selfAccessStatus;
+                    break;
+                }
+                break;
+            case "ACCESS_STATUS_UNKNOWN":
+            case 0:
+                m.selfAccessStatus = 0;
+                break;
+            case "HAS_ACCESS":
+            case 1:
+                m.selfAccessStatus = 1;
+                break;
+            case "LEFT_EVENT":
+            case 2:
+                m.selfAccessStatus = 2;
+                break;
+            case "REMOVED_FROM_INVITE_LIST":
+            case 3:
+                m.selfAccessStatus = 3;
+                break;
+            case "UNAVAILABLE":
+            case 4:
+                m.selfAccessStatus = 4;
+                break;
+            }
+            switch (d.selfRsvpStatus) {
+            default:
+                if (typeof d.selfRsvpStatus === "number") {
+                    m.selfRsvpStatus = d.selfRsvpStatus;
+                    break;
+                }
+                break;
+            case "RSVP_STATUS_UNKNOWN":
+            case 0:
+                m.selfRsvpStatus = 0;
+                break;
+            case "GOING":
+            case 1:
+                m.selfRsvpStatus = 1;
+                break;
+            case "NOT_GOING":
+            case 2:
+                m.selfRsvpStatus = 2;
+                break;
+            case "MAYBE":
+            case 3:
+                m.selfRsvpStatus = 3;
+                break;
+            case "NO_RESPONSE":
+            case 4:
+                m.selfRsvpStatus = 4;
+                break;
+            }
+            if (d.selfAdditionalGuestCount != null) {
+                m.selfAdditionalGuestCount = d.selfAdditionalGuestCount >>> 0;
+            }
+            if (d.selfInviteeLastUpdatedTsUsec != null) {
+                if ($util.Long)
+                    m.selfInviteeLastUpdatedTsUsec = $util.Long.fromValue(d.selfInviteeLastUpdatedTsUsec, false);
+                else if (typeof d.selfInviteeLastUpdatedTsUsec === "string")
+                    m.selfInviteeLastUpdatedTsUsec = parseInt(d.selfInviteeLastUpdatedTsUsec, 10);
+                else if (typeof d.selfInviteeLastUpdatedTsUsec === "number")
+                    m.selfInviteeLastUpdatedTsUsec = d.selfInviteeLastUpdatedTsUsec;
+                else if (typeof d.selfInviteeLastUpdatedTsUsec === "object")
+                    m.selfInviteeLastUpdatedTsUsec = new $util.LongBits(d.selfInviteeLastUpdatedTsUsec.low >>> 0, d.selfInviteeLastUpdatedTsUsec.high >>> 0).toNumber();
+            }
+            return m;
+        };
+
+        EventInviteAdditionalMetadata.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.isUpdated != null && Object.hasOwnProperty.call(m, "isUpdated")) {
+                d.isUpdated = m.isUpdated;
+                if (o.oneofs)
+                    d._isUpdated = "isUpdated";
+            }
+            if (m.selfAccessStatus != null && Object.hasOwnProperty.call(m, "selfAccessStatus")) {
+                d.selfAccessStatus = o.enums === String ? $root.proto.EventInviteAdditionalMetadata.AccessStatus[m.selfAccessStatus] === undefined ? m.selfAccessStatus : $root.proto.EventInviteAdditionalMetadata.AccessStatus[m.selfAccessStatus] : m.selfAccessStatus;
+                if (o.oneofs)
+                    d._selfAccessStatus = "selfAccessStatus";
+            }
+            if (m.selfRsvpStatus != null && Object.hasOwnProperty.call(m, "selfRsvpStatus")) {
+                d.selfRsvpStatus = o.enums === String ? $root.proto.EventInviteAdditionalMetadata.RsvpStatus[m.selfRsvpStatus] === undefined ? m.selfRsvpStatus : $root.proto.EventInviteAdditionalMetadata.RsvpStatus[m.selfRsvpStatus] : m.selfRsvpStatus;
+                if (o.oneofs)
+                    d._selfRsvpStatus = "selfRsvpStatus";
+            }
+            if (m.selfAdditionalGuestCount != null && Object.hasOwnProperty.call(m, "selfAdditionalGuestCount")) {
+                d.selfAdditionalGuestCount = m.selfAdditionalGuestCount;
+                if (o.oneofs)
+                    d._selfAdditionalGuestCount = "selfAdditionalGuestCount";
+            }
+            if (m.selfInviteeLastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "selfInviteeLastUpdatedTsUsec")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.selfInviteeLastUpdatedTsUsec = typeof m.selfInviteeLastUpdatedTsUsec === "number" ? BigInt(m.selfInviteeLastUpdatedTsUsec) : $util.Long.fromBits(m.selfInviteeLastUpdatedTsUsec.low >>> 0, m.selfInviteeLastUpdatedTsUsec.high >>> 0, false).toBigInt();
+                else if (typeof m.selfInviteeLastUpdatedTsUsec === "number")
+                    d.selfInviteeLastUpdatedTsUsec = o.longs === String ? String(m.selfInviteeLastUpdatedTsUsec) : m.selfInviteeLastUpdatedTsUsec;
+                else
+                    d.selfInviteeLastUpdatedTsUsec = o.longs === String ? longToString(m.selfInviteeLastUpdatedTsUsec) : o.longs === Number ? longToNumber(m.selfInviteeLastUpdatedTsUsec) : m.selfInviteeLastUpdatedTsUsec;
+                if (o.oneofs)
+                    d._selfInviteeLastUpdatedTsUsec = "selfInviteeLastUpdatedTsUsec";
+            }
+            return d;
+        };
+
+        EventInviteAdditionalMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        EventInviteAdditionalMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.EventInviteAdditionalMetadata";
+        };
+
+        EventInviteAdditionalMetadata.AccessStatus = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "ACCESS_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "HAS_ACCESS"] = 1;
+            values[valuesById[2] = "LEFT_EVENT"] = 2;
+            values[valuesById[3] = "REMOVED_FROM_INVITE_LIST"] = 3;
+            values[valuesById[4] = "UNAVAILABLE"] = 4;
+            return values;
+        })();
+
+        EventInviteAdditionalMetadata.RsvpStatus = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "RSVP_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "GOING"] = 1;
+            values[valuesById[2] = "NOT_GOING"] = 2;
+            values[valuesById[3] = "MAYBE"] = 3;
+            values[valuesById[4] = "NO_RESPONSE"] = 4;
+            return values;
+        })();
+
+        return EventInviteAdditionalMetadata;
+    })();
+
     proto.EventResponse = (function() {
 
         function EventResponse(p) {
@@ -40914,7 +45056,6 @@ export const proto = $root.proto = (() => {
 
         Field.prototype.minVersion = null;
         Field.prototype.maxVersion = null;
-        Field.prototype.notReportableMinVersion = null;
         Field.prototype.isMessage = null;
         Field.prototype.subfield = $util.emptyObject;
 
@@ -40929,12 +45070,6 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(Field.prototype, "_maxVersion", {
             get: $util.oneOfGetter($oneOfFields = ["maxVersion"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Field.prototype, "_notReportableMinVersion", {
-            get: $util.oneOfGetter($oneOfFields = ["notReportableMinVersion"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -40959,8 +45094,6 @@ export const proto = $root.proto = (() => {
                 w.uint32(8).uint32(m.minVersion);
             if (m.maxVersion != null && Object.hasOwnProperty.call(m, "maxVersion"))
                 w.uint32(16).uint32(m.maxVersion);
-            if (m.notReportableMinVersion != null && Object.hasOwnProperty.call(m, "notReportableMinVersion"))
-                w.uint32(24).uint32(m.notReportableMinVersion);
             if (m.isMessage != null && Object.hasOwnProperty.call(m, "isMessage"))
                 w.uint32(32).bool(m.isMessage);
             if (m.subfield != null && Object.hasOwnProperty.call(m, "subfield")) {
@@ -41001,10 +45134,6 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.maxVersion = r.uint32();
-                        break;
-                    }
-                case 3: {
-                        m.notReportableMinVersion = r.uint32();
                         break;
                     }
                 case 4: {
@@ -41069,9 +45198,6 @@ export const proto = $root.proto = (() => {
             if (d.maxVersion != null) {
                 m.maxVersion = d.maxVersion >>> 0;
             }
-            if (d.notReportableMinVersion != null) {
-                m.notReportableMinVersion = d.notReportableMinVersion >>> 0;
-            }
             if (d.isMessage != null) {
                 m.isMessage = Boolean(d.isMessage);
             }
@@ -41110,11 +45236,6 @@ export const proto = $root.proto = (() => {
                 d.maxVersion = m.maxVersion;
                 if (o.oneofs)
                     d._maxVersion = "maxVersion";
-            }
-            if (m.notReportableMinVersion != null && Object.hasOwnProperty.call(m, "notReportableMinVersion")) {
-                d.notReportableMinVersion = m.notReportableMinVersion;
-                if (o.oneofs)
-                    d._notReportableMinVersion = "notReportableMinVersion";
             }
             if (m.isMessage != null && Object.hasOwnProperty.call(m, "isMessage")) {
                 d.isMessage = m.isMessage;
@@ -42549,6 +46670,372 @@ export const proto = $root.proto = (() => {
         return GroupParticipant;
     })();
 
+    proto.GroupRootKey = (function() {
+
+        function GroupRootKey(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        GroupRootKey.prototype.keyId = null;
+        GroupRootKey.prototype.rootKey = null;
+        GroupRootKey.prototype.isCurrent = null;
+        GroupRootKey.prototype.createdTimestampMs = null;
+        GroupRootKey.prototype.keySource = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_keyId", {
+            get: $util.oneOfGetter($oneOfFields = ["keyId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_rootKey", {
+            get: $util.oneOfGetter($oneOfFields = ["rootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_isCurrent", {
+            get: $util.oneOfGetter($oneOfFields = ["isCurrent"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_createdTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["createdTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKey.prototype, "_keySource", {
+            get: $util.oneOfGetter($oneOfFields = ["keySource"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        GroupRootKey.create = function create(properties) {
+            return new GroupRootKey(properties);
+        };
+
+        GroupRootKey.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId"))
+                w.uint32(10).string(m.keyId);
+            if (m.rootKey != null && Object.hasOwnProperty.call(m, "rootKey"))
+                w.uint32(18).bytes(m.rootKey);
+            if (m.isCurrent != null && Object.hasOwnProperty.call(m, "isCurrent"))
+                w.uint32(24).bool(m.isCurrent);
+            if (m.createdTimestampMs != null && Object.hasOwnProperty.call(m, "createdTimestampMs"))
+                w.uint32(32).int64(m.createdTimestampMs);
+            if (m.keySource != null && Object.hasOwnProperty.call(m, "keySource"))
+                w.uint32(40).int32(m.keySource);
+            return w;
+        };
+
+        GroupRootKey.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.GroupRootKey();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.keyId = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.rootKey = r.bytes();
+                        break;
+                    }
+                case 3: {
+                        m.isCurrent = r.bool();
+                        break;
+                    }
+                case 4: {
+                        m.createdTimestampMs = r.int64();
+                        break;
+                    }
+                case 5: {
+                        m.keySource = r.int32();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        GroupRootKey.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.GroupRootKey)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.GroupRootKey: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.GroupRootKey();
+            if (d.keyId != null) {
+                m.keyId = String(d.keyId);
+            }
+            if (d.rootKey != null) {
+                if (typeof d.rootKey === "string")
+                    $util.base64.decode(d.rootKey, m.rootKey = $util.newBuffer($util.base64.length(d.rootKey)), 0);
+                else if (d.rootKey.length >= 0)
+                    m.rootKey = d.rootKey;
+            }
+            if (d.isCurrent != null) {
+                m.isCurrent = Boolean(d.isCurrent);
+            }
+            if (d.createdTimestampMs != null) {
+                if ($util.Long)
+                    m.createdTimestampMs = $util.Long.fromValue(d.createdTimestampMs, false);
+                else if (typeof d.createdTimestampMs === "string")
+                    m.createdTimestampMs = parseInt(d.createdTimestampMs, 10);
+                else if (typeof d.createdTimestampMs === "number")
+                    m.createdTimestampMs = d.createdTimestampMs;
+                else if (typeof d.createdTimestampMs === "object")
+                    m.createdTimestampMs = new $util.LongBits(d.createdTimestampMs.low >>> 0, d.createdTimestampMs.high >>> 0).toNumber();
+            }
+            switch (d.keySource) {
+            default:
+                if (typeof d.keySource === "number") {
+                    m.keySource = d.keySource;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                m.keySource = 0;
+                break;
+            case "TRUSTED":
+            case 1:
+                m.keySource = 1;
+                break;
+            case "MEMBER":
+            case 2:
+                m.keySource = 2;
+                break;
+            }
+            return m;
+        };
+
+        GroupRootKey.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId")) {
+                d.keyId = m.keyId;
+                if (o.oneofs)
+                    d._keyId = "keyId";
+            }
+            if (m.rootKey != null && Object.hasOwnProperty.call(m, "rootKey")) {
+                d.rootKey = o.bytes === String ? $util.base64.encode(m.rootKey, 0, m.rootKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.rootKey) : m.rootKey;
+                if (o.oneofs)
+                    d._rootKey = "rootKey";
+            }
+            if (m.isCurrent != null && Object.hasOwnProperty.call(m, "isCurrent")) {
+                d.isCurrent = m.isCurrent;
+                if (o.oneofs)
+                    d._isCurrent = "isCurrent";
+            }
+            if (m.createdTimestampMs != null && Object.hasOwnProperty.call(m, "createdTimestampMs")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.createdTimestampMs = typeof m.createdTimestampMs === "number" ? BigInt(m.createdTimestampMs) : $util.Long.fromBits(m.createdTimestampMs.low >>> 0, m.createdTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof m.createdTimestampMs === "number")
+                    d.createdTimestampMs = o.longs === String ? String(m.createdTimestampMs) : m.createdTimestampMs;
+                else
+                    d.createdTimestampMs = o.longs === String ? longToString(m.createdTimestampMs) : o.longs === Number ? longToNumber(m.createdTimestampMs) : m.createdTimestampMs;
+                if (o.oneofs)
+                    d._createdTimestampMs = "createdTimestampMs";
+            }
+            if (m.keySource != null && Object.hasOwnProperty.call(m, "keySource")) {
+                d.keySource = o.enums === String ? $root.proto.GroupRootKey.KeySource[m.keySource] === undefined ? m.keySource : $root.proto.GroupRootKey.KeySource[m.keySource] : m.keySource;
+                if (o.oneofs)
+                    d._keySource = "keySource";
+            }
+            return d;
+        };
+
+        GroupRootKey.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        GroupRootKey.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GroupRootKey";
+        };
+
+        GroupRootKey.KeySource = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "TRUSTED"] = 1;
+            values[valuesById[2] = "MEMBER"] = 2;
+            return values;
+        })();
+
+        return GroupRootKey;
+    })();
+
+    proto.GroupRootKeyRequest = (function() {
+
+        function GroupRootKeyRequest(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        GroupRootKeyRequest.prototype.keyId = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(GroupRootKeyRequest.prototype, "_keyId", {
+            get: $util.oneOfGetter($oneOfFields = ["keyId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        GroupRootKeyRequest.create = function create(properties) {
+            return new GroupRootKeyRequest(properties);
+        };
+
+        GroupRootKeyRequest.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId"))
+                w.uint32(10).string(m.keyId);
+            return w;
+        };
+
+        GroupRootKeyRequest.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.GroupRootKeyRequest();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.keyId = r.string();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        GroupRootKeyRequest.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.GroupRootKeyRequest)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.GroupRootKeyRequest: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.GroupRootKeyRequest();
+            if (d.keyId != null) {
+                m.keyId = String(d.keyId);
+            }
+            return m;
+        };
+
+        GroupRootKeyRequest.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId")) {
+                d.keyId = m.keyId;
+                if (o.oneofs)
+                    d._keyId = "keyId";
+            }
+            return d;
+        };
+
+        GroupRootKeyRequest.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        GroupRootKeyRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GroupRootKeyRequest";
+        };
+
+        return GroupRootKeyRequest;
+    })();
+
     proto.GroupRootKeyShare = (function() {
 
         function GroupRootKeyShare(p) {
@@ -42689,7 +47176,6 @@ export const proto = $root.proto = (() => {
 
         GroupRootKeyShareEntry.prototype.groupRootKey = null;
         GroupRootKeyShareEntry.prototype.keyId = null;
-        GroupRootKeyShareEntry.prototype.expiryTimestampMs = null;
         GroupRootKeyShareEntry.prototype.createdTimestampMs = null;
 
         let $oneOfFields;
@@ -42703,12 +47189,6 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(GroupRootKeyShareEntry.prototype, "_keyId", {
             get: $util.oneOfGetter($oneOfFields = ["keyId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(GroupRootKeyShareEntry.prototype, "_expiryTimestampMs", {
-            get: $util.oneOfGetter($oneOfFields = ["expiryTimestampMs"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -42733,8 +47213,6 @@ export const proto = $root.proto = (() => {
                 w.uint32(10).bytes(m.groupRootKey);
             if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId"))
                 w.uint32(18).string(m.keyId);
-            if (m.expiryTimestampMs != null && Object.hasOwnProperty.call(m, "expiryTimestampMs"))
-                w.uint32(24).int64(m.expiryTimestampMs);
             if (m.createdTimestampMs != null && Object.hasOwnProperty.call(m, "createdTimestampMs"))
                 w.uint32(32).int64(m.createdTimestampMs);
             return w;
@@ -42769,10 +47247,6 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.keyId = r.string();
-                        break;
-                    }
-                case 3: {
-                        m.expiryTimestampMs = r.int64();
                         break;
                     }
                 case 4: {
@@ -42811,16 +47285,6 @@ export const proto = $root.proto = (() => {
             if (d.keyId != null) {
                 m.keyId = String(d.keyId);
             }
-            if (d.expiryTimestampMs != null) {
-                if ($util.Long)
-                    m.expiryTimestampMs = $util.Long.fromValue(d.expiryTimestampMs, false);
-                else if (typeof d.expiryTimestampMs === "string")
-                    m.expiryTimestampMs = parseInt(d.expiryTimestampMs, 10);
-                else if (typeof d.expiryTimestampMs === "number")
-                    m.expiryTimestampMs = d.expiryTimestampMs;
-                else if (typeof d.expiryTimestampMs === "object")
-                    m.expiryTimestampMs = new $util.LongBits(d.expiryTimestampMs.low >>> 0, d.expiryTimestampMs.high >>> 0).toNumber();
-            }
             if (d.createdTimestampMs != null) {
                 if ($util.Long)
                     m.createdTimestampMs = $util.Long.fromValue(d.createdTimestampMs, false);
@@ -42851,16 +47315,6 @@ export const proto = $root.proto = (() => {
                 d.keyId = m.keyId;
                 if (o.oneofs)
                     d._keyId = "keyId";
-            }
-            if (m.expiryTimestampMs != null && Object.hasOwnProperty.call(m, "expiryTimestampMs")) {
-                if (typeof BigInt !== "undefined" && o.longs === BigInt)
-                    d.expiryTimestampMs = typeof m.expiryTimestampMs === "number" ? BigInt(m.expiryTimestampMs) : $util.Long.fromBits(m.expiryTimestampMs.low >>> 0, m.expiryTimestampMs.high >>> 0, false).toBigInt();
-                else if (typeof m.expiryTimestampMs === "number")
-                    d.expiryTimestampMs = o.longs === String ? String(m.expiryTimestampMs) : m.expiryTimestampMs;
-                else
-                    d.expiryTimestampMs = o.longs === String ? longToString(m.expiryTimestampMs) : o.longs === Number ? longToNumber(m.expiryTimestampMs) : m.expiryTimestampMs;
-                if (o.oneofs)
-                    d._expiryTimestampMs = "expiryTimestampMs";
             }
             if (m.createdTimestampMs != null && Object.hasOwnProperty.call(m, "createdTimestampMs")) {
                 if (typeof BigInt !== "undefined" && o.longs === BigInt)
@@ -44097,6 +48551,7 @@ export const proto = $root.proto = (() => {
             this.phoneNumberToLidMappings = [];
             this.accounts = [];
             this.inlineContacts = [];
+            this.favoriteStickers = [];
             if (p)
                 for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
                     if (p[ks[i]] != null && ks[i] !== "__proto__")
@@ -44123,6 +48578,10 @@ export const proto = $root.proto = (() => {
         HistorySync.prototype.nctSalt = null;
         HistorySync.prototype.inlineContacts = $util.emptyArray;
         HistorySync.prototype.inlineContactsProvided = null;
+        HistorySync.prototype.favoriteStickers = $util.emptyArray;
+        HistorySync.prototype.omittedConversationMetadata = null;
+        HistorySync.prototype.omittedConversationMetadataSnapshotId = null;
+        HistorySync.prototype.spieKey = null;
 
         let $oneOfFields;
 
@@ -44189,6 +48648,24 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(HistorySync.prototype, "_inlineContactsProvided", {
             get: $util.oneOfGetter($oneOfFields = ["inlineContactsProvided"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(HistorySync.prototype, "_omittedConversationMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["omittedConversationMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(HistorySync.prototype, "_omittedConversationMetadataSnapshotId", {
+            get: $util.oneOfGetter($oneOfFields = ["omittedConversationMetadataSnapshotId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(HistorySync.prototype, "_spieKey", {
+            get: $util.oneOfGetter($oneOfFields = ["spieKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -44261,6 +48738,16 @@ export const proto = $root.proto = (() => {
             }
             if (m.inlineContactsProvided != null && Object.hasOwnProperty.call(m, "inlineContactsProvided"))
                 w.uint32(168).bool(m.inlineContactsProvided);
+            if (m.favoriteStickers != null && m.favoriteStickers.length) {
+                for (var i = 0; i < m.favoriteStickers.length; ++i)
+                    $root.proto.StickerMetadata.encode(m.favoriteStickers[i], w.uint32(178).fork(), q + 1).ldelim();
+            }
+            if (m.omittedConversationMetadata != null && Object.hasOwnProperty.call(m, "omittedConversationMetadata"))
+                $root.proto.OmittedConversationMetadata.encode(m.omittedConversationMetadata, w.uint32(202).fork(), q + 1).ldelim();
+            if (m.omittedConversationMetadataSnapshotId != null && Object.hasOwnProperty.call(m, "omittedConversationMetadataSnapshotId"))
+                w.uint32(210).string(m.omittedConversationMetadataSnapshotId);
+            if (m.spieKey != null && Object.hasOwnProperty.call(m, "spieKey"))
+                w.uint32(218).bytes(m.spieKey);
             return w;
         };
 
@@ -44385,6 +48872,24 @@ export const proto = $root.proto = (() => {
                         m.inlineContactsProvided = r.bool();
                         break;
                     }
+                case 22: {
+                        if (!(m.favoriteStickers && m.favoriteStickers.length))
+                            m.favoriteStickers = [];
+                        m.favoriteStickers.push($root.proto.StickerMetadata.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                case 25: {
+                        m.omittedConversationMetadata = $root.proto.OmittedConversationMetadata.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 26: {
+                        m.omittedConversationMetadataSnapshotId = r.string();
+                        break;
+                    }
+                case 27: {
+                        m.spieKey = r.bytes();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -44442,6 +48947,10 @@ export const proto = $root.proto = (() => {
             case "ON_DEMAND":
             case 6:
                 m.syncType = 6;
+                break;
+            case "RECENT_CONVERSATIONS_ON_DEMAND":
+            case 9:
+                m.syncType = 9;
                 break;
             }
             if (d.conversations) {
@@ -44588,6 +49097,30 @@ export const proto = $root.proto = (() => {
             if (d.inlineContactsProvided != null) {
                 m.inlineContactsProvided = Boolean(d.inlineContactsProvided);
             }
+            if (d.favoriteStickers) {
+                if (!Array.isArray(d.favoriteStickers))
+                    throw TypeError(".proto.HistorySync.favoriteStickers: array expected");
+                m.favoriteStickers = [];
+                for (var i = 0; i < d.favoriteStickers.length; ++i) {
+                    if (!$util.isObject(d.favoriteStickers[i]))
+                        throw TypeError(".proto.HistorySync.favoriteStickers: object expected");
+                    m.favoriteStickers[i] = $root.proto.StickerMetadata.fromObject(d.favoriteStickers[i], n + 1);
+                }
+            }
+            if (d.omittedConversationMetadata != null) {
+                if (!$util.isObject(d.omittedConversationMetadata))
+                    throw TypeError(".proto.HistorySync.omittedConversationMetadata: object expected");
+                m.omittedConversationMetadata = $root.proto.OmittedConversationMetadata.fromObject(d.omittedConversationMetadata, n + 1);
+            }
+            if (d.omittedConversationMetadataSnapshotId != null) {
+                m.omittedConversationMetadataSnapshotId = String(d.omittedConversationMetadataSnapshotId);
+            }
+            if (d.spieKey != null) {
+                if (typeof d.spieKey === "string")
+                    $util.base64.decode(d.spieKey, m.spieKey = $util.newBuffer($util.base64.length(d.spieKey)), 0);
+                else if (d.spieKey.length >= 0)
+                    m.spieKey = d.spieKey;
+            }
             return m;
         };
 
@@ -44609,6 +49142,7 @@ export const proto = $root.proto = (() => {
                 d.phoneNumberToLidMappings = [];
                 d.accounts = [];
                 d.inlineContacts = [];
+                d.favoriteStickers = [];
             }
             if (m.syncType != null && Object.hasOwnProperty.call(m, "syncType")) {
                 d.syncType = o.enums === String ? $root.proto.HistorySync.HistorySyncType[m.syncType] === undefined ? m.syncType : $root.proto.HistorySync.HistorySyncType[m.syncType] : m.syncType;
@@ -44719,6 +49253,27 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._inlineContactsProvided = "inlineContactsProvided";
             }
+            if (m.favoriteStickers && m.favoriteStickers.length) {
+                d.favoriteStickers = [];
+                for (var j = 0; j < m.favoriteStickers.length; ++j) {
+                    d.favoriteStickers[j] = $root.proto.StickerMetadata.toObject(m.favoriteStickers[j], o, q + 1);
+                }
+            }
+            if (m.omittedConversationMetadata != null && Object.hasOwnProperty.call(m, "omittedConversationMetadata")) {
+                d.omittedConversationMetadata = $root.proto.OmittedConversationMetadata.toObject(m.omittedConversationMetadata, o, q + 1);
+                if (o.oneofs)
+                    d._omittedConversationMetadata = "omittedConversationMetadata";
+            }
+            if (m.omittedConversationMetadataSnapshotId != null && Object.hasOwnProperty.call(m, "omittedConversationMetadataSnapshotId")) {
+                d.omittedConversationMetadataSnapshotId = m.omittedConversationMetadataSnapshotId;
+                if (o.oneofs)
+                    d._omittedConversationMetadataSnapshotId = "omittedConversationMetadataSnapshotId";
+            }
+            if (m.spieKey != null && Object.hasOwnProperty.call(m, "spieKey")) {
+                d.spieKey = o.bytes === String ? $util.base64.encode(m.spieKey, 0, m.spieKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.spieKey) : m.spieKey;
+                if (o.oneofs)
+                    d._spieKey = "spieKey";
+            }
             return d;
         };
 
@@ -44749,6 +49304,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[4] = "PUSH_NAME"] = 4;
             values[valuesById[5] = "NON_BLOCKING_DATA"] = 5;
             values[valuesById[6] = "ON_DEMAND"] = 6;
+            values[valuesById[9] = "RECENT_CONVERSATIONS_ON_DEMAND"] = 9;
             return values;
         })();
 
@@ -47080,6 +51636,8 @@ export const proto = $root.proto = (() => {
         InteractiveAnnotation.prototype.newsletter = null;
         InteractiveAnnotation.prototype.embeddedAction = null;
         InteractiveAnnotation.prototype.tapAction = null;
+        InteractiveAnnotation.prototype.pixKey = null;
+        InteractiveAnnotation.prototype.sticker = null;
 
         let $oneOfFields;
 
@@ -47102,7 +51660,7 @@ export const proto = $root.proto = (() => {
         });
 
         Object.defineProperty(InteractiveAnnotation.prototype, "action", {
-            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction"]),
+            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey", "sticker"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -47135,6 +51693,10 @@ export const proto = $root.proto = (() => {
                 $root.proto.TapLinkAction.encode(m.tapAction, w.uint32(58).fork(), q + 1).ldelim();
             if (m.statusLinkType != null && Object.hasOwnProperty.call(m, "statusLinkType"))
                 w.uint32(64).int32(m.statusLinkType);
+            if (m.pixKey != null && Object.hasOwnProperty.call(m, "pixKey"))
+                $root.proto.StatusPixKey.encode(m.pixKey, w.uint32(74).fork(), q + 1).ldelim();
+            if (m.sticker != null && Object.hasOwnProperty.call(m, "sticker"))
+                $root.proto.Message.StickerMessage.encode(m.sticker, w.uint32(82).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -47193,6 +51755,14 @@ export const proto = $root.proto = (() => {
                     }
                 case 7: {
                         m.tapAction = $root.proto.TapLinkAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 9: {
+                        m.pixKey = $root.proto.StatusPixKey.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 10: {
+                        m.sticker = $root.proto.Message.StickerMessage.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -47274,6 +51844,16 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.InteractiveAnnotation.tapAction: object expected");
                 m.tapAction = $root.proto.TapLinkAction.fromObject(d.tapAction, n + 1);
             }
+            if (d.pixKey != null) {
+                if (!$util.isObject(d.pixKey))
+                    throw TypeError(".proto.InteractiveAnnotation.pixKey: object expected");
+                m.pixKey = $root.proto.StatusPixKey.fromObject(d.pixKey, n + 1);
+            }
+            if (d.sticker != null) {
+                if (!$util.isObject(d.sticker))
+                    throw TypeError(".proto.InteractiveAnnotation.sticker: object expected");
+                m.sticker = $root.proto.Message.StickerMessage.fromObject(d.sticker, n + 1);
+            }
             return m;
         };
 
@@ -47328,6 +51908,16 @@ export const proto = $root.proto = (() => {
                 d.statusLinkType = o.enums === String ? $root.proto.InteractiveAnnotation.StatusLinkType[m.statusLinkType] === undefined ? m.statusLinkType : $root.proto.InteractiveAnnotation.StatusLinkType[m.statusLinkType] : m.statusLinkType;
                 if (o.oneofs)
                     d._statusLinkType = "statusLinkType";
+            }
+            if (m.pixKey != null && Object.hasOwnProperty.call(m, "pixKey")) {
+                d.pixKey = $root.proto.StatusPixKey.toObject(m.pixKey, o, q + 1);
+                if (o.oneofs)
+                    d.action = "pixKey";
+            }
+            if (m.sticker != null && Object.hasOwnProperty.call(m, "sticker")) {
+                d.sticker = $root.proto.Message.StickerMessage.toObject(m.sticker, o, q + 1);
+                if (o.oneofs)
+                    d.action = "sticker";
             }
             return d;
         };
@@ -49991,6 +54581,7 @@ export const proto = $root.proto = (() => {
 
         MemberLabel.prototype.label = null;
         MemberLabel.prototype.labelTimestamp = null;
+        MemberLabel.prototype.showAdminBadge = null;
 
         let $oneOfFields;
 
@@ -50003,6 +54594,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(MemberLabel.prototype, "_labelTimestamp", {
             get: $util.oneOfGetter($oneOfFields = ["labelTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MemberLabel.prototype, "_showAdminBadge", {
+            get: $util.oneOfGetter($oneOfFields = ["showAdminBadge"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -50021,6 +54618,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(10).string(m.label);
             if (m.labelTimestamp != null && Object.hasOwnProperty.call(m, "labelTimestamp"))
                 w.uint32(16).int64(m.labelTimestamp);
+            if (m.showAdminBadge != null && Object.hasOwnProperty.call(m, "showAdminBadge"))
+                w.uint32(24).bool(m.showAdminBadge);
             return w;
         };
 
@@ -50053,6 +54652,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.labelTimestamp = r.int64();
+                        break;
+                    }
+                case 3: {
+                        m.showAdminBadge = r.bool();
                         break;
                     }
                 default:
@@ -50091,6 +54694,9 @@ export const proto = $root.proto = (() => {
                 else if (typeof d.labelTimestamp === "object")
                     m.labelTimestamp = new $util.LongBits(d.labelTimestamp.low >>> 0, d.labelTimestamp.high >>> 0).toNumber();
             }
+            if (d.showAdminBadge != null) {
+                m.showAdminBadge = Boolean(d.showAdminBadge);
+            }
             return m;
         };
 
@@ -50117,6 +54723,11 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._labelTimestamp = "labelTimestamp";
             }
+            if (m.showAdminBadge != null && Object.hasOwnProperty.call(m, "showAdminBadge")) {
+                d.showAdminBadge = m.showAdminBadge;
+                if (o.oneofs)
+                    d._showAdminBadge = "showAdminBadge";
+            }
             return d;
         };
 
@@ -50132,6 +54743,172 @@ export const proto = $root.proto = (() => {
         };
 
         return MemberLabel;
+    })();
+
+    proto.MembershipFormKeyFingerprintVerification = (function() {
+
+        function MembershipFormKeyFingerprintVerification(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        MembershipFormKeyFingerprintVerification.prototype.requestId = null;
+        MembershipFormKeyFingerprintVerification.prototype.keyId = null;
+        MembershipFormKeyFingerprintVerification.prototype.keyFingerprint = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MembershipFormKeyFingerprintVerification.prototype, "_requestId", {
+            get: $util.oneOfGetter($oneOfFields = ["requestId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MembershipFormKeyFingerprintVerification.prototype, "_keyId", {
+            get: $util.oneOfGetter($oneOfFields = ["keyId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MembershipFormKeyFingerprintVerification.prototype, "_keyFingerprint", {
+            get: $util.oneOfGetter($oneOfFields = ["keyFingerprint"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        MembershipFormKeyFingerprintVerification.create = function create(properties) {
+            return new MembershipFormKeyFingerprintVerification(properties);
+        };
+
+        MembershipFormKeyFingerprintVerification.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.requestId != null && Object.hasOwnProperty.call(m, "requestId"))
+                w.uint32(10).string(m.requestId);
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId"))
+                w.uint32(18).string(m.keyId);
+            if (m.keyFingerprint != null && Object.hasOwnProperty.call(m, "keyFingerprint"))
+                w.uint32(26).bytes(m.keyFingerprint);
+            return w;
+        };
+
+        MembershipFormKeyFingerprintVerification.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.MembershipFormKeyFingerprintVerification();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.requestId = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.keyId = r.string();
+                        break;
+                    }
+                case 3: {
+                        m.keyFingerprint = r.bytes();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        MembershipFormKeyFingerprintVerification.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.MembershipFormKeyFingerprintVerification)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.MembershipFormKeyFingerprintVerification: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.MembershipFormKeyFingerprintVerification();
+            if (d.requestId != null) {
+                m.requestId = String(d.requestId);
+            }
+            if (d.keyId != null) {
+                m.keyId = String(d.keyId);
+            }
+            if (d.keyFingerprint != null) {
+                if (typeof d.keyFingerprint === "string")
+                    $util.base64.decode(d.keyFingerprint, m.keyFingerprint = $util.newBuffer($util.base64.length(d.keyFingerprint)), 0);
+                else if (d.keyFingerprint.length >= 0)
+                    m.keyFingerprint = d.keyFingerprint;
+            }
+            return m;
+        };
+
+        MembershipFormKeyFingerprintVerification.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.requestId != null && Object.hasOwnProperty.call(m, "requestId")) {
+                d.requestId = m.requestId;
+                if (o.oneofs)
+                    d._requestId = "requestId";
+            }
+            if (m.keyId != null && Object.hasOwnProperty.call(m, "keyId")) {
+                d.keyId = m.keyId;
+                if (o.oneofs)
+                    d._keyId = "keyId";
+            }
+            if (m.keyFingerprint != null && Object.hasOwnProperty.call(m, "keyFingerprint")) {
+                d.keyFingerprint = o.bytes === String ? $util.base64.encode(m.keyFingerprint, 0, m.keyFingerprint.length) : o.bytes === Array ? Array.prototype.slice.call(m.keyFingerprint) : m.keyFingerprint;
+                if (o.oneofs)
+                    d._keyFingerprint = "keyFingerprint";
+            }
+            return d;
+        };
+
+        MembershipFormKeyFingerprintVerification.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        MembershipFormKeyFingerprintVerification.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.MembershipFormKeyFingerprintVerification";
+        };
+
+        return MembershipFormKeyFingerprintVerification;
     })();
 
     proto.Message = (function() {
@@ -50255,6 +55032,15 @@ export const proto = $root.proto = (() => {
         Message.prototype.botPlatformRegistrationSuccessMessage = null;
         Message.prototype.newsletterScheduledMessage = null;
         Message.prototype.acp2SettingMessage = null;
+        Message.prototype.audioStickerMessage = null;
+        Message.prototype.instantImageMessage = null;
+        Message.prototype.requestLocationMessage = null;
+        Message.prototype.botGroupParticipantMessage = null;
+        Message.prototype.requestLocationUpdateMessage = null;
+        Message.prototype.vpcRequestMessage = null;
+        Message.prototype.instantVideoMessage = null;
+        Message.prototype.paymentDetailsMessage = null;
+        Message.prototype.audioStickerPackMessage = null;
 
         let $oneOfFields;
 
@@ -50930,6 +55716,60 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_audioStickerMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_instantImageMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["instantImageMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_requestLocationMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["requestLocationMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_botGroupParticipantMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["botGroupParticipantMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_requestLocationUpdateMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["requestLocationUpdateMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_vpcRequestMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["vpcRequestMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_instantVideoMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["instantVideoMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_paymentDetailsMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["paymentDetailsMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_audioStickerPackMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerPackMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         Message.create = function create(properties) {
             return new Message(properties);
         };
@@ -51165,6 +56005,24 @@ export const proto = $root.proto = (() => {
                 $root.proto.Message.FutureProofMessage.encode(m.newsletterScheduledMessage, w.uint32(1058).fork(), q + 1).ldelim();
             if (m.acp2SettingMessage != null && Object.hasOwnProperty.call(m, "acp2SettingMessage"))
                 $root.proto.Message.FutureProofMessage.encode(m.acp2SettingMessage, w.uint32(1066).fork(), q + 1).ldelim();
+            if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage"))
+                $root.proto.Message.FutureProofMessage.encode(m.audioStickerMessage, w.uint32(1074).fork(), q + 1).ldelim();
+            if (m.instantImageMessage != null && Object.hasOwnProperty.call(m, "instantImageMessage"))
+                $root.proto.Message.ImageMessage.encode(m.instantImageMessage, w.uint32(1082).fork(), q + 1).ldelim();
+            if (m.requestLocationMessage != null && Object.hasOwnProperty.call(m, "requestLocationMessage"))
+                $root.proto.Message.RequestLocationMessage.encode(m.requestLocationMessage, w.uint32(1090).fork(), q + 1).ldelim();
+            if (m.botGroupParticipantMessage != null && Object.hasOwnProperty.call(m, "botGroupParticipantMessage"))
+                $root.proto.Message.FutureProofMessage.encode(m.botGroupParticipantMessage, w.uint32(1098).fork(), q + 1).ldelim();
+            if (m.requestLocationUpdateMessage != null && Object.hasOwnProperty.call(m, "requestLocationUpdateMessage"))
+                $root.proto.Message.RequestLocationUpdateMessage.encode(m.requestLocationUpdateMessage, w.uint32(1106).fork(), q + 1).ldelim();
+            if (m.vpcRequestMessage != null && Object.hasOwnProperty.call(m, "vpcRequestMessage"))
+                $root.proto.Message.VpcRequestMessage.encode(m.vpcRequestMessage, w.uint32(1114).fork(), q + 1).ldelim();
+            if (m.instantVideoMessage != null && Object.hasOwnProperty.call(m, "instantVideoMessage"))
+                $root.proto.Message.VideoMessage.encode(m.instantVideoMessage, w.uint32(1122).fork(), q + 1).ldelim();
+            if (m.paymentDetailsMessage != null && Object.hasOwnProperty.call(m, "paymentDetailsMessage"))
+                $root.proto.Message.PaymentDetailsMessage.encode(m.paymentDetailsMessage, w.uint32(1130).fork(), q + 1).ldelim();
+            if (m.audioStickerPackMessage != null && Object.hasOwnProperty.call(m, "audioStickerPackMessage"))
+                $root.proto.Message.FutureProofMessage.encode(m.audioStickerPackMessage, w.uint32(1138).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -51637,6 +56495,42 @@ export const proto = $root.proto = (() => {
                     }
                 case 133: {
                         m.acp2SettingMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 134: {
+                        m.audioStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 135: {
+                        m.instantImageMessage = $root.proto.Message.ImageMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 136: {
+                        m.requestLocationMessage = $root.proto.Message.RequestLocationMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 137: {
+                        m.botGroupParticipantMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 138: {
+                        m.requestLocationUpdateMessage = $root.proto.Message.RequestLocationUpdateMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 139: {
+                        m.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 140: {
+                        m.instantVideoMessage = $root.proto.Message.VideoMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 141: {
+                        m.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 142: {
+                        m.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -52220,6 +57114,51 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.Message.acp2SettingMessage: object expected");
                 m.acp2SettingMessage = $root.proto.Message.FutureProofMessage.fromObject(d.acp2SettingMessage, n + 1);
             }
+            if (d.audioStickerMessage != null) {
+                if (!$util.isObject(d.audioStickerMessage))
+                    throw TypeError(".proto.Message.audioStickerMessage: object expected");
+                m.audioStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerMessage, n + 1);
+            }
+            if (d.instantImageMessage != null) {
+                if (!$util.isObject(d.instantImageMessage))
+                    throw TypeError(".proto.Message.instantImageMessage: object expected");
+                m.instantImageMessage = $root.proto.Message.ImageMessage.fromObject(d.instantImageMessage, n + 1);
+            }
+            if (d.requestLocationMessage != null) {
+                if (!$util.isObject(d.requestLocationMessage))
+                    throw TypeError(".proto.Message.requestLocationMessage: object expected");
+                m.requestLocationMessage = $root.proto.Message.RequestLocationMessage.fromObject(d.requestLocationMessage, n + 1);
+            }
+            if (d.botGroupParticipantMessage != null) {
+                if (!$util.isObject(d.botGroupParticipantMessage))
+                    throw TypeError(".proto.Message.botGroupParticipantMessage: object expected");
+                m.botGroupParticipantMessage = $root.proto.Message.FutureProofMessage.fromObject(d.botGroupParticipantMessage, n + 1);
+            }
+            if (d.requestLocationUpdateMessage != null) {
+                if (!$util.isObject(d.requestLocationUpdateMessage))
+                    throw TypeError(".proto.Message.requestLocationUpdateMessage: object expected");
+                m.requestLocationUpdateMessage = $root.proto.Message.RequestLocationUpdateMessage.fromObject(d.requestLocationUpdateMessage, n + 1);
+            }
+            if (d.vpcRequestMessage != null) {
+                if (!$util.isObject(d.vpcRequestMessage))
+                    throw TypeError(".proto.Message.vpcRequestMessage: object expected");
+                m.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.fromObject(d.vpcRequestMessage, n + 1);
+            }
+            if (d.instantVideoMessage != null) {
+                if (!$util.isObject(d.instantVideoMessage))
+                    throw TypeError(".proto.Message.instantVideoMessage: object expected");
+                m.instantVideoMessage = $root.proto.Message.VideoMessage.fromObject(d.instantVideoMessage, n + 1);
+            }
+            if (d.paymentDetailsMessage != null) {
+                if (!$util.isObject(d.paymentDetailsMessage))
+                    throw TypeError(".proto.Message.paymentDetailsMessage: object expected");
+                m.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.fromObject(d.paymentDetailsMessage, n + 1);
+            }
+            if (d.audioStickerPackMessage != null) {
+                if (!$util.isObject(d.audioStickerPackMessage))
+                    throw TypeError(".proto.Message.audioStickerPackMessage: object expected");
+                m.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerPackMessage, n + 1);
+            }
             return m;
         };
 
@@ -52790,6 +57729,51 @@ export const proto = $root.proto = (() => {
                 d.acp2SettingMessage = $root.proto.Message.FutureProofMessage.toObject(m.acp2SettingMessage, o, q + 1);
                 if (o.oneofs)
                     d._acp2SettingMessage = "acp2SettingMessage";
+            }
+            if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage")) {
+                d.audioStickerMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerMessage, o, q + 1);
+                if (o.oneofs)
+                    d._audioStickerMessage = "audioStickerMessage";
+            }
+            if (m.instantImageMessage != null && Object.hasOwnProperty.call(m, "instantImageMessage")) {
+                d.instantImageMessage = $root.proto.Message.ImageMessage.toObject(m.instantImageMessage, o, q + 1);
+                if (o.oneofs)
+                    d._instantImageMessage = "instantImageMessage";
+            }
+            if (m.requestLocationMessage != null && Object.hasOwnProperty.call(m, "requestLocationMessage")) {
+                d.requestLocationMessage = $root.proto.Message.RequestLocationMessage.toObject(m.requestLocationMessage, o, q + 1);
+                if (o.oneofs)
+                    d._requestLocationMessage = "requestLocationMessage";
+            }
+            if (m.botGroupParticipantMessage != null && Object.hasOwnProperty.call(m, "botGroupParticipantMessage")) {
+                d.botGroupParticipantMessage = $root.proto.Message.FutureProofMessage.toObject(m.botGroupParticipantMessage, o, q + 1);
+                if (o.oneofs)
+                    d._botGroupParticipantMessage = "botGroupParticipantMessage";
+            }
+            if (m.requestLocationUpdateMessage != null && Object.hasOwnProperty.call(m, "requestLocationUpdateMessage")) {
+                d.requestLocationUpdateMessage = $root.proto.Message.RequestLocationUpdateMessage.toObject(m.requestLocationUpdateMessage, o, q + 1);
+                if (o.oneofs)
+                    d._requestLocationUpdateMessage = "requestLocationUpdateMessage";
+            }
+            if (m.vpcRequestMessage != null && Object.hasOwnProperty.call(m, "vpcRequestMessage")) {
+                d.vpcRequestMessage = $root.proto.Message.VpcRequestMessage.toObject(m.vpcRequestMessage, o, q + 1);
+                if (o.oneofs)
+                    d._vpcRequestMessage = "vpcRequestMessage";
+            }
+            if (m.instantVideoMessage != null && Object.hasOwnProperty.call(m, "instantVideoMessage")) {
+                d.instantVideoMessage = $root.proto.Message.VideoMessage.toObject(m.instantVideoMessage, o, q + 1);
+                if (o.oneofs)
+                    d._instantVideoMessage = "instantVideoMessage";
+            }
+            if (m.paymentDetailsMessage != null && Object.hasOwnProperty.call(m, "paymentDetailsMessage")) {
+                d.paymentDetailsMessage = $root.proto.Message.PaymentDetailsMessage.toObject(m.paymentDetailsMessage, o, q + 1);
+                if (o.oneofs)
+                    d._paymentDetailsMessage = "paymentDetailsMessage";
+            }
+            if (m.audioStickerPackMessage != null && Object.hasOwnProperty.call(m, "audioStickerPackMessage")) {
+                d.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerPackMessage, o, q + 1);
+                if (o.oneofs)
+                    d._audioStickerPackMessage = "audioStickerPackMessage";
             }
             return d;
         };
@@ -54049,6 +59033,7 @@ export const proto = $root.proto = (() => {
             AudioMessage.prototype.backgroundArgb = null;
             AudioMessage.prototype.viewOnce = null;
             AudioMessage.prototype.accessibilityLabel = null;
+            AudioMessage.prototype.caption = null;
 
             let $oneOfFields;
 
@@ -54148,6 +59133,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(AudioMessage.prototype, "_caption", {
+                get: $util.oneOfGetter($oneOfFields = ["caption"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             AudioMessage.create = function create(properties) {
                 return new AudioMessage(properties);
             };
@@ -54191,6 +59182,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(168).bool(m.viewOnce);
                 if (m.accessibilityLabel != null && Object.hasOwnProperty.call(m, "accessibilityLabel"))
                     w.uint32(178).string(m.accessibilityLabel);
+                if (m.caption != null && Object.hasOwnProperty.call(m, "caption"))
+                    w.uint32(194).string(m.caption);
                 return w;
             };
 
@@ -54279,6 +59272,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 22: {
                             m.accessibilityLabel = r.string();
+                            break;
+                        }
+                    case 24: {
+                            m.caption = r.string();
                             break;
                         }
                     default:
@@ -54383,6 +59380,9 @@ export const proto = $root.proto = (() => {
                 if (d.accessibilityLabel != null) {
                     m.accessibilityLabel = String(d.accessibilityLabel);
                 }
+                if (d.caption != null) {
+                    m.caption = String(d.caption);
+                }
                 return m;
             };
 
@@ -54483,6 +59483,11 @@ export const proto = $root.proto = (() => {
                     d.accessibilityLabel = m.accessibilityLabel;
                     if (o.oneofs)
                         d._accessibilityLabel = "accessibilityLabel";
+                }
+                if (m.caption != null && Object.hasOwnProperty.call(m, "caption")) {
+                    d.caption = m.caption;
+                    if (o.oneofs)
+                        d._caption = "caption";
                 }
                 return d;
             };
@@ -55950,6 +60955,7 @@ export const proto = $root.proto = (() => {
             Call.prototype.messageContextInfo = null;
             Call.prototype.callEntryPoint = null;
             Call.prototype.callReason = null;
+            Call.prototype.reasonForCalling = null;
 
             let $oneOfFields;
 
@@ -56025,6 +61031,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(Call.prototype, "_reasonForCalling", {
+                get: $util.oneOfGetter($oneOfFields = ["reasonForCalling"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             Call.create = function create(properties) {
                 return new Call(properties);
             };
@@ -56060,6 +61072,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(88).uint32(m.callEntryPoint);
                 if (m.callReason != null && Object.hasOwnProperty.call(m, "callReason"))
                     w.uint32(98).string(m.callReason);
+                if (m.reasonForCalling != null && Object.hasOwnProperty.call(m, "reasonForCalling"))
+                    $root.proto.Message.Call.ReasonForCalling.encode(m.reasonForCalling, w.uint32(106).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -56134,6 +61148,10 @@ export const proto = $root.proto = (() => {
                             m.callReason = r.string();
                             break;
                         }
+                    case 13: {
+                            m.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -56206,6 +61224,11 @@ export const proto = $root.proto = (() => {
                 if (d.callReason != null) {
                     m.callReason = String(d.callReason);
                 }
+                if (d.reasonForCalling != null) {
+                    if (!$util.isObject(d.reasonForCalling))
+                        throw TypeError(".proto.Message.Call.reasonForCalling: object expected");
+                    m.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.fromObject(d.reasonForCalling, n + 1);
+                }
                 return m;
             };
 
@@ -56277,6 +61300,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._callReason = "callReason";
                 }
+                if (m.reasonForCalling != null && Object.hasOwnProperty.call(m, "reasonForCalling")) {
+                    d.reasonForCalling = $root.proto.Message.Call.ReasonForCalling.toObject(m.reasonForCalling, o, q + 1);
+                    if (o.oneofs)
+                        d._reasonForCalling = "reasonForCalling";
+                }
                 return d;
             };
 
@@ -56290,6 +61318,169 @@ export const proto = $root.proto = (() => {
                 }
                 return typeUrlPrefix + "/proto.Message.Call";
             };
+
+            Call.ReasonForCalling = (function() {
+
+                function ReasonForCalling(p) {
+                    if (p)
+                        for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                }
+
+                ReasonForCalling.prototype.callId = null;
+                ReasonForCalling.prototype.revision = null;
+                ReasonForCalling.prototype.reason = null;
+
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_callId", {
+                    get: $util.oneOfGetter($oneOfFields = ["callId"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_revision", {
+                    get: $util.oneOfGetter($oneOfFields = ["revision"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(ReasonForCalling.prototype, "_reason", {
+                    get: $util.oneOfGetter($oneOfFields = ["reason"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                ReasonForCalling.create = function create(properties) {
+                    return new ReasonForCalling(properties);
+                };
+
+                ReasonForCalling.encode = function encode(m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (m.callId != null && Object.hasOwnProperty.call(m, "callId"))
+                        w.uint32(10).string(m.callId);
+                    if (m.revision != null && Object.hasOwnProperty.call(m, "revision"))
+                        w.uint32(16).uint32(m.revision);
+                    if (m.reason != null && Object.hasOwnProperty.call(m, "reason"))
+                        w.uint32(26).string(m.reason);
+                    return w;
+                };
+
+                ReasonForCalling.decode = function decode(r, l, e, n) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var c, m;
+                    if (l === undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = new $root.proto.Message.Call.ReasonForCalling();
+                    while (r.pos < c) {
+                        var t = r.uint32();
+                        if (t === e)
+                            break;
+                        switch (t >>> 3) {
+                        case 1: {
+                                m.callId = r.string();
+                                break;
+                            }
+                        case 2: {
+                                m.revision = r.uint32();
+                                break;
+                            }
+                        case 3: {
+                                m.reason = r.string();
+                                break;
+                            }
+                        default:
+                            r.skipType(t & 7, n);
+                            break;
+                        }
+                    }
+                    if (l !== undefined) {
+                        if (r.pos !== c)
+                            throw RangeError("index out of range");
+                        r.len = l;
+                    }
+                    return m;
+                };
+
+                ReasonForCalling.fromObject = function fromObject(d, n) {
+                    if (d instanceof $root.proto.Message.Call.ReasonForCalling)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw TypeError(".proto.Message.Call.ReasonForCalling: object expected");
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var m = new $root.proto.Message.Call.ReasonForCalling();
+                    if (d.callId != null) {
+                        m.callId = String(d.callId);
+                    }
+                    if (d.revision != null) {
+                        m.revision = d.revision >>> 0;
+                    }
+                    if (d.reason != null) {
+                        m.reason = String(d.reason);
+                    }
+                    return m;
+                };
+
+                ReasonForCalling.toObject = function toObject(m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var d = {};
+                    if (m.callId != null && Object.hasOwnProperty.call(m, "callId")) {
+                        d.callId = m.callId;
+                        if (o.oneofs)
+                            d._callId = "callId";
+                    }
+                    if (m.revision != null && Object.hasOwnProperty.call(m, "revision")) {
+                        d.revision = m.revision;
+                        if (o.oneofs)
+                            d._revision = "revision";
+                    }
+                    if (m.reason != null && Object.hasOwnProperty.call(m, "reason")) {
+                        d.reason = m.reason;
+                        if (o.oneofs)
+                            d._reason = "reason";
+                    }
+                    return d;
+                };
+
+                ReasonForCalling.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                ReasonForCalling.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.Message.Call.ReasonForCalling";
+                };
+
+                return ReasonForCalling;
+            })();
 
             return Call;
         })();
@@ -57517,6 +62708,152 @@ export const proto = $root.proto = (() => {
             return ChatDefaultWallpaper;
         })();
 
+        Message.ChatModeFutureProof = (function() {
+
+            function ChatModeFutureProof(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            ChatModeFutureProof.prototype.chatMode = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ChatModeFutureProof.prototype, "_chatMode", {
+                get: $util.oneOfGetter($oneOfFields = ["chatMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            ChatModeFutureProof.create = function create(properties) {
+                return new ChatModeFutureProof(properties);
+            };
+
+            ChatModeFutureProof.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.chatMode != null && Object.hasOwnProperty.call(m, "chatMode"))
+                    w.uint32(8).int32(m.chatMode);
+                return w;
+            };
+
+            ChatModeFutureProof.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.ChatModeFutureProof();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.chatMode = r.int32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            ChatModeFutureProof.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.ChatModeFutureProof)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.ChatModeFutureProof: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.ChatModeFutureProof();
+                switch (d.chatMode) {
+                default:
+                    if (typeof d.chatMode === "number") {
+                        m.chatMode = d.chatMode;
+                        break;
+                    }
+                    break;
+                case "NOTIFIED":
+                case 0:
+                    m.chatMode = 0;
+                    break;
+                case "READ_ONLY":
+                case 1:
+                    m.chatMode = 1;
+                    break;
+                case "BLOCKED":
+                case 2:
+                    m.chatMode = 2;
+                    break;
+                }
+                return m;
+            };
+
+            ChatModeFutureProof.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.chatMode != null && Object.hasOwnProperty.call(m, "chatMode")) {
+                    d.chatMode = o.enums === String ? $root.proto.Message.ChatModeFutureProof.ChatMode[m.chatMode] === undefined ? m.chatMode : $root.proto.Message.ChatModeFutureProof.ChatMode[m.chatMode] : m.chatMode;
+                    if (o.oneofs)
+                        d._chatMode = "chatMode";
+                }
+                return d;
+            };
+
+            ChatModeFutureProof.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            ChatModeFutureProof.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.ChatModeFutureProof";
+            };
+
+            ChatModeFutureProof.ChatMode = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "NOTIFIED"] = 0;
+                values[valuesById[1] = "READ_ONLY"] = 1;
+                values[valuesById[2] = "BLOCKED"] = 2;
+                return values;
+            })();
+
+            return ChatModeFutureProof;
+        })();
+
         Message.ChatSolidColorWallpaper = (function() {
 
             function ChatSolidColorWallpaper(p) {
@@ -57526,27 +62863,41 @@ export const proto = $root.proto = (() => {
                             this[ks[i]] = p[ks[i]];
             }
 
-            ChatSolidColorWallpaper.prototype.colorLight = null;
-            ChatSolidColorWallpaper.prototype.colorDark = null;
+            ChatSolidColorWallpaper.prototype.backgroundLightArgb = null;
+            ChatSolidColorWallpaper.prototype.backgroundDarkArgb = null;
             ChatSolidColorWallpaper.prototype.isDoodleEnabled = null;
+            ChatSolidColorWallpaper.prototype.doodleLightArgb = null;
+            ChatSolidColorWallpaper.prototype.doodleDarkArgb = null;
 
             let $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_colorLight", {
-                get: $util.oneOfGetter($oneOfFields = ["colorLight"]),
+            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_backgroundLightArgb", {
+                get: $util.oneOfGetter($oneOfFields = ["backgroundLightArgb"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_colorDark", {
-                get: $util.oneOfGetter($oneOfFields = ["colorDark"]),
+            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_backgroundDarkArgb", {
+                get: $util.oneOfGetter($oneOfFields = ["backgroundDarkArgb"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(ChatSolidColorWallpaper.prototype, "_isDoodleEnabled", {
                 get: $util.oneOfGetter($oneOfFields = ["isDoodleEnabled"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_doodleLightArgb", {
+                get: $util.oneOfGetter($oneOfFields = ["doodleLightArgb"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ChatSolidColorWallpaper.prototype, "_doodleDarkArgb", {
+                get: $util.oneOfGetter($oneOfFields = ["doodleDarkArgb"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -57561,12 +62912,16 @@ export const proto = $root.proto = (() => {
                     q = 0;
                 if (q > $util.recursionLimit)
                     throw Error("max depth exceeded");
-                if (m.colorLight != null && Object.hasOwnProperty.call(m, "colorLight"))
-                    w.uint32(10).string(m.colorLight);
-                if (m.colorDark != null && Object.hasOwnProperty.call(m, "colorDark"))
-                    w.uint32(18).string(m.colorDark);
+                if (m.backgroundLightArgb != null && Object.hasOwnProperty.call(m, "backgroundLightArgb"))
+                    w.uint32(13).fixed32(m.backgroundLightArgb);
+                if (m.backgroundDarkArgb != null && Object.hasOwnProperty.call(m, "backgroundDarkArgb"))
+                    w.uint32(21).fixed32(m.backgroundDarkArgb);
                 if (m.isDoodleEnabled != null && Object.hasOwnProperty.call(m, "isDoodleEnabled"))
                     w.uint32(24).bool(m.isDoodleEnabled);
+                if (m.doodleLightArgb != null && Object.hasOwnProperty.call(m, "doodleLightArgb"))
+                    w.uint32(37).fixed32(m.doodleLightArgb);
+                if (m.doodleDarkArgb != null && Object.hasOwnProperty.call(m, "doodleDarkArgb"))
+                    w.uint32(45).fixed32(m.doodleDarkArgb);
                 return w;
             };
 
@@ -57594,15 +62949,23 @@ export const proto = $root.proto = (() => {
                         break;
                     switch (t >>> 3) {
                     case 1: {
-                            m.colorLight = r.string();
+                            m.backgroundLightArgb = r.fixed32();
                             break;
                         }
                     case 2: {
-                            m.colorDark = r.string();
+                            m.backgroundDarkArgb = r.fixed32();
                             break;
                         }
                     case 3: {
                             m.isDoodleEnabled = r.bool();
+                            break;
+                        }
+                    case 4: {
+                            m.doodleLightArgb = r.fixed32();
+                            break;
+                        }
+                    case 5: {
+                            m.doodleDarkArgb = r.fixed32();
                             break;
                         }
                     default:
@@ -57628,14 +62991,20 @@ export const proto = $root.proto = (() => {
                 if (n > $util.recursionLimit)
                     throw Error("maximum nesting depth exceeded");
                 var m = new $root.proto.Message.ChatSolidColorWallpaper();
-                if (d.colorLight != null) {
-                    m.colorLight = String(d.colorLight);
+                if (d.backgroundLightArgb != null) {
+                    m.backgroundLightArgb = d.backgroundLightArgb >>> 0;
                 }
-                if (d.colorDark != null) {
-                    m.colorDark = String(d.colorDark);
+                if (d.backgroundDarkArgb != null) {
+                    m.backgroundDarkArgb = d.backgroundDarkArgb >>> 0;
                 }
                 if (d.isDoodleEnabled != null) {
                     m.isDoodleEnabled = Boolean(d.isDoodleEnabled);
+                }
+                if (d.doodleLightArgb != null) {
+                    m.doodleLightArgb = d.doodleLightArgb >>> 0;
+                }
+                if (d.doodleDarkArgb != null) {
+                    m.doodleDarkArgb = d.doodleDarkArgb >>> 0;
                 }
                 return m;
             };
@@ -57648,20 +63017,30 @@ export const proto = $root.proto = (() => {
                 if (q > $util.recursionLimit)
                     throw Error("max depth exceeded");
                 var d = {};
-                if (m.colorLight != null && Object.hasOwnProperty.call(m, "colorLight")) {
-                    d.colorLight = m.colorLight;
+                if (m.backgroundLightArgb != null && Object.hasOwnProperty.call(m, "backgroundLightArgb")) {
+                    d.backgroundLightArgb = m.backgroundLightArgb;
                     if (o.oneofs)
-                        d._colorLight = "colorLight";
+                        d._backgroundLightArgb = "backgroundLightArgb";
                 }
-                if (m.colorDark != null && Object.hasOwnProperty.call(m, "colorDark")) {
-                    d.colorDark = m.colorDark;
+                if (m.backgroundDarkArgb != null && Object.hasOwnProperty.call(m, "backgroundDarkArgb")) {
+                    d.backgroundDarkArgb = m.backgroundDarkArgb;
                     if (o.oneofs)
-                        d._colorDark = "colorDark";
+                        d._backgroundDarkArgb = "backgroundDarkArgb";
                 }
                 if (m.isDoodleEnabled != null && Object.hasOwnProperty.call(m, "isDoodleEnabled")) {
                     d.isDoodleEnabled = m.isDoodleEnabled;
                     if (o.oneofs)
                         d._isDoodleEnabled = "isDoodleEnabled";
+                }
+                if (m.doodleLightArgb != null && Object.hasOwnProperty.call(m, "doodleLightArgb")) {
+                    d.doodleLightArgb = m.doodleLightArgb;
+                    if (o.oneofs)
+                        d._doodleLightArgb = "doodleLightArgb";
+                }
+                if (m.doodleDarkArgb != null && Object.hasOwnProperty.call(m, "doodleDarkArgb")) {
+                    d.doodleDarkArgb = m.doodleDarkArgb;
+                    if (o.oneofs)
+                        d._doodleDarkArgb = "doodleDarkArgb";
                 }
                 return d;
             };
@@ -58499,6 +63878,160 @@ export const proto = $root.proto = (() => {
             return CloudAPIThreadControlNotification;
         })();
 
+        Message.CoexConnectionDescriptor = (function() {
+
+            function CoexConnectionDescriptor(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            CoexConnectionDescriptor.prototype.providerId = null;
+            CoexConnectionDescriptor.prototype.product = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CoexConnectionDescriptor.prototype, "_providerId", {
+                get: $util.oneOfGetter($oneOfFields = ["providerId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CoexConnectionDescriptor.prototype, "_product", {
+                get: $util.oneOfGetter($oneOfFields = ["product"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            CoexConnectionDescriptor.create = function create(properties) {
+                return new CoexConnectionDescriptor(properties);
+            };
+
+            CoexConnectionDescriptor.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.providerId != null && Object.hasOwnProperty.call(m, "providerId"))
+                    w.uint32(8).int64(m.providerId);
+                if (m.product != null && Object.hasOwnProperty.call(m, "product"))
+                    w.uint32(18).string(m.product);
+                return w;
+            };
+
+            CoexConnectionDescriptor.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.CoexConnectionDescriptor();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.providerId = r.int64();
+                            break;
+                        }
+                    case 2: {
+                            m.product = r.string();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            CoexConnectionDescriptor.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.CoexConnectionDescriptor)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.CoexConnectionDescriptor: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.CoexConnectionDescriptor();
+                if (d.providerId != null) {
+                    if ($util.Long)
+                        m.providerId = $util.Long.fromValue(d.providerId, false);
+                    else if (typeof d.providerId === "string")
+                        m.providerId = parseInt(d.providerId, 10);
+                    else if (typeof d.providerId === "number")
+                        m.providerId = d.providerId;
+                    else if (typeof d.providerId === "object")
+                        m.providerId = new $util.LongBits(d.providerId.low >>> 0, d.providerId.high >>> 0).toNumber();
+                }
+                if (d.product != null) {
+                    m.product = String(d.product);
+                }
+                return m;
+            };
+
+            CoexConnectionDescriptor.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.providerId != null && Object.hasOwnProperty.call(m, "providerId")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.providerId = typeof m.providerId === "number" ? BigInt(m.providerId) : $util.Long.fromBits(m.providerId.low >>> 0, m.providerId.high >>> 0, false).toBigInt();
+                    else if (typeof m.providerId === "number")
+                        d.providerId = o.longs === String ? String(m.providerId) : m.providerId;
+                    else
+                        d.providerId = o.longs === String ? longToString(m.providerId) : o.longs === Number ? longToNumber(m.providerId) : m.providerId;
+                    if (o.oneofs)
+                        d._providerId = "providerId";
+                }
+                if (m.product != null && Object.hasOwnProperty.call(m, "product")) {
+                    d.product = m.product;
+                    if (o.oneofs)
+                        d._product = "product";
+                }
+                return d;
+            };
+
+            CoexConnectionDescriptor.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            CoexConnectionDescriptor.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.CoexConnectionDescriptor";
+            };
+
+            return CoexConnectionDescriptor;
+        })();
+
         Message.CommentMessage = (function() {
 
             function CommentMessage(p) {
@@ -58643,6 +64176,187 @@ export const proto = $root.proto = (() => {
             };
 
             return CommentMessage;
+        })();
+
+        Message.CompanionRecoveryKeyDistribution = (function() {
+
+            function CompanionRecoveryKeyDistribution(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryPubKey = null;
+            CompanionRecoveryKeyDistribution.prototype.recoveryKeyDistributionTimestamp = null;
+            CompanionRecoveryKeyDistribution.prototype.primaryRecoveryKemPubKey = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_recoveryKeyDistributionTimestamp", {
+                get: $util.oneOfGetter($oneOfFields = ["recoveryKeyDistributionTimestamp"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CompanionRecoveryKeyDistribution.prototype, "_primaryRecoveryKemPubKey", {
+                get: $util.oneOfGetter($oneOfFields = ["primaryRecoveryKemPubKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            CompanionRecoveryKeyDistribution.create = function create(properties) {
+                return new CompanionRecoveryKeyDistribution(properties);
+            };
+
+            CompanionRecoveryKeyDistribution.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryPubKey"))
+                    w.uint32(10).bytes(m.primaryRecoveryPubKey);
+                if (m.recoveryKeyDistributionTimestamp != null && Object.hasOwnProperty.call(m, "recoveryKeyDistributionTimestamp"))
+                    w.uint32(16).int64(m.recoveryKeyDistributionTimestamp);
+                if (m.primaryRecoveryKemPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryKemPubKey"))
+                    w.uint32(26).bytes(m.primaryRecoveryKemPubKey);
+                return w;
+            };
+
+            CompanionRecoveryKeyDistribution.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.CompanionRecoveryKeyDistribution();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.primaryRecoveryPubKey = r.bytes();
+                            break;
+                        }
+                    case 2: {
+                            m.recoveryKeyDistributionTimestamp = r.int64();
+                            break;
+                        }
+                    case 3: {
+                            m.primaryRecoveryKemPubKey = r.bytes();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            CompanionRecoveryKeyDistribution.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.CompanionRecoveryKeyDistribution)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.CompanionRecoveryKeyDistribution: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.CompanionRecoveryKeyDistribution();
+                if (d.primaryRecoveryPubKey != null) {
+                    if (typeof d.primaryRecoveryPubKey === "string")
+                        $util.base64.decode(d.primaryRecoveryPubKey, m.primaryRecoveryPubKey = $util.newBuffer($util.base64.length(d.primaryRecoveryPubKey)), 0);
+                    else if (d.primaryRecoveryPubKey.length >= 0)
+                        m.primaryRecoveryPubKey = d.primaryRecoveryPubKey;
+                }
+                if (d.recoveryKeyDistributionTimestamp != null) {
+                    if ($util.Long)
+                        m.recoveryKeyDistributionTimestamp = $util.Long.fromValue(d.recoveryKeyDistributionTimestamp, false);
+                    else if (typeof d.recoveryKeyDistributionTimestamp === "string")
+                        m.recoveryKeyDistributionTimestamp = parseInt(d.recoveryKeyDistributionTimestamp, 10);
+                    else if (typeof d.recoveryKeyDistributionTimestamp === "number")
+                        m.recoveryKeyDistributionTimestamp = d.recoveryKeyDistributionTimestamp;
+                    else if (typeof d.recoveryKeyDistributionTimestamp === "object")
+                        m.recoveryKeyDistributionTimestamp = new $util.LongBits(d.recoveryKeyDistributionTimestamp.low >>> 0, d.recoveryKeyDistributionTimestamp.high >>> 0).toNumber();
+                }
+                if (d.primaryRecoveryKemPubKey != null) {
+                    if (typeof d.primaryRecoveryKemPubKey === "string")
+                        $util.base64.decode(d.primaryRecoveryKemPubKey, m.primaryRecoveryKemPubKey = $util.newBuffer($util.base64.length(d.primaryRecoveryKemPubKey)), 0);
+                    else if (d.primaryRecoveryKemPubKey.length >= 0)
+                        m.primaryRecoveryKemPubKey = d.primaryRecoveryKemPubKey;
+                }
+                return m;
+            };
+
+            CompanionRecoveryKeyDistribution.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.primaryRecoveryPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryPubKey")) {
+                    d.primaryRecoveryPubKey = o.bytes === String ? $util.base64.encode(m.primaryRecoveryPubKey, 0, m.primaryRecoveryPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.primaryRecoveryPubKey) : m.primaryRecoveryPubKey;
+                    if (o.oneofs)
+                        d._primaryRecoveryPubKey = "primaryRecoveryPubKey";
+                }
+                if (m.recoveryKeyDistributionTimestamp != null && Object.hasOwnProperty.call(m, "recoveryKeyDistributionTimestamp")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.recoveryKeyDistributionTimestamp = typeof m.recoveryKeyDistributionTimestamp === "number" ? BigInt(m.recoveryKeyDistributionTimestamp) : $util.Long.fromBits(m.recoveryKeyDistributionTimestamp.low >>> 0, m.recoveryKeyDistributionTimestamp.high >>> 0, false).toBigInt();
+                    else if (typeof m.recoveryKeyDistributionTimestamp === "number")
+                        d.recoveryKeyDistributionTimestamp = o.longs === String ? String(m.recoveryKeyDistributionTimestamp) : m.recoveryKeyDistributionTimestamp;
+                    else
+                        d.recoveryKeyDistributionTimestamp = o.longs === String ? longToString(m.recoveryKeyDistributionTimestamp) : o.longs === Number ? longToNumber(m.recoveryKeyDistributionTimestamp) : m.recoveryKeyDistributionTimestamp;
+                    if (o.oneofs)
+                        d._recoveryKeyDistributionTimestamp = "recoveryKeyDistributionTimestamp";
+                }
+                if (m.primaryRecoveryKemPubKey != null && Object.hasOwnProperty.call(m, "primaryRecoveryKemPubKey")) {
+                    d.primaryRecoveryKemPubKey = o.bytes === String ? $util.base64.encode(m.primaryRecoveryKemPubKey, 0, m.primaryRecoveryKemPubKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.primaryRecoveryKemPubKey) : m.primaryRecoveryKemPubKey;
+                    if (o.oneofs)
+                        d._primaryRecoveryKemPubKey = "primaryRecoveryKemPubKey";
+                }
+                return d;
+            };
+
+            CompanionRecoveryKeyDistribution.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            CompanionRecoveryKeyDistribution.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.CompanionRecoveryKeyDistribution";
+            };
+
+            return CompanionRecoveryKeyDistribution;
         })();
 
         Message.ConditionalRevealMessage = (function() {
@@ -59534,6 +65248,7 @@ export const proto = $root.proto = (() => {
             DocumentMessage.prototype.thumbnailWidth = null;
             DocumentMessage.prototype.caption = null;
             DocumentMessage.prototype.accessibilityLabel = null;
+            DocumentMessage.prototype.qrUrl = null;
 
             let $oneOfFields;
 
@@ -59663,6 +65378,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(DocumentMessage.prototype, "_qrUrl", {
+                get: $util.oneOfGetter($oneOfFields = ["qrUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             DocumentMessage.create = function create(properties) {
                 return new DocumentMessage(properties);
             };
@@ -59716,6 +65437,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(162).string(m.caption);
                 if (m.accessibilityLabel != null && Object.hasOwnProperty.call(m, "accessibilityLabel"))
                     w.uint32(170).string(m.accessibilityLabel);
+                if (m.qrUrl != null && Object.hasOwnProperty.call(m, "qrUrl"))
+                    w.uint32(186).string(m.qrUrl);
                 return w;
             };
 
@@ -59824,6 +65547,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 21: {
                             m.accessibilityLabel = r.string();
+                            break;
+                        }
+                    case 23: {
+                            m.qrUrl = r.string();
                             break;
                         }
                     default:
@@ -59945,6 +65672,9 @@ export const proto = $root.proto = (() => {
                 }
                 if (d.accessibilityLabel != null) {
                     m.accessibilityLabel = String(d.accessibilityLabel);
+                }
+                if (d.qrUrl != null) {
+                    m.qrUrl = String(d.qrUrl);
                 }
                 return m;
             };
@@ -60071,6 +65801,11 @@ export const proto = $root.proto = (() => {
                     d.accessibilityLabel = m.accessibilityLabel;
                     if (o.oneofs)
                         d._accessibilityLabel = "accessibilityLabel";
+                }
+                if (m.qrUrl != null && Object.hasOwnProperty.call(m, "qrUrl")) {
+                    d.qrUrl = m.qrUrl;
+                    if (o.oneofs)
+                        d._qrUrl = "qrUrl";
                 }
                 return d;
             };
@@ -60620,6 +66355,10 @@ export const proto = $root.proto = (() => {
             EventInviteMessage.prototype.isCanceled = null;
             EventInviteMessage.prototype.endTime = null;
             EventInviteMessage.prototype.callLink = null;
+            EventInviteMessage.prototype.coverImageHandle = null;
+            EventInviteMessage.prototype.locationName = null;
+            EventInviteMessage.prototype.lastUpdatedTsUsec = null;
+            EventInviteMessage.prototype.status = null;
 
             let $oneOfFields;
 
@@ -60677,6 +66416,30 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(EventInviteMessage.prototype, "_coverImageHandle", {
+                get: $util.oneOfGetter($oneOfFields = ["coverImageHandle"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(EventInviteMessage.prototype, "_locationName", {
+                get: $util.oneOfGetter($oneOfFields = ["locationName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(EventInviteMessage.prototype, "_lastUpdatedTsUsec", {
+                get: $util.oneOfGetter($oneOfFields = ["lastUpdatedTsUsec"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(EventInviteMessage.prototype, "_status", {
+                get: $util.oneOfGetter($oneOfFields = ["status"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             EventInviteMessage.create = function create(properties) {
                 return new EventInviteMessage(properties);
             };
@@ -60706,6 +66469,14 @@ export const proto = $root.proto = (() => {
                     w.uint32(64).int64(m.endTime);
                 if (m.callLink != null && Object.hasOwnProperty.call(m, "callLink"))
                     w.uint32(74).string(m.callLink);
+                if (m.coverImageHandle != null && Object.hasOwnProperty.call(m, "coverImageHandle"))
+                    w.uint32(82).string(m.coverImageHandle);
+                if (m.locationName != null && Object.hasOwnProperty.call(m, "locationName"))
+                    w.uint32(90).string(m.locationName);
+                if (m.lastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "lastUpdatedTsUsec"))
+                    w.uint32(96).int64(m.lastUpdatedTsUsec);
+                if (m.status != null && Object.hasOwnProperty.call(m, "status"))
+                    w.uint32(104).int32(m.status);
                 return w;
             };
 
@@ -60766,6 +66537,22 @@ export const proto = $root.proto = (() => {
                         }
                     case 9: {
                             m.callLink = r.string();
+                            break;
+                        }
+                    case 10: {
+                            m.coverImageHandle = r.string();
+                            break;
+                        }
+                    case 11: {
+                            m.locationName = r.string();
+                            break;
+                        }
+                    case 12: {
+                            m.lastUpdatedTsUsec = r.int64();
+                            break;
+                        }
+                    case 13: {
+                            m.status = r.int32();
                             break;
                         }
                     default:
@@ -60837,6 +66624,58 @@ export const proto = $root.proto = (() => {
                 if (d.callLink != null) {
                     m.callLink = String(d.callLink);
                 }
+                if (d.coverImageHandle != null) {
+                    m.coverImageHandle = String(d.coverImageHandle);
+                }
+                if (d.locationName != null) {
+                    m.locationName = String(d.locationName);
+                }
+                if (d.lastUpdatedTsUsec != null) {
+                    if ($util.Long)
+                        m.lastUpdatedTsUsec = $util.Long.fromValue(d.lastUpdatedTsUsec, false);
+                    else if (typeof d.lastUpdatedTsUsec === "string")
+                        m.lastUpdatedTsUsec = parseInt(d.lastUpdatedTsUsec, 10);
+                    else if (typeof d.lastUpdatedTsUsec === "number")
+                        m.lastUpdatedTsUsec = d.lastUpdatedTsUsec;
+                    else if (typeof d.lastUpdatedTsUsec === "object")
+                        m.lastUpdatedTsUsec = new $util.LongBits(d.lastUpdatedTsUsec.low >>> 0, d.lastUpdatedTsUsec.high >>> 0).toNumber();
+                }
+                switch (d.status) {
+                default:
+                    if (typeof d.status === "number") {
+                        m.status = d.status;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    m.status = 0;
+                    break;
+                case "ACTIVE":
+                case 1:
+                    m.status = 1;
+                    break;
+                case "CANCELED":
+                case 2:
+                    m.status = 2;
+                    break;
+                case "SUSPENDED":
+                case 3:
+                    m.status = 3;
+                    break;
+                case "DELETED":
+                case 4:
+                    m.status = 4;
+                    break;
+                case "LEFT_EVENT":
+                case 5:
+                    m.status = 5;
+                    break;
+                case "REMOVED_FROM_INVITE_LIST":
+                case 6:
+                    m.status = 6;
+                    break;
+                }
                 return m;
             };
 
@@ -60903,6 +66742,31 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._callLink = "callLink";
                 }
+                if (m.coverImageHandle != null && Object.hasOwnProperty.call(m, "coverImageHandle")) {
+                    d.coverImageHandle = m.coverImageHandle;
+                    if (o.oneofs)
+                        d._coverImageHandle = "coverImageHandle";
+                }
+                if (m.locationName != null && Object.hasOwnProperty.call(m, "locationName")) {
+                    d.locationName = m.locationName;
+                    if (o.oneofs)
+                        d._locationName = "locationName";
+                }
+                if (m.lastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "lastUpdatedTsUsec")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.lastUpdatedTsUsec = typeof m.lastUpdatedTsUsec === "number" ? BigInt(m.lastUpdatedTsUsec) : $util.Long.fromBits(m.lastUpdatedTsUsec.low >>> 0, m.lastUpdatedTsUsec.high >>> 0, false).toBigInt();
+                    else if (typeof m.lastUpdatedTsUsec === "number")
+                        d.lastUpdatedTsUsec = o.longs === String ? String(m.lastUpdatedTsUsec) : m.lastUpdatedTsUsec;
+                    else
+                        d.lastUpdatedTsUsec = o.longs === String ? longToString(m.lastUpdatedTsUsec) : o.longs === Number ? longToNumber(m.lastUpdatedTsUsec) : m.lastUpdatedTsUsec;
+                    if (o.oneofs)
+                        d._lastUpdatedTsUsec = "lastUpdatedTsUsec";
+                }
+                if (m.status != null && Object.hasOwnProperty.call(m, "status")) {
+                    d.status = o.enums === String ? $root.proto.Message.EventInviteMessage.EventStatus[m.status] === undefined ? m.status : $root.proto.Message.EventInviteMessage.EventStatus[m.status] : m.status;
+                    if (o.oneofs)
+                        d._status = "status";
+                }
                 return d;
             };
 
@@ -60916,6 +66780,18 @@ export const proto = $root.proto = (() => {
                 }
                 return typeUrlPrefix + "/proto.Message.EventInviteMessage";
             };
+
+            EventInviteMessage.EventStatus = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "ACTIVE"] = 1;
+                values[valuesById[2] = "CANCELED"] = 2;
+                values[valuesById[3] = "SUSPENDED"] = 3;
+                values[valuesById[4] = "DELETED"] = 4;
+                values[valuesById[5] = "LEFT_EVENT"] = 5;
+                values[valuesById[6] = "REMOVED_FROM_INVITE_LIST"] = 6;
+                return values;
+            })();
 
             return EventInviteMessage;
         })();
@@ -62645,6 +68521,7 @@ export const proto = $root.proto = (() => {
             FullHistorySyncOnDemandRequestMetadata.prototype.requestId = null;
             FullHistorySyncOnDemandRequestMetadata.prototype.businessProduct = null;
             FullHistorySyncOnDemandRequestMetadata.prototype.opaqueClientData = null;
+            FullHistorySyncOnDemandRequestMetadata.prototype.connection = null;
 
             let $oneOfFields;
 
@@ -62666,6 +68543,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(FullHistorySyncOnDemandRequestMetadata.prototype, "_connection", {
+                get: $util.oneOfGetter($oneOfFields = ["connection"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             FullHistorySyncOnDemandRequestMetadata.create = function create(properties) {
                 return new FullHistorySyncOnDemandRequestMetadata(properties);
             };
@@ -62683,6 +68566,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(18).string(m.businessProduct);
                 if (m.opaqueClientData != null && Object.hasOwnProperty.call(m, "opaqueClientData"))
                     w.uint32(26).bytes(m.opaqueClientData);
+                if (m.connection != null && Object.hasOwnProperty.call(m, "connection"))
+                    $root.proto.Message.CoexConnectionDescriptor.encode(m.connection, w.uint32(34).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -62721,6 +68606,10 @@ export const proto = $root.proto = (() => {
                             m.opaqueClientData = r.bytes();
                             break;
                         }
+                    case 4: {
+                            m.connection = $root.proto.Message.CoexConnectionDescriptor.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -62756,6 +68645,11 @@ export const proto = $root.proto = (() => {
                     else if (d.opaqueClientData.length >= 0)
                         m.opaqueClientData = d.opaqueClientData;
                 }
+                if (d.connection != null) {
+                    if (!$util.isObject(d.connection))
+                        throw TypeError(".proto.Message.FullHistorySyncOnDemandRequestMetadata.connection: object expected");
+                    m.connection = $root.proto.Message.CoexConnectionDescriptor.fromObject(d.connection, n + 1);
+                }
                 return m;
             };
 
@@ -62781,6 +68675,11 @@ export const proto = $root.proto = (() => {
                     d.opaqueClientData = o.bytes === String ? $util.base64.encode(m.opaqueClientData, 0, m.opaqueClientData.length) : o.bytes === Array ? Array.prototype.slice.call(m.opaqueClientData) : m.opaqueClientData;
                     if (o.oneofs)
                         d._opaqueClientData = "opaqueClientData";
+                }
+                if (m.connection != null && Object.hasOwnProperty.call(m, "connection")) {
+                    d.connection = $root.proto.Message.CoexConnectionDescriptor.toObject(m.connection, o, q + 1);
+                    if (o.oneofs)
+                        d._connection = "connection";
                 }
                 return d;
             };
@@ -65039,6 +70938,10 @@ export const proto = $root.proto = (() => {
                 case 8:
                     m.syncType = 8;
                     break;
+                case "RECENT_CONVERSATIONS_ON_DEMAND":
+                case 9:
+                    m.syncType = 9;
+                    break;
                 }
                 if (d.chunkOrder != null) {
                     m.chunkOrder = d.chunkOrder >>> 0;
@@ -65205,6 +71108,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[6] = "ON_DEMAND"] = 6;
             values[valuesById[7] = "NO_HISTORY"] = 7;
             values[valuesById[8] = "MESSAGE_ACCESS_STATUS"] = 8;
+            values[valuesById[9] = "RECENT_CONVERSATIONS_ON_DEMAND"] = 9;
             return values;
         })();
 
@@ -66071,12 +71975,19 @@ export const proto = $root.proto = (() => {
             }
 
             InitialSecurityNotificationSettingSync.prototype.securityNotificationEnabled = null;
+            InitialSecurityNotificationSettingSync.prototype.initialAppTheme = null;
 
             let $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(InitialSecurityNotificationSettingSync.prototype, "_securityNotificationEnabled", {
                 get: $util.oneOfGetter($oneOfFields = ["securityNotificationEnabled"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(InitialSecurityNotificationSettingSync.prototype, "_initialAppTheme", {
+                get: $util.oneOfGetter($oneOfFields = ["initialAppTheme"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -66093,6 +72004,8 @@ export const proto = $root.proto = (() => {
                     throw Error("max depth exceeded");
                 if (m.securityNotificationEnabled != null && Object.hasOwnProperty.call(m, "securityNotificationEnabled"))
                     w.uint32(8).bool(m.securityNotificationEnabled);
+                if (m.initialAppTheme != null && Object.hasOwnProperty.call(m, "initialAppTheme"))
+                    w.uint32(16).int32(m.initialAppTheme);
                 return w;
             };
 
@@ -66123,6 +72036,10 @@ export const proto = $root.proto = (() => {
                             m.securityNotificationEnabled = r.bool();
                             break;
                         }
+                    case 2: {
+                            m.initialAppTheme = r.int32();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -66149,6 +72066,9 @@ export const proto = $root.proto = (() => {
                 if (d.securityNotificationEnabled != null) {
                     m.securityNotificationEnabled = Boolean(d.securityNotificationEnabled);
                 }
+                if (d.initialAppTheme != null) {
+                    m.initialAppTheme = d.initialAppTheme | 0;
+                }
                 return m;
             };
 
@@ -66164,6 +72084,11 @@ export const proto = $root.proto = (() => {
                     d.securityNotificationEnabled = m.securityNotificationEnabled;
                     if (o.oneofs)
                         d._securityNotificationEnabled = "securityNotificationEnabled";
+                }
+                if (m.initialAppTheme != null && Object.hasOwnProperty.call(m, "initialAppTheme")) {
+                    d.initialAppTheme = m.initialAppTheme;
+                    if (o.oneofs)
+                        d._initialAppTheme = "initialAppTheme";
                 }
                 return d;
             };
@@ -69194,6 +75119,7 @@ export const proto = $root.proto = (() => {
             LinkPreviewMetadata.prototype.videoContentUrl = null;
             LinkPreviewMetadata.prototype.musicMetadata = null;
             LinkPreviewMetadata.prototype.videoContentCaption = null;
+            LinkPreviewMetadata.prototype.videoId = null;
 
             let $oneOfFields;
 
@@ -69251,6 +75177,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(LinkPreviewMetadata.prototype, "_videoId", {
+                get: $util.oneOfGetter($oneOfFields = ["videoId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             LinkPreviewMetadata.create = function create(properties) {
                 return new LinkPreviewMetadata(properties);
             };
@@ -69280,6 +75212,8 @@ export const proto = $root.proto = (() => {
                     $root.proto.EmbeddedMusic.encode(m.musicMetadata, w.uint32(66).fork(), q + 1).ldelim();
                 if (m.videoContentCaption != null && Object.hasOwnProperty.call(m, "videoContentCaption"))
                     w.uint32(74).string(m.videoContentCaption);
+                if (m.videoId != null && Object.hasOwnProperty.call(m, "videoId"))
+                    w.uint32(82).string(m.videoId);
                 return w;
             };
 
@@ -69340,6 +75274,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 9: {
                             m.videoContentCaption = r.string();
+                            break;
+                        }
+                    case 10: {
+                            m.videoId = r.string();
                             break;
                         }
                     default:
@@ -69427,6 +75365,9 @@ export const proto = $root.proto = (() => {
                 if (d.videoContentCaption != null) {
                     m.videoContentCaption = String(d.videoContentCaption);
                 }
+                if (d.videoId != null) {
+                    m.videoId = String(d.videoId);
+                }
                 return m;
             };
 
@@ -69482,6 +75423,11 @@ export const proto = $root.proto = (() => {
                     d.videoContentCaption = m.videoContentCaption;
                     if (o.oneofs)
                         d._videoContentCaption = "videoContentCaption";
+                }
+                if (m.videoId != null && Object.hasOwnProperty.call(m, "videoId")) {
+                    d.videoId = m.videoId;
+                    if (o.oneofs)
+                        d._videoId = "videoId";
                 }
                 return d;
             };
@@ -72536,6 +78482,7 @@ export const proto = $root.proto = (() => {
             MessageHistoryMetadata.prototype.messageCount = null;
             MessageHistoryMetadata.prototype.nonHistoryReceivers = $util.emptyArray;
             MessageHistoryMetadata.prototype.oldestMessageTimestampInBundle = null;
+            MessageHistoryMetadata.prototype.includesChatTheme = null;
 
             let $oneOfFields;
 
@@ -72554,6 +78501,12 @@ export const proto = $root.proto = (() => {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(MessageHistoryMetadata.prototype, "_oldestMessageTimestampInBundle", {
                 get: $util.oneOfGetter($oneOfFields = ["oldestMessageTimestampInBundle"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MessageHistoryMetadata.prototype, "_includesChatTheme", {
+                get: $util.oneOfGetter($oneOfFields = ["includesChatTheme"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -72582,6 +78535,8 @@ export const proto = $root.proto = (() => {
                 }
                 if (m.oldestMessageTimestampInBundle != null && Object.hasOwnProperty.call(m, "oldestMessageTimestampInBundle"))
                     w.uint32(40).int64(m.oldestMessageTimestampInBundle);
+                if (m.includesChatTheme != null && Object.hasOwnProperty.call(m, "includesChatTheme"))
+                    w.uint32(48).bool(m.includesChatTheme);
                 return w;
             };
 
@@ -72630,6 +78585,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 5: {
                             m.oldestMessageTimestampInBundle = r.int64();
+                            break;
+                        }
+                    case 6: {
+                            m.includesChatTheme = r.bool();
                             break;
                         }
                     default:
@@ -72701,6 +78660,9 @@ export const proto = $root.proto = (() => {
                     else if (typeof d.oldestMessageTimestampInBundle === "object")
                         m.oldestMessageTimestampInBundle = new $util.LongBits(d.oldestMessageTimestampInBundle.low >>> 0, d.oldestMessageTimestampInBundle.high >>> 0).toNumber();
                 }
+                if (d.includesChatTheme != null) {
+                    m.includesChatTheme = Boolean(d.includesChatTheme);
+                }
                 return m;
             };
 
@@ -72757,6 +78719,11 @@ export const proto = $root.proto = (() => {
                         d.oldestMessageTimestampInBundle = o.longs === String ? longToString(m.oldestMessageTimestampInBundle) : o.longs === Number ? longToNumber(m.oldestMessageTimestampInBundle) : m.oldestMessageTimestampInBundle;
                     if (o.oneofs)
                         d._oldestMessageTimestampInBundle = "oldestMessageTimestampInBundle";
+                }
+                if (m.includesChatTheme != null && Object.hasOwnProperty.call(m, "includesChatTheme")) {
+                    d.includesChatTheme = m.includesChatTheme;
+                    if (o.oneofs)
+                        d._includesChatTheme = "includesChatTheme";
                 }
                 return d;
             };
@@ -72958,6 +78925,7 @@ export const proto = $root.proto = (() => {
             MusicMessage.prototype.artworkUri = null;
             MusicMessage.prototype.style = null;
             MusicMessage.prototype.contextInfo = null;
+            MusicMessage.prototype.lyrics = null;
 
             let $oneOfFields;
 
@@ -72991,6 +78959,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicMessage.prototype, "_lyrics", {
+                get: $util.oneOfGetter($oneOfFields = ["lyrics"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             MusicMessage.create = function create(properties) {
                 return new MusicMessage(properties);
             };
@@ -73012,6 +78986,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(32).int32(m.style);
                 if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo"))
                     $root.proto.ContextInfo.encode(m.contextInfo, w.uint32(42).fork(), q + 1).ldelim();
+                if (m.lyrics != null && Object.hasOwnProperty.call(m, "lyrics"))
+                    $root.proto.Message.MusicMessage.Lyrics.encode(m.lyrics, w.uint32(50).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -73058,6 +79034,10 @@ export const proto = $root.proto = (() => {
                             m.contextInfo = $root.proto.ContextInfo.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
+                    case 6: {
+                            m.lyrics = $root.proto.Message.MusicMessage.Lyrics.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -73100,6 +79080,11 @@ export const proto = $root.proto = (() => {
                         throw TypeError(".proto.Message.MusicMessage.contextInfo: object expected");
                     m.contextInfo = $root.proto.ContextInfo.fromObject(d.contextInfo, n + 1);
                 }
+                if (d.lyrics != null) {
+                    if (!$util.isObject(d.lyrics))
+                        throw TypeError(".proto.Message.MusicMessage.lyrics: object expected");
+                    m.lyrics = $root.proto.Message.MusicMessage.Lyrics.fromObject(d.lyrics, n + 1);
+                }
                 return m;
             };
 
@@ -73136,6 +79121,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._contextInfo = "contextInfo";
                 }
+                if (m.lyrics != null && Object.hasOwnProperty.call(m, "lyrics")) {
+                    d.lyrics = $root.proto.Message.MusicMessage.Lyrics.toObject(m.lyrics, o, q + 1);
+                    if (o.oneofs)
+                        d._lyrics = "lyrics";
+                }
                 return d;
             };
 
@@ -73150,10 +79140,567 @@ export const proto = $root.proto = (() => {
                 return typeUrlPrefix + "/proto.Message.MusicMessage";
             };
 
+            MusicMessage.Lyrics = (function() {
+
+                function Lyrics(p) {
+                    this.lines = [];
+                    if (p)
+                        for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                }
+
+                Lyrics.prototype.lines = $util.emptyArray;
+
+                Lyrics.create = function create(properties) {
+                    return new Lyrics(properties);
+                };
+
+                Lyrics.encode = function encode(m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (m.lines != null && m.lines.length) {
+                        for (var i = 0; i < m.lines.length; ++i)
+                            $root.proto.Message.MusicMessage.Lyrics.Line.encode(m.lines[i], w.uint32(10).fork(), q + 1).ldelim();
+                    }
+                    return w;
+                };
+
+                Lyrics.decode = function decode(r, l, e, n) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var c, m;
+                    if (l === undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = new $root.proto.Message.MusicMessage.Lyrics();
+                    while (r.pos < c) {
+                        var t = r.uint32();
+                        if (t === e)
+                            break;
+                        switch (t >>> 3) {
+                        case 1: {
+                                if (!(m.lines && m.lines.length))
+                                    m.lines = [];
+                                m.lines.push($root.proto.Message.MusicMessage.Lyrics.Line.decode(r, r.uint32(), undefined, n + 1));
+                                break;
+                            }
+                        default:
+                            r.skipType(t & 7, n);
+                            break;
+                        }
+                    }
+                    if (l !== undefined) {
+                        if (r.pos !== c)
+                            throw RangeError("index out of range");
+                        r.len = l;
+                    }
+                    return m;
+                };
+
+                Lyrics.fromObject = function fromObject(d, n) {
+                    if (d instanceof $root.proto.Message.MusicMessage.Lyrics)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw TypeError(".proto.Message.MusicMessage.Lyrics: object expected");
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var m = new $root.proto.Message.MusicMessage.Lyrics();
+                    if (d.lines) {
+                        if (!Array.isArray(d.lines))
+                            throw TypeError(".proto.Message.MusicMessage.Lyrics.lines: array expected");
+                        m.lines = [];
+                        for (var i = 0; i < d.lines.length; ++i) {
+                            if (!$util.isObject(d.lines[i]))
+                                throw TypeError(".proto.Message.MusicMessage.Lyrics.lines: object expected");
+                            m.lines[i] = $root.proto.Message.MusicMessage.Lyrics.Line.fromObject(d.lines[i], n + 1);
+                        }
+                    }
+                    return m;
+                };
+
+                Lyrics.toObject = function toObject(m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var d = {};
+                    if (o.arrays || o.defaults) {
+                        d.lines = [];
+                    }
+                    if (m.lines && m.lines.length) {
+                        d.lines = [];
+                        for (var j = 0; j < m.lines.length; ++j) {
+                            d.lines[j] = $root.proto.Message.MusicMessage.Lyrics.Line.toObject(m.lines[j], o, q + 1);
+                        }
+                    }
+                    return d;
+                };
+
+                Lyrics.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                Lyrics.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.Message.MusicMessage.Lyrics";
+                };
+
+                Lyrics.Line = (function() {
+
+                    function Line(p) {
+                        this.wordOffsets = [];
+                        if (p)
+                            for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                                if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                    this[ks[i]] = p[ks[i]];
+                    }
+
+                    Line.prototype.startTimeInMs = null;
+                    Line.prototype.endTimeInMs = null;
+                    Line.prototype.text = null;
+                    Line.prototype.wordOffsets = $util.emptyArray;
+
+                    let $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Line.prototype, "_startTimeInMs", {
+                        get: $util.oneOfGetter($oneOfFields = ["startTimeInMs"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Line.prototype, "_endTimeInMs", {
+                        get: $util.oneOfGetter($oneOfFields = ["endTimeInMs"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Line.prototype, "_text", {
+                        get: $util.oneOfGetter($oneOfFields = ["text"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    Line.create = function create(properties) {
+                        return new Line(properties);
+                    };
+
+                    Line.encode = function encode(m, w, q) {
+                        if (!w)
+                            w = $Writer.create();
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        if (m.startTimeInMs != null && Object.hasOwnProperty.call(m, "startTimeInMs"))
+                            w.uint32(8).int64(m.startTimeInMs);
+                        if (m.endTimeInMs != null && Object.hasOwnProperty.call(m, "endTimeInMs"))
+                            w.uint32(16).int64(m.endTimeInMs);
+                        if (m.text != null && Object.hasOwnProperty.call(m, "text"))
+                            w.uint32(26).string(m.text);
+                        if (m.wordOffsets != null && m.wordOffsets.length) {
+                            for (var i = 0; i < m.wordOffsets.length; ++i)
+                                $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset.encode(m.wordOffsets[i], w.uint32(34).fork(), q + 1).ldelim();
+                        }
+                        return w;
+                    };
+
+                    Line.decode = function decode(r, l, e, n) {
+                        if (!(r instanceof $Reader))
+                            r = $Reader.create(r);
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $Reader.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var c, m;
+                        if (l === undefined)
+                            c = r.len;
+                        else {
+                            c = r.pos + l;
+                            if (c > r.len)
+                                throw RangeError("index out of range");
+                            l = r.len;
+                            r.len = c;
+                        }
+                        m = new $root.proto.Message.MusicMessage.Lyrics.Line();
+                        while (r.pos < c) {
+                            var t = r.uint32();
+                            if (t === e)
+                                break;
+                            switch (t >>> 3) {
+                            case 1: {
+                                    m.startTimeInMs = r.int64();
+                                    break;
+                                }
+                            case 2: {
+                                    m.endTimeInMs = r.int64();
+                                    break;
+                                }
+                            case 3: {
+                                    m.text = r.string();
+                                    break;
+                                }
+                            case 4: {
+                                    if (!(m.wordOffsets && m.wordOffsets.length))
+                                        m.wordOffsets = [];
+                                    m.wordOffsets.push($root.proto.Message.MusicMessage.Lyrics.Line.WordOffset.decode(r, r.uint32(), undefined, n + 1));
+                                    break;
+                                }
+                            default:
+                                r.skipType(t & 7, n);
+                                break;
+                            }
+                        }
+                        if (l !== undefined) {
+                            if (r.pos !== c)
+                                throw RangeError("index out of range");
+                            r.len = l;
+                        }
+                        return m;
+                    };
+
+                    Line.fromObject = function fromObject(d, n) {
+                        if (d instanceof $root.proto.Message.MusicMessage.Lyrics.Line)
+                            return d;
+                        if (!$util.isObject(d))
+                            throw TypeError(".proto.Message.MusicMessage.Lyrics.Line: object expected");
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $util.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var m = new $root.proto.Message.MusicMessage.Lyrics.Line();
+                        if (d.startTimeInMs != null) {
+                            if ($util.Long)
+                                m.startTimeInMs = $util.Long.fromValue(d.startTimeInMs, false);
+                            else if (typeof d.startTimeInMs === "string")
+                                m.startTimeInMs = parseInt(d.startTimeInMs, 10);
+                            else if (typeof d.startTimeInMs === "number")
+                                m.startTimeInMs = d.startTimeInMs;
+                            else if (typeof d.startTimeInMs === "object")
+                                m.startTimeInMs = new $util.LongBits(d.startTimeInMs.low >>> 0, d.startTimeInMs.high >>> 0).toNumber();
+                        }
+                        if (d.endTimeInMs != null) {
+                            if ($util.Long)
+                                m.endTimeInMs = $util.Long.fromValue(d.endTimeInMs, false);
+                            else if (typeof d.endTimeInMs === "string")
+                                m.endTimeInMs = parseInt(d.endTimeInMs, 10);
+                            else if (typeof d.endTimeInMs === "number")
+                                m.endTimeInMs = d.endTimeInMs;
+                            else if (typeof d.endTimeInMs === "object")
+                                m.endTimeInMs = new $util.LongBits(d.endTimeInMs.low >>> 0, d.endTimeInMs.high >>> 0).toNumber();
+                        }
+                        if (d.text != null) {
+                            m.text = String(d.text);
+                        }
+                        if (d.wordOffsets) {
+                            if (!Array.isArray(d.wordOffsets))
+                                throw TypeError(".proto.Message.MusicMessage.Lyrics.Line.wordOffsets: array expected");
+                            m.wordOffsets = [];
+                            for (var i = 0; i < d.wordOffsets.length; ++i) {
+                                if (!$util.isObject(d.wordOffsets[i]))
+                                    throw TypeError(".proto.Message.MusicMessage.Lyrics.Line.wordOffsets: object expected");
+                                m.wordOffsets[i] = $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset.fromObject(d.wordOffsets[i], n + 1);
+                            }
+                        }
+                        return m;
+                    };
+
+                    Line.toObject = function toObject(m, o, q) {
+                        if (!o)
+                            o = {};
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        var d = {};
+                        if (o.arrays || o.defaults) {
+                            d.wordOffsets = [];
+                        }
+                        if (m.startTimeInMs != null && Object.hasOwnProperty.call(m, "startTimeInMs")) {
+                            if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                                d.startTimeInMs = typeof m.startTimeInMs === "number" ? BigInt(m.startTimeInMs) : $util.Long.fromBits(m.startTimeInMs.low >>> 0, m.startTimeInMs.high >>> 0, false).toBigInt();
+                            else if (typeof m.startTimeInMs === "number")
+                                d.startTimeInMs = o.longs === String ? String(m.startTimeInMs) : m.startTimeInMs;
+                            else
+                                d.startTimeInMs = o.longs === String ? longToString(m.startTimeInMs) : o.longs === Number ? longToNumber(m.startTimeInMs) : m.startTimeInMs;
+                            if (o.oneofs)
+                                d._startTimeInMs = "startTimeInMs";
+                        }
+                        if (m.endTimeInMs != null && Object.hasOwnProperty.call(m, "endTimeInMs")) {
+                            if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                                d.endTimeInMs = typeof m.endTimeInMs === "number" ? BigInt(m.endTimeInMs) : $util.Long.fromBits(m.endTimeInMs.low >>> 0, m.endTimeInMs.high >>> 0, false).toBigInt();
+                            else if (typeof m.endTimeInMs === "number")
+                                d.endTimeInMs = o.longs === String ? String(m.endTimeInMs) : m.endTimeInMs;
+                            else
+                                d.endTimeInMs = o.longs === String ? longToString(m.endTimeInMs) : o.longs === Number ? longToNumber(m.endTimeInMs) : m.endTimeInMs;
+                            if (o.oneofs)
+                                d._endTimeInMs = "endTimeInMs";
+                        }
+                        if (m.text != null && Object.hasOwnProperty.call(m, "text")) {
+                            d.text = m.text;
+                            if (o.oneofs)
+                                d._text = "text";
+                        }
+                        if (m.wordOffsets && m.wordOffsets.length) {
+                            d.wordOffsets = [];
+                            for (var j = 0; j < m.wordOffsets.length; ++j) {
+                                d.wordOffsets[j] = $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset.toObject(m.wordOffsets[j], o, q + 1);
+                            }
+                        }
+                        return d;
+                    };
+
+                    Line.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    Line.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                        if (typeUrlPrefix === undefined) {
+                            typeUrlPrefix = "type.googleapis.com";
+                        }
+                        return typeUrlPrefix + "/proto.Message.MusicMessage.Lyrics.Line";
+                    };
+
+                    Line.WordOffset = (function() {
+
+                        function WordOffset(p) {
+                            if (p)
+                                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                        this[ks[i]] = p[ks[i]];
+                        }
+
+                        WordOffset.prototype.startIndex = null;
+                        WordOffset.prototype.endIndex = null;
+                        WordOffset.prototype.startOffsetMs = null;
+                        WordOffset.prototype.endOffsetMs = null;
+
+                        let $oneOfFields;
+
+                        // Virtual OneOf for proto3 optional field
+                        Object.defineProperty(WordOffset.prototype, "_startIndex", {
+                            get: $util.oneOfGetter($oneOfFields = ["startIndex"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+
+                        // Virtual OneOf for proto3 optional field
+                        Object.defineProperty(WordOffset.prototype, "_endIndex", {
+                            get: $util.oneOfGetter($oneOfFields = ["endIndex"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+
+                        // Virtual OneOf for proto3 optional field
+                        Object.defineProperty(WordOffset.prototype, "_startOffsetMs", {
+                            get: $util.oneOfGetter($oneOfFields = ["startOffsetMs"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+
+                        // Virtual OneOf for proto3 optional field
+                        Object.defineProperty(WordOffset.prototype, "_endOffsetMs", {
+                            get: $util.oneOfGetter($oneOfFields = ["endOffsetMs"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+
+                        WordOffset.create = function create(properties) {
+                            return new WordOffset(properties);
+                        };
+
+                        WordOffset.encode = function encode(m, w, q) {
+                            if (!w)
+                                w = $Writer.create();
+                            if (q === undefined)
+                                q = 0;
+                            if (q > $util.recursionLimit)
+                                throw Error("max depth exceeded");
+                            if (m.startIndex != null && Object.hasOwnProperty.call(m, "startIndex"))
+                                w.uint32(8).int32(m.startIndex);
+                            if (m.endIndex != null && Object.hasOwnProperty.call(m, "endIndex"))
+                                w.uint32(16).int32(m.endIndex);
+                            if (m.startOffsetMs != null && Object.hasOwnProperty.call(m, "startOffsetMs"))
+                                w.uint32(24).int64(m.startOffsetMs);
+                            if (m.endOffsetMs != null && Object.hasOwnProperty.call(m, "endOffsetMs"))
+                                w.uint32(32).int64(m.endOffsetMs);
+                            return w;
+                        };
+
+                        WordOffset.decode = function decode(r, l, e, n) {
+                            if (!(r instanceof $Reader))
+                                r = $Reader.create(r);
+                            if (n === undefined)
+                                n = 0;
+                            if (n > $Reader.recursionLimit)
+                                throw Error("maximum nesting depth exceeded");
+                            var c, m;
+                            if (l === undefined)
+                                c = r.len;
+                            else {
+                                c = r.pos + l;
+                                if (c > r.len)
+                                    throw RangeError("index out of range");
+                                l = r.len;
+                                r.len = c;
+                            }
+                            m = new $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset();
+                            while (r.pos < c) {
+                                var t = r.uint32();
+                                if (t === e)
+                                    break;
+                                switch (t >>> 3) {
+                                case 1: {
+                                        m.startIndex = r.int32();
+                                        break;
+                                    }
+                                case 2: {
+                                        m.endIndex = r.int32();
+                                        break;
+                                    }
+                                case 3: {
+                                        m.startOffsetMs = r.int64();
+                                        break;
+                                    }
+                                case 4: {
+                                        m.endOffsetMs = r.int64();
+                                        break;
+                                    }
+                                default:
+                                    r.skipType(t & 7, n);
+                                    break;
+                                }
+                            }
+                            if (l !== undefined) {
+                                if (r.pos !== c)
+                                    throw RangeError("index out of range");
+                                r.len = l;
+                            }
+                            return m;
+                        };
+
+                        WordOffset.fromObject = function fromObject(d, n) {
+                            if (d instanceof $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset)
+                                return d;
+                            if (!$util.isObject(d))
+                                throw TypeError(".proto.Message.MusicMessage.Lyrics.Line.WordOffset: object expected");
+                            if (n === undefined)
+                                n = 0;
+                            if (n > $util.recursionLimit)
+                                throw Error("maximum nesting depth exceeded");
+                            var m = new $root.proto.Message.MusicMessage.Lyrics.Line.WordOffset();
+                            if (d.startIndex != null) {
+                                m.startIndex = d.startIndex | 0;
+                            }
+                            if (d.endIndex != null) {
+                                m.endIndex = d.endIndex | 0;
+                            }
+                            if (d.startOffsetMs != null) {
+                                if ($util.Long)
+                                    m.startOffsetMs = $util.Long.fromValue(d.startOffsetMs, false);
+                                else if (typeof d.startOffsetMs === "string")
+                                    m.startOffsetMs = parseInt(d.startOffsetMs, 10);
+                                else if (typeof d.startOffsetMs === "number")
+                                    m.startOffsetMs = d.startOffsetMs;
+                                else if (typeof d.startOffsetMs === "object")
+                                    m.startOffsetMs = new $util.LongBits(d.startOffsetMs.low >>> 0, d.startOffsetMs.high >>> 0).toNumber();
+                            }
+                            if (d.endOffsetMs != null) {
+                                if ($util.Long)
+                                    m.endOffsetMs = $util.Long.fromValue(d.endOffsetMs, false);
+                                else if (typeof d.endOffsetMs === "string")
+                                    m.endOffsetMs = parseInt(d.endOffsetMs, 10);
+                                else if (typeof d.endOffsetMs === "number")
+                                    m.endOffsetMs = d.endOffsetMs;
+                                else if (typeof d.endOffsetMs === "object")
+                                    m.endOffsetMs = new $util.LongBits(d.endOffsetMs.low >>> 0, d.endOffsetMs.high >>> 0).toNumber();
+                            }
+                            return m;
+                        };
+
+                        WordOffset.toObject = function toObject(m, o, q) {
+                            if (!o)
+                                o = {};
+                            if (q === undefined)
+                                q = 0;
+                            if (q > $util.recursionLimit)
+                                throw Error("max depth exceeded");
+                            var d = {};
+                            if (m.startIndex != null && Object.hasOwnProperty.call(m, "startIndex")) {
+                                d.startIndex = m.startIndex;
+                                if (o.oneofs)
+                                    d._startIndex = "startIndex";
+                            }
+                            if (m.endIndex != null && Object.hasOwnProperty.call(m, "endIndex")) {
+                                d.endIndex = m.endIndex;
+                                if (o.oneofs)
+                                    d._endIndex = "endIndex";
+                            }
+                            if (m.startOffsetMs != null && Object.hasOwnProperty.call(m, "startOffsetMs")) {
+                                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                                    d.startOffsetMs = typeof m.startOffsetMs === "number" ? BigInt(m.startOffsetMs) : $util.Long.fromBits(m.startOffsetMs.low >>> 0, m.startOffsetMs.high >>> 0, false).toBigInt();
+                                else if (typeof m.startOffsetMs === "number")
+                                    d.startOffsetMs = o.longs === String ? String(m.startOffsetMs) : m.startOffsetMs;
+                                else
+                                    d.startOffsetMs = o.longs === String ? longToString(m.startOffsetMs) : o.longs === Number ? longToNumber(m.startOffsetMs) : m.startOffsetMs;
+                                if (o.oneofs)
+                                    d._startOffsetMs = "startOffsetMs";
+                            }
+                            if (m.endOffsetMs != null && Object.hasOwnProperty.call(m, "endOffsetMs")) {
+                                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                                    d.endOffsetMs = typeof m.endOffsetMs === "number" ? BigInt(m.endOffsetMs) : $util.Long.fromBits(m.endOffsetMs.low >>> 0, m.endOffsetMs.high >>> 0, false).toBigInt();
+                                else if (typeof m.endOffsetMs === "number")
+                                    d.endOffsetMs = o.longs === String ? String(m.endOffsetMs) : m.endOffsetMs;
+                                else
+                                    d.endOffsetMs = o.longs === String ? longToString(m.endOffsetMs) : o.longs === Number ? longToNumber(m.endOffsetMs) : m.endOffsetMs;
+                                if (o.oneofs)
+                                    d._endOffsetMs = "endOffsetMs";
+                            }
+                            return d;
+                        };
+
+                        WordOffset.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+
+                        WordOffset.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/proto.Message.MusicMessage.Lyrics.Line.WordOffset";
+                        };
+
+                        return WordOffset;
+                    })();
+
+                    return Line;
+                })();
+
+                return Lyrics;
+            })();
+
             MusicMessage.MusicMessageStyle = (function() {
                 const valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "UNKNOWN"] = 0;
                 values[valuesById[1] = "VINYL"] = 1;
+                values[valuesById[2] = "MESSAGE_BUBBLE"] = 2;
+                values[valuesById[3] = "LYRICS"] = 3;
                 return values;
             })();
 
@@ -74085,6 +80632,330 @@ export const proto = $root.proto = (() => {
             })();
 
             return OrderMessage;
+        })();
+
+        Message.PaymentDetailsMessage = (function() {
+
+            function PaymentDetailsMessage(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            PaymentDetailsMessage.prototype.serviceType = null;
+            PaymentDetailsMessage.prototype.amount = null;
+            PaymentDetailsMessage.prototype.payeeName = null;
+            PaymentDetailsMessage.prototype.payerName = null;
+            PaymentDetailsMessage.prototype.transactionTimestampMs = null;
+            PaymentDetailsMessage.prototype.transactionId = null;
+            PaymentDetailsMessage.prototype.status = null;
+            PaymentDetailsMessage.prototype.contextInfo = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_serviceType", {
+                get: $util.oneOfGetter($oneOfFields = ["serviceType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_amount", {
+                get: $util.oneOfGetter($oneOfFields = ["amount"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_payeeName", {
+                get: $util.oneOfGetter($oneOfFields = ["payeeName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_payerName", {
+                get: $util.oneOfGetter($oneOfFields = ["payerName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_transactionTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["transactionTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_transactionId", {
+                get: $util.oneOfGetter($oneOfFields = ["transactionId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_status", {
+                get: $util.oneOfGetter($oneOfFields = ["status"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PaymentDetailsMessage.prototype, "_contextInfo", {
+                get: $util.oneOfGetter($oneOfFields = ["contextInfo"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            PaymentDetailsMessage.create = function create(properties) {
+                return new PaymentDetailsMessage(properties);
+            };
+
+            PaymentDetailsMessage.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.serviceType != null && Object.hasOwnProperty.call(m, "serviceType"))
+                    w.uint32(8).int32(m.serviceType);
+                if (m.amount != null && Object.hasOwnProperty.call(m, "amount"))
+                    $root.proto.Money.encode(m.amount, w.uint32(18).fork(), q + 1).ldelim();
+                if (m.payeeName != null && Object.hasOwnProperty.call(m, "payeeName"))
+                    w.uint32(26).string(m.payeeName);
+                if (m.payerName != null && Object.hasOwnProperty.call(m, "payerName"))
+                    w.uint32(34).string(m.payerName);
+                if (m.transactionTimestampMs != null && Object.hasOwnProperty.call(m, "transactionTimestampMs"))
+                    w.uint32(40).int64(m.transactionTimestampMs);
+                if (m.transactionId != null && Object.hasOwnProperty.call(m, "transactionId"))
+                    w.uint32(50).string(m.transactionId);
+                if (m.status != null && Object.hasOwnProperty.call(m, "status"))
+                    w.uint32(56).int32(m.status);
+                if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo"))
+                    $root.proto.ContextInfo.encode(m.contextInfo, w.uint32(138).fork(), q + 1).ldelim();
+                return w;
+            };
+
+            PaymentDetailsMessage.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.PaymentDetailsMessage();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.serviceType = r.int32();
+                            break;
+                        }
+                    case 2: {
+                            m.amount = $root.proto.Money.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 3: {
+                            m.payeeName = r.string();
+                            break;
+                        }
+                    case 4: {
+                            m.payerName = r.string();
+                            break;
+                        }
+                    case 5: {
+                            m.transactionTimestampMs = r.int64();
+                            break;
+                        }
+                    case 6: {
+                            m.transactionId = r.string();
+                            break;
+                        }
+                    case 7: {
+                            m.status = r.int32();
+                            break;
+                        }
+                    case 17: {
+                            m.contextInfo = $root.proto.ContextInfo.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            PaymentDetailsMessage.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.PaymentDetailsMessage)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.PaymentDetailsMessage: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.PaymentDetailsMessage();
+                switch (d.serviceType) {
+                default:
+                    if (typeof d.serviceType === "number") {
+                        m.serviceType = d.serviceType;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    m.serviceType = 0;
+                    break;
+                case "UPI":
+                case 1:
+                    m.serviceType = 1;
+                    break;
+                }
+                if (d.amount != null) {
+                    if (!$util.isObject(d.amount))
+                        throw TypeError(".proto.Message.PaymentDetailsMessage.amount: object expected");
+                    m.amount = $root.proto.Money.fromObject(d.amount, n + 1);
+                }
+                if (d.payeeName != null) {
+                    m.payeeName = String(d.payeeName);
+                }
+                if (d.payerName != null) {
+                    m.payerName = String(d.payerName);
+                }
+                if (d.transactionTimestampMs != null) {
+                    if ($util.Long)
+                        m.transactionTimestampMs = $util.Long.fromValue(d.transactionTimestampMs, false);
+                    else if (typeof d.transactionTimestampMs === "string")
+                        m.transactionTimestampMs = parseInt(d.transactionTimestampMs, 10);
+                    else if (typeof d.transactionTimestampMs === "number")
+                        m.transactionTimestampMs = d.transactionTimestampMs;
+                    else if (typeof d.transactionTimestampMs === "object")
+                        m.transactionTimestampMs = new $util.LongBits(d.transactionTimestampMs.low >>> 0, d.transactionTimestampMs.high >>> 0).toNumber();
+                }
+                if (d.transactionId != null) {
+                    m.transactionId = String(d.transactionId);
+                }
+                switch (d.status) {
+                default:
+                    if (typeof d.status === "number") {
+                        m.status = d.status;
+                        break;
+                    }
+                    break;
+                case "STATUS_UNKNOWN":
+                case 0:
+                    m.status = 0;
+                    break;
+                case "SUCCESS":
+                case 1:
+                    m.status = 1;
+                    break;
+                }
+                if (d.contextInfo != null) {
+                    if (!$util.isObject(d.contextInfo))
+                        throw TypeError(".proto.Message.PaymentDetailsMessage.contextInfo: object expected");
+                    m.contextInfo = $root.proto.ContextInfo.fromObject(d.contextInfo, n + 1);
+                }
+                return m;
+            };
+
+            PaymentDetailsMessage.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.serviceType != null && Object.hasOwnProperty.call(m, "serviceType")) {
+                    d.serviceType = o.enums === String ? $root.proto.Message.PaymentDetailsMessage.ServiceType[m.serviceType] === undefined ? m.serviceType : $root.proto.Message.PaymentDetailsMessage.ServiceType[m.serviceType] : m.serviceType;
+                    if (o.oneofs)
+                        d._serviceType = "serviceType";
+                }
+                if (m.amount != null && Object.hasOwnProperty.call(m, "amount")) {
+                    d.amount = $root.proto.Money.toObject(m.amount, o, q + 1);
+                    if (o.oneofs)
+                        d._amount = "amount";
+                }
+                if (m.payeeName != null && Object.hasOwnProperty.call(m, "payeeName")) {
+                    d.payeeName = m.payeeName;
+                    if (o.oneofs)
+                        d._payeeName = "payeeName";
+                }
+                if (m.payerName != null && Object.hasOwnProperty.call(m, "payerName")) {
+                    d.payerName = m.payerName;
+                    if (o.oneofs)
+                        d._payerName = "payerName";
+                }
+                if (m.transactionTimestampMs != null && Object.hasOwnProperty.call(m, "transactionTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.transactionTimestampMs = typeof m.transactionTimestampMs === "number" ? BigInt(m.transactionTimestampMs) : $util.Long.fromBits(m.transactionTimestampMs.low >>> 0, m.transactionTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.transactionTimestampMs === "number")
+                        d.transactionTimestampMs = o.longs === String ? String(m.transactionTimestampMs) : m.transactionTimestampMs;
+                    else
+                        d.transactionTimestampMs = o.longs === String ? longToString(m.transactionTimestampMs) : o.longs === Number ? longToNumber(m.transactionTimestampMs) : m.transactionTimestampMs;
+                    if (o.oneofs)
+                        d._transactionTimestampMs = "transactionTimestampMs";
+                }
+                if (m.transactionId != null && Object.hasOwnProperty.call(m, "transactionId")) {
+                    d.transactionId = m.transactionId;
+                    if (o.oneofs)
+                        d._transactionId = "transactionId";
+                }
+                if (m.status != null && Object.hasOwnProperty.call(m, "status")) {
+                    d.status = o.enums === String ? $root.proto.Message.PaymentDetailsMessage.Status[m.status] === undefined ? m.status : $root.proto.Message.PaymentDetailsMessage.Status[m.status] : m.status;
+                    if (o.oneofs)
+                        d._status = "status";
+                }
+                if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo")) {
+                    d.contextInfo = $root.proto.ContextInfo.toObject(m.contextInfo, o, q + 1);
+                    if (o.oneofs)
+                        d._contextInfo = "contextInfo";
+                }
+                return d;
+            };
+
+            PaymentDetailsMessage.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            PaymentDetailsMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.PaymentDetailsMessage";
+            };
+
+            PaymentDetailsMessage.ServiceType = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "UPI"] = 1;
+                return values;
+            })();
+
+            PaymentDetailsMessage.Status = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "STATUS_UNKNOWN"] = 0;
+                values[valuesById[1] = "SUCCESS"] = 1;
+                return values;
+            })();
+
+            return PaymentDetailsMessage;
         })();
 
         Message.PaymentExtendedMetadata = (function() {
@@ -75464,6 +82335,7 @@ export const proto = $root.proto = (() => {
             PeerDataOperationRequestMessage.prototype.companionCanonicalUserNonceFetchRequest = null;
             PeerDataOperationRequestMessage.prototype.bizBroadcastInsightsContactListRequest = null;
             PeerDataOperationRequestMessage.prototype.bizBroadcastInsightsRefreshRequest = null;
+            PeerDataOperationRequestMessage.prototype.recentConversationsOnDemandRequest = null;
 
             let $oneOfFields;
 
@@ -75521,6 +82393,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PeerDataOperationRequestMessage.prototype, "_recentConversationsOnDemandRequest", {
+                get: $util.oneOfGetter($oneOfFields = ["recentConversationsOnDemandRequest"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             PeerDataOperationRequestMessage.create = function create(properties) {
                 return new PeerDataOperationRequestMessage(properties);
             };
@@ -75562,6 +82440,8 @@ export const proto = $root.proto = (() => {
                     $root.proto.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsContactListRequest.encode(m.bizBroadcastInsightsContactListRequest, w.uint32(90).fork(), q + 1).ldelim();
                 if (m.bizBroadcastInsightsRefreshRequest != null && Object.hasOwnProperty.call(m, "bizBroadcastInsightsRefreshRequest"))
                     $root.proto.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest.encode(m.bizBroadcastInsightsRefreshRequest, w.uint32(98).fork(), q + 1).ldelim();
+                if (m.recentConversationsOnDemandRequest != null && Object.hasOwnProperty.call(m, "recentConversationsOnDemandRequest"))
+                    $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.encode(m.recentConversationsOnDemandRequest, w.uint32(106).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -75640,6 +82520,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 12: {
                             m.bizBroadcastInsightsRefreshRequest = $root.proto.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 13: {
+                            m.recentConversationsOnDemandRequest = $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -75732,6 +82616,10 @@ export const proto = $root.proto = (() => {
                 case 14:
                     m.peerDataOperationRequestType = 14;
                     break;
+                case "RECENT_CONVERSATIONS_ON_DEMAND_REQUEST":
+                case 15:
+                    m.peerDataOperationRequestType = 15;
+                    break;
                 }
                 if (d.requestStickerReupload) {
                     if (!Array.isArray(d.requestStickerReupload))
@@ -75802,6 +82690,11 @@ export const proto = $root.proto = (() => {
                     if (!$util.isObject(d.bizBroadcastInsightsRefreshRequest))
                         throw TypeError(".proto.Message.PeerDataOperationRequestMessage.bizBroadcastInsightsRefreshRequest: object expected");
                     m.bizBroadcastInsightsRefreshRequest = $root.proto.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest.fromObject(d.bizBroadcastInsightsRefreshRequest, n + 1);
+                }
+                if (d.recentConversationsOnDemandRequest != null) {
+                    if (!$util.isObject(d.recentConversationsOnDemandRequest))
+                        throw TypeError(".proto.Message.PeerDataOperationRequestMessage.recentConversationsOnDemandRequest: object expected");
+                    m.recentConversationsOnDemandRequest = $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.fromObject(d.recentConversationsOnDemandRequest, n + 1);
                 }
                 return m;
             };
@@ -75881,6 +82774,11 @@ export const proto = $root.proto = (() => {
                     d.bizBroadcastInsightsRefreshRequest = $root.proto.Message.PeerDataOperationRequestMessage.BizBroadcastInsightsRefreshRequest.toObject(m.bizBroadcastInsightsRefreshRequest, o, q + 1);
                     if (o.oneofs)
                         d._bizBroadcastInsightsRefreshRequest = "bizBroadcastInsightsRefreshRequest";
+                }
+                if (m.recentConversationsOnDemandRequest != null && Object.hasOwnProperty.call(m, "recentConversationsOnDemandRequest")) {
+                    d.recentConversationsOnDemandRequest = $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.toObject(m.recentConversationsOnDemandRequest, o, q + 1);
+                    if (o.oneofs)
+                        d._recentConversationsOnDemandRequest = "recentConversationsOnDemandRequest";
                 }
                 return d;
             };
@@ -76820,6 +83718,10 @@ export const proto = $root.proto = (() => {
                     case 8:
                         m.syncType = 8;
                         break;
+                    case "RECENT_CONVERSATIONS_ON_DEMAND":
+                    case 9:
+                        m.syncType = 9;
+                        break;
                     }
                     if (d.chunkOrder != null) {
                         m.chunkOrder = d.chunkOrder >>> 0;
@@ -76894,6 +83796,7 @@ export const proto = $root.proto = (() => {
                 HistorySyncOnDemandRequest.prototype.oldestMsgTimestampMs = null;
                 HistorySyncOnDemandRequest.prototype.accountLid = null;
                 HistorySyncOnDemandRequest.prototype.supportInlineResponse = null;
+                HistorySyncOnDemandRequest.prototype.mode = null;
 
                 let $oneOfFields;
 
@@ -76939,6 +83842,12 @@ export const proto = $root.proto = (() => {
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(HistorySyncOnDemandRequest.prototype, "_mode", {
+                    get: $util.oneOfGetter($oneOfFields = ["mode"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
                 HistorySyncOnDemandRequest.create = function create(properties) {
                     return new HistorySyncOnDemandRequest(properties);
                 };
@@ -76964,6 +83873,8 @@ export const proto = $root.proto = (() => {
                         w.uint32(50).string(m.accountLid);
                     if (m.supportInlineResponse != null && Object.hasOwnProperty.call(m, "supportInlineResponse"))
                         w.uint32(56).bool(m.supportInlineResponse);
+                    if (m.mode != null && Object.hasOwnProperty.call(m, "mode"))
+                        w.uint32(64).int32(m.mode);
                     return w;
                 };
 
@@ -77018,6 +83929,10 @@ export const proto = $root.proto = (() => {
                                 m.supportInlineResponse = r.bool();
                                 break;
                             }
+                        case 8: {
+                                m.mode = r.int32();
+                                break;
+                            }
                         default:
                             r.skipType(t & 7, n);
                             break;
@@ -77068,6 +83983,22 @@ export const proto = $root.proto = (() => {
                     }
                     if (d.supportInlineResponse != null) {
                         m.supportInlineResponse = Boolean(d.supportInlineResponse);
+                    }
+                    switch (d.mode) {
+                    default:
+                        if (typeof d.mode === "number") {
+                            m.mode = d.mode;
+                            break;
+                        }
+                        break;
+                    case "MODE_UNSPECIFIED":
+                    case 0:
+                        m.mode = 0;
+                        break;
+                    case "INITIAL_REVERSE_HISTORY":
+                    case 1:
+                        m.mode = 1;
+                        break;
                     }
                     return m;
                 };
@@ -77120,6 +84051,11 @@ export const proto = $root.proto = (() => {
                         if (o.oneofs)
                             d._supportInlineResponse = "supportInlineResponse";
                     }
+                    if (m.mode != null && Object.hasOwnProperty.call(m, "mode")) {
+                        d.mode = o.enums === String ? $root.proto.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode[m.mode] === undefined ? m.mode : $root.proto.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode[m.mode] : m.mode;
+                        if (o.oneofs)
+                            d._mode = "mode";
+                    }
                     return d;
                 };
 
@@ -77133,6 +84069,13 @@ export const proto = $root.proto = (() => {
                     }
                     return typeUrlPrefix + "/proto.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest";
                 };
+
+                HistorySyncOnDemandRequest.Mode = (function() {
+                    const valuesById = {}, values = Object.create(valuesById);
+                    values[valuesById[0] = "MODE_UNSPECIFIED"] = 0;
+                    values[valuesById[1] = "INITIAL_REVERSE_HISTORY"] = 1;
+                    return values;
+                })();
 
                 return HistorySyncOnDemandRequest;
             })();
@@ -77258,6 +84201,148 @@ export const proto = $root.proto = (() => {
                 };
 
                 return PlaceholderMessageResendRequest;
+            })();
+
+            PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest = (function() {
+
+                function RecentConversationsOnDemandRequest(p) {
+                    if (p)
+                        for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                }
+
+                RecentConversationsOnDemandRequest.prototype.conversationCount = null;
+                RecentConversationsOnDemandRequest.prototype.messagesPerConversation = null;
+
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(RecentConversationsOnDemandRequest.prototype, "_conversationCount", {
+                    get: $util.oneOfGetter($oneOfFields = ["conversationCount"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(RecentConversationsOnDemandRequest.prototype, "_messagesPerConversation", {
+                    get: $util.oneOfGetter($oneOfFields = ["messagesPerConversation"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                RecentConversationsOnDemandRequest.create = function create(properties) {
+                    return new RecentConversationsOnDemandRequest(properties);
+                };
+
+                RecentConversationsOnDemandRequest.encode = function encode(m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (m.conversationCount != null && Object.hasOwnProperty.call(m, "conversationCount"))
+                        w.uint32(8).uint32(m.conversationCount);
+                    if (m.messagesPerConversation != null && Object.hasOwnProperty.call(m, "messagesPerConversation"))
+                        w.uint32(16).uint32(m.messagesPerConversation);
+                    return w;
+                };
+
+                RecentConversationsOnDemandRequest.decode = function decode(r, l, e, n) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var c, m;
+                    if (l === undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = new $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest();
+                    while (r.pos < c) {
+                        var t = r.uint32();
+                        if (t === e)
+                            break;
+                        switch (t >>> 3) {
+                        case 1: {
+                                m.conversationCount = r.uint32();
+                                break;
+                            }
+                        case 2: {
+                                m.messagesPerConversation = r.uint32();
+                                break;
+                            }
+                        default:
+                            r.skipType(t & 7, n);
+                            break;
+                        }
+                    }
+                    if (l !== undefined) {
+                        if (r.pos !== c)
+                            throw RangeError("index out of range");
+                        r.len = l;
+                    }
+                    return m;
+                };
+
+                RecentConversationsOnDemandRequest.fromObject = function fromObject(d, n) {
+                    if (d instanceof $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw TypeError(".proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest: object expected");
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var m = new $root.proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest();
+                    if (d.conversationCount != null) {
+                        m.conversationCount = d.conversationCount >>> 0;
+                    }
+                    if (d.messagesPerConversation != null) {
+                        m.messagesPerConversation = d.messagesPerConversation >>> 0;
+                    }
+                    return m;
+                };
+
+                RecentConversationsOnDemandRequest.toObject = function toObject(m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var d = {};
+                    if (m.conversationCount != null && Object.hasOwnProperty.call(m, "conversationCount")) {
+                        d.conversationCount = m.conversationCount;
+                        if (o.oneofs)
+                            d._conversationCount = "conversationCount";
+                    }
+                    if (m.messagesPerConversation != null && Object.hasOwnProperty.call(m, "messagesPerConversation")) {
+                        d.messagesPerConversation = m.messagesPerConversation;
+                        if (o.oneofs)
+                            d._messagesPerConversation = "messagesPerConversation";
+                    }
+                    return d;
+                };
+
+                RecentConversationsOnDemandRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                RecentConversationsOnDemandRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest";
+                };
+
+                return RecentConversationsOnDemandRequest;
             })();
 
             PeerDataOperationRequestMessage.RequestStickerReupload = (function() {
@@ -77856,6 +84941,10 @@ export const proto = $root.proto = (() => {
                 case "CONTACT_REFRESH_REQUEST":
                 case 14:
                     m.peerDataOperationRequestType = 14;
+                    break;
+                case "RECENT_CONVERSATIONS_ON_DEMAND_REQUEST":
+                case 15:
+                    m.peerDataOperationRequestType = 15;
                     break;
                 }
                 if (d.stanzaId != null) {
@@ -79899,6 +86988,10 @@ export const proto = $root.proto = (() => {
                         case 8:
                             m.syncType = 8;
                             break;
+                        case "RECENT_CONVERSATIONS_ON_DEMAND":
+                        case 9:
+                            m.syncType = 9;
+                            break;
                         }
                         if (d.chunkOrder != null) {
                             m.chunkOrder = d.chunkOrder >>> 0;
@@ -81181,6 +88274,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[12] = "BUSINESS_BROADCAST_INSIGHTS_DELIVERED_TO"] = 12;
             values[valuesById[13] = "BUSINESS_BROADCAST_INSIGHTS_REFRESH"] = 13;
             values[valuesById[14] = "CONTACT_REFRESH_REQUEST"] = 14;
+            values[valuesById[15] = "RECENT_CONVERSATIONS_ON_DEMAND_REQUEST"] = 15;
             return values;
         })();
 
@@ -81720,6 +88814,7 @@ export const proto = $root.proto = (() => {
             PollCreationMessage.prototype.endTime = null;
             PollCreationMessage.prototype.hideParticipantName = null;
             PollCreationMessage.prototype.allowAddOption = null;
+            PollCreationMessage.prototype.shuffleOptions = null;
 
             let $oneOfFields;
 
@@ -81783,6 +88878,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollCreationMessage.prototype, "_shuffleOptions", {
+                get: $util.oneOfGetter($oneOfFields = ["shuffleOptions"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             PollCreationMessage.create = function create(properties) {
                 return new PollCreationMessage(properties);
             };
@@ -81818,6 +88919,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(80).bool(m.hideParticipantName);
                 if (m.allowAddOption != null && Object.hasOwnProperty.call(m, "allowAddOption"))
                     w.uint32(88).bool(m.allowAddOption);
+                if (m.shuffleOptions != null && Object.hasOwnProperty.call(m, "shuffleOptions"))
+                    w.uint32(96).bool(m.shuffleOptions);
                 return w;
             };
 
@@ -81888,6 +88991,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 11: {
                             m.allowAddOption = r.bool();
+                            break;
+                        }
+                    case 12: {
+                            m.shuffleOptions = r.bool();
                             break;
                         }
                     default:
@@ -81997,6 +89104,9 @@ export const proto = $root.proto = (() => {
                 if (d.allowAddOption != null) {
                     m.allowAddOption = Boolean(d.allowAddOption);
                 }
+                if (d.shuffleOptions != null) {
+                    m.shuffleOptions = Boolean(d.shuffleOptions);
+                }
                 return m;
             };
 
@@ -82072,6 +89182,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._allowAddOption = "allowAddOption";
                 }
+                if (m.shuffleOptions != null && Object.hasOwnProperty.call(m, "shuffleOptions")) {
+                    d.shuffleOptions = m.shuffleOptions;
+                    if (o.oneofs)
+                        d._shuffleOptions = "shuffleOptions";
+                }
                 return d;
             };
 
@@ -82097,6 +89212,7 @@ export const proto = $root.proto = (() => {
 
                 Option.prototype.optionName = null;
                 Option.prototype.optionHash = null;
+                Option.prototype.optionDatetime = null;
 
                 let $oneOfFields;
 
@@ -82109,6 +89225,12 @@ export const proto = $root.proto = (() => {
                 // Virtual OneOf for proto3 optional field
                 Object.defineProperty(Option.prototype, "_optionHash", {
                     get: $util.oneOfGetter($oneOfFields = ["optionHash"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_optionDatetime", {
+                    get: $util.oneOfGetter($oneOfFields = ["optionDatetime"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -82127,6 +89249,8 @@ export const proto = $root.proto = (() => {
                         w.uint32(10).string(m.optionName);
                     if (m.optionHash != null && Object.hasOwnProperty.call(m, "optionHash"))
                         w.uint32(18).string(m.optionHash);
+                    if (m.optionDatetime != null && Object.hasOwnProperty.call(m, "optionDatetime"))
+                        w.uint32(24).int64(m.optionDatetime);
                     return w;
                 };
 
@@ -82161,6 +89285,10 @@ export const proto = $root.proto = (() => {
                                 m.optionHash = r.string();
                                 break;
                             }
+                        case 3: {
+                                m.optionDatetime = r.int64();
+                                break;
+                            }
                         default:
                             r.skipType(t & 7, n);
                             break;
@@ -82190,6 +89318,16 @@ export const proto = $root.proto = (() => {
                     if (d.optionHash != null) {
                         m.optionHash = String(d.optionHash);
                     }
+                    if (d.optionDatetime != null) {
+                        if ($util.Long)
+                            m.optionDatetime = $util.Long.fromValue(d.optionDatetime, false);
+                        else if (typeof d.optionDatetime === "string")
+                            m.optionDatetime = parseInt(d.optionDatetime, 10);
+                        else if (typeof d.optionDatetime === "number")
+                            m.optionDatetime = d.optionDatetime;
+                        else if (typeof d.optionDatetime === "object")
+                            m.optionDatetime = new $util.LongBits(d.optionDatetime.low >>> 0, d.optionDatetime.high >>> 0).toNumber();
+                    }
                     return m;
                 };
 
@@ -82210,6 +89348,16 @@ export const proto = $root.proto = (() => {
                         d.optionHash = m.optionHash;
                         if (o.oneofs)
                             d._optionHash = "optionHash";
+                    }
+                    if (m.optionDatetime != null && Object.hasOwnProperty.call(m, "optionDatetime")) {
+                        if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                            d.optionDatetime = typeof m.optionDatetime === "number" ? BigInt(m.optionDatetime) : $util.Long.fromBits(m.optionDatetime.low >>> 0, m.optionDatetime.high >>> 0, false).toBigInt();
+                        else if (typeof m.optionDatetime === "number")
+                            d.optionDatetime = o.longs === String ? String(m.optionDatetime) : m.optionDatetime;
+                        else
+                            d.optionDatetime = o.longs === String ? longToString(m.optionDatetime) : o.longs === Number ? longToNumber(m.optionDatetime) : m.optionDatetime;
+                        if (o.oneofs)
+                            d._optionDatetime = "optionDatetime";
                     }
                     return d;
                 };
@@ -84004,6 +91152,7 @@ export const proto = $root.proto = (() => {
         Message.ProtocolMessage = (function() {
 
             function ProtocolMessage(p) {
+                this.additionalPromptIds = [];
                 if (p)
                     for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
                         if (p[ks[i]] != null && ks[i] !== "__proto__")
@@ -84043,6 +91192,13 @@ export const proto = $root.proto = (() => {
             ProtocolMessage.prototype.acp2Setting = null;
             ProtocolMessage.prototype.sharedDeviceContactHashKeyShare = null;
             ProtocolMessage.prototype.sharedDeviceContactHashKeyRequest = null;
+            ProtocolMessage.prototype.additionalPromptIds = $util.emptyArray;
+            ProtocolMessage.prototype.groupRootKeyRequest = null;
+            ProtocolMessage.prototype.membershipFormKeyFingerprintVerification = null;
+            ProtocolMessage.prototype.groupRootKeyShare = null;
+            ProtocolMessage.prototype.messageEditDisplayType = null;
+            ProtocolMessage.prototype.draftMessageSync = null;
+            ProtocolMessage.prototype.companionRecoveryKeyDistribution = null;
 
             let $oneOfFields;
 
@@ -84244,6 +91400,42 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_groupRootKeyRequest", {
+                get: $util.oneOfGetter($oneOfFields = ["groupRootKeyRequest"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_membershipFormKeyFingerprintVerification", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipFormKeyFingerprintVerification"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_groupRootKeyShare", {
+                get: $util.oneOfGetter($oneOfFields = ["groupRootKeyShare"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_messageEditDisplayType", {
+                get: $util.oneOfGetter($oneOfFields = ["messageEditDisplayType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_draftMessageSync", {
+                get: $util.oneOfGetter($oneOfFields = ["draftMessageSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_companionRecoveryKeyDistribution", {
+                get: $util.oneOfGetter($oneOfFields = ["companionRecoveryKeyDistribution"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             ProtocolMessage.create = function create(properties) {
                 return new ProtocolMessage(properties);
             };
@@ -84321,6 +91513,22 @@ export const proto = $root.proto = (() => {
                     $root.proto.Message.SharedDeviceContactHashKeyShare.encode(m.sharedDeviceContactHashKeyShare, w.uint32(290).fork(), q + 1).ldelim();
                 if (m.sharedDeviceContactHashKeyRequest != null && Object.hasOwnProperty.call(m, "sharedDeviceContactHashKeyRequest"))
                     $root.proto.Message.SharedDeviceContactHashKeyRequest.encode(m.sharedDeviceContactHashKeyRequest, w.uint32(298).fork(), q + 1).ldelim();
+                if (m.additionalPromptIds != null && m.additionalPromptIds.length) {
+                    for (var i = 0; i < m.additionalPromptIds.length; ++i)
+                        w.uint32(306).string(m.additionalPromptIds[i]);
+                }
+                if (m.groupRootKeyRequest != null && Object.hasOwnProperty.call(m, "groupRootKeyRequest"))
+                    $root.proto.GroupRootKeyRequest.encode(m.groupRootKeyRequest, w.uint32(314).fork(), q + 1).ldelim();
+                if (m.membershipFormKeyFingerprintVerification != null && Object.hasOwnProperty.call(m, "membershipFormKeyFingerprintVerification"))
+                    $root.proto.MembershipFormKeyFingerprintVerification.encode(m.membershipFormKeyFingerprintVerification, w.uint32(322).fork(), q + 1).ldelim();
+                if (m.groupRootKeyShare != null && Object.hasOwnProperty.call(m, "groupRootKeyShare"))
+                    $root.proto.GroupRootKeyShare.encode(m.groupRootKeyShare, w.uint32(330).fork(), q + 1).ldelim();
+                if (m.messageEditDisplayType != null && Object.hasOwnProperty.call(m, "messageEditDisplayType"))
+                    w.uint32(336).int32(m.messageEditDisplayType);
+                if (m.draftMessageSync != null && Object.hasOwnProperty.call(m, "draftMessageSync"))
+                    $root.proto.DraftMessageSync.encode(m.draftMessageSync, w.uint32(346).fork(), q + 1).ldelim();
+                if (m.companionRecoveryKeyDistribution != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyDistribution"))
+                    $root.proto.Message.CompanionRecoveryKeyDistribution.encode(m.companionRecoveryKeyDistribution, w.uint32(354).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -84477,6 +91685,36 @@ export const proto = $root.proto = (() => {
                         }
                     case 37: {
                             m.sharedDeviceContactHashKeyRequest = $root.proto.Message.SharedDeviceContactHashKeyRequest.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 38: {
+                            if (!(m.additionalPromptIds && m.additionalPromptIds.length))
+                                m.additionalPromptIds = [];
+                            m.additionalPromptIds.push(r.string());
+                            break;
+                        }
+                    case 39: {
+                            m.groupRootKeyRequest = $root.proto.GroupRootKeyRequest.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 40: {
+                            m.membershipFormKeyFingerprintVerification = $root.proto.MembershipFormKeyFingerprintVerification.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 41: {
+                            m.groupRootKeyShare = $root.proto.GroupRootKeyShare.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 42: {
+                            m.messageEditDisplayType = r.int32();
+                            break;
+                        }
+                    case 43: {
+                            m.draftMessageSync = $root.proto.DraftMessageSync.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 44: {
+                            m.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -84654,6 +91892,26 @@ export const proto = $root.proto = (() => {
                 case 41:
                     m.type = 41;
                     break;
+                case "GROUP_ROOT_KEY_REQUEST":
+                case 42:
+                    m.type = 42;
+                    break;
+                case "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION":
+                case 43:
+                    m.type = 43;
+                    break;
+                case "GROUP_ROOT_KEY_SHARE":
+                case 44:
+                    m.type = 44;
+                    break;
+                case "DRAFT_MESSAGE_SYNC":
+                case 45:
+                    m.type = 45;
+                    break;
+                case "COMPANION_RECOVERY_KEY_DISTRIBUTION":
+                case 46:
+                    m.type = 46;
+                    break;
                 }
                 if (d.ephemeralExpiration != null) {
                     m.ephemeralExpiration = d.ephemeralExpiration >>> 0;
@@ -84815,6 +92073,55 @@ export const proto = $root.proto = (() => {
                         throw TypeError(".proto.Message.ProtocolMessage.sharedDeviceContactHashKeyRequest: object expected");
                     m.sharedDeviceContactHashKeyRequest = $root.proto.Message.SharedDeviceContactHashKeyRequest.fromObject(d.sharedDeviceContactHashKeyRequest, n + 1);
                 }
+                if (d.additionalPromptIds) {
+                    if (!Array.isArray(d.additionalPromptIds))
+                        throw TypeError(".proto.Message.ProtocolMessage.additionalPromptIds: array expected");
+                    m.additionalPromptIds = [];
+                    for (var i = 0; i < d.additionalPromptIds.length; ++i) {
+                        m.additionalPromptIds[i] = String(d.additionalPromptIds[i]);
+                    }
+                }
+                if (d.groupRootKeyRequest != null) {
+                    if (!$util.isObject(d.groupRootKeyRequest))
+                        throw TypeError(".proto.Message.ProtocolMessage.groupRootKeyRequest: object expected");
+                    m.groupRootKeyRequest = $root.proto.GroupRootKeyRequest.fromObject(d.groupRootKeyRequest, n + 1);
+                }
+                if (d.membershipFormKeyFingerprintVerification != null) {
+                    if (!$util.isObject(d.membershipFormKeyFingerprintVerification))
+                        throw TypeError(".proto.Message.ProtocolMessage.membershipFormKeyFingerprintVerification: object expected");
+                    m.membershipFormKeyFingerprintVerification = $root.proto.MembershipFormKeyFingerprintVerification.fromObject(d.membershipFormKeyFingerprintVerification, n + 1);
+                }
+                if (d.groupRootKeyShare != null) {
+                    if (!$util.isObject(d.groupRootKeyShare))
+                        throw TypeError(".proto.Message.ProtocolMessage.groupRootKeyShare: object expected");
+                    m.groupRootKeyShare = $root.proto.GroupRootKeyShare.fromObject(d.groupRootKeyShare, n + 1);
+                }
+                switch (d.messageEditDisplayType) {
+                default:
+                    if (typeof d.messageEditDisplayType === "number") {
+                        m.messageEditDisplayType = d.messageEditDisplayType;
+                        break;
+                    }
+                    break;
+                case "DEFAULT":
+                case 0:
+                    m.messageEditDisplayType = 0;
+                    break;
+                case "LINK_PREVIEW_ONLY":
+                case 1:
+                    m.messageEditDisplayType = 1;
+                    break;
+                }
+                if (d.draftMessageSync != null) {
+                    if (!$util.isObject(d.draftMessageSync))
+                        throw TypeError(".proto.Message.ProtocolMessage.draftMessageSync: object expected");
+                    m.draftMessageSync = $root.proto.DraftMessageSync.fromObject(d.draftMessageSync, n + 1);
+                }
+                if (d.companionRecoveryKeyDistribution != null) {
+                    if (!$util.isObject(d.companionRecoveryKeyDistribution))
+                        throw TypeError(".proto.Message.ProtocolMessage.companionRecoveryKeyDistribution: object expected");
+                    m.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.fromObject(d.companionRecoveryKeyDistribution, n + 1);
+                }
                 return m;
             };
 
@@ -84826,6 +92133,9 @@ export const proto = $root.proto = (() => {
                 if (q > $util.recursionLimit)
                     throw Error("max depth exceeded");
                 var d = {};
+                if (o.arrays || o.defaults) {
+                    d.additionalPromptIds = [];
+                }
                 if (m.key != null && Object.hasOwnProperty.call(m, "key")) {
                     d.key = $root.proto.MessageKey.toObject(m.key, o, q + 1);
                     if (o.oneofs)
@@ -85001,6 +92311,42 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._sharedDeviceContactHashKeyRequest = "sharedDeviceContactHashKeyRequest";
                 }
+                if (m.additionalPromptIds && m.additionalPromptIds.length) {
+                    d.additionalPromptIds = [];
+                    for (var j = 0; j < m.additionalPromptIds.length; ++j) {
+                        d.additionalPromptIds[j] = m.additionalPromptIds[j];
+                    }
+                }
+                if (m.groupRootKeyRequest != null && Object.hasOwnProperty.call(m, "groupRootKeyRequest")) {
+                    d.groupRootKeyRequest = $root.proto.GroupRootKeyRequest.toObject(m.groupRootKeyRequest, o, q + 1);
+                    if (o.oneofs)
+                        d._groupRootKeyRequest = "groupRootKeyRequest";
+                }
+                if (m.membershipFormKeyFingerprintVerification != null && Object.hasOwnProperty.call(m, "membershipFormKeyFingerprintVerification")) {
+                    d.membershipFormKeyFingerprintVerification = $root.proto.MembershipFormKeyFingerprintVerification.toObject(m.membershipFormKeyFingerprintVerification, o, q + 1);
+                    if (o.oneofs)
+                        d._membershipFormKeyFingerprintVerification = "membershipFormKeyFingerprintVerification";
+                }
+                if (m.groupRootKeyShare != null && Object.hasOwnProperty.call(m, "groupRootKeyShare")) {
+                    d.groupRootKeyShare = $root.proto.GroupRootKeyShare.toObject(m.groupRootKeyShare, o, q + 1);
+                    if (o.oneofs)
+                        d._groupRootKeyShare = "groupRootKeyShare";
+                }
+                if (m.messageEditDisplayType != null && Object.hasOwnProperty.call(m, "messageEditDisplayType")) {
+                    d.messageEditDisplayType = o.enums === String ? $root.proto.Message.ProtocolMessage.MessageEditDisplayType[m.messageEditDisplayType] === undefined ? m.messageEditDisplayType : $root.proto.Message.ProtocolMessage.MessageEditDisplayType[m.messageEditDisplayType] : m.messageEditDisplayType;
+                    if (o.oneofs)
+                        d._messageEditDisplayType = "messageEditDisplayType";
+                }
+                if (m.draftMessageSync != null && Object.hasOwnProperty.call(m, "draftMessageSync")) {
+                    d.draftMessageSync = $root.proto.DraftMessageSync.toObject(m.draftMessageSync, o, q + 1);
+                    if (o.oneofs)
+                        d._draftMessageSync = "draftMessageSync";
+                }
+                if (m.companionRecoveryKeyDistribution != null && Object.hasOwnProperty.call(m, "companionRecoveryKeyDistribution")) {
+                    d.companionRecoveryKeyDistribution = $root.proto.Message.CompanionRecoveryKeyDistribution.toObject(m.companionRecoveryKeyDistribution, o, q + 1);
+                    if (o.oneofs)
+                        d._companionRecoveryKeyDistribution = "companionRecoveryKeyDistribution";
+                }
                 return d;
             };
 
@@ -85014,6 +92360,13 @@ export const proto = $root.proto = (() => {
                 }
                 return typeUrlPrefix + "/proto.Message.ProtocolMessage";
             };
+
+            ProtocolMessage.MessageEditDisplayType = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "DEFAULT"] = 0;
+                values[valuesById[1] = "LINK_PREVIEW_ONLY"] = 1;
+                return values;
+            })();
 
             ProtocolMessage.Type = (function() {
                 const valuesById = {}, values = Object.create(valuesById);
@@ -85052,6 +92405,11 @@ export const proto = $root.proto = (() => {
                 values[valuesById[39] = "ACP2_SETTING"] = 39;
                 values[valuesById[40] = "SHARED_DEVICE_CONTACT_HASH_KEY_SHARE"] = 40;
                 values[valuesById[41] = "SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST"] = 41;
+                values[valuesById[42] = "GROUP_ROOT_KEY_REQUEST"] = 42;
+                values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
+                values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
+                values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
+                values[valuesById[46] = "COMPANION_RECOVERY_KEY_DISTRIBUTION"] = 46;
                 return values;
             })();
 
@@ -85398,6 +92756,326 @@ export const proto = $root.proto = (() => {
             };
 
             return ReactionMessage;
+        })();
+
+        Message.RequestLocationMessage = (function() {
+
+            function RequestLocationMessage(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            RequestLocationMessage.prototype.contextInfo = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestLocationMessage.prototype, "_contextInfo", {
+                get: $util.oneOfGetter($oneOfFields = ["contextInfo"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            RequestLocationMessage.create = function create(properties) {
+                return new RequestLocationMessage(properties);
+            };
+
+            RequestLocationMessage.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo"))
+                    $root.proto.ContextInfo.encode(m.contextInfo, w.uint32(10).fork(), q + 1).ldelim();
+                return w;
+            };
+
+            RequestLocationMessage.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.RequestLocationMessage();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.contextInfo = $root.proto.ContextInfo.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            RequestLocationMessage.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.RequestLocationMessage)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.RequestLocationMessage: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.RequestLocationMessage();
+                if (d.contextInfo != null) {
+                    if (!$util.isObject(d.contextInfo))
+                        throw TypeError(".proto.Message.RequestLocationMessage.contextInfo: object expected");
+                    m.contextInfo = $root.proto.ContextInfo.fromObject(d.contextInfo, n + 1);
+                }
+                return m;
+            };
+
+            RequestLocationMessage.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo")) {
+                    d.contextInfo = $root.proto.ContextInfo.toObject(m.contextInfo, o, q + 1);
+                    if (o.oneofs)
+                        d._contextInfo = "contextInfo";
+                }
+                return d;
+            };
+
+            RequestLocationMessage.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            RequestLocationMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.RequestLocationMessage";
+            };
+
+            return RequestLocationMessage;
+        })();
+
+        Message.RequestLocationUpdateMessage = (function() {
+
+            function RequestLocationUpdateMessage(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            RequestLocationUpdateMessage.prototype.key = null;
+            RequestLocationUpdateMessage.prototype.updateType = null;
+            RequestLocationUpdateMessage.prototype.senderTimestampMs = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestLocationUpdateMessage.prototype, "_key", {
+                get: $util.oneOfGetter($oneOfFields = ["key"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestLocationUpdateMessage.prototype, "_updateType", {
+                get: $util.oneOfGetter($oneOfFields = ["updateType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestLocationUpdateMessage.prototype, "_senderTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["senderTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            RequestLocationUpdateMessage.create = function create(properties) {
+                return new RequestLocationUpdateMessage(properties);
+            };
+
+            RequestLocationUpdateMessage.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.key != null && Object.hasOwnProperty.call(m, "key"))
+                    $root.proto.MessageKey.encode(m.key, w.uint32(10).fork(), q + 1).ldelim();
+                if (m.updateType != null && Object.hasOwnProperty.call(m, "updateType"))
+                    w.uint32(16).int32(m.updateType);
+                if (m.senderTimestampMs != null && Object.hasOwnProperty.call(m, "senderTimestampMs"))
+                    w.uint32(24).int64(m.senderTimestampMs);
+                return w;
+            };
+
+            RequestLocationUpdateMessage.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.RequestLocationUpdateMessage();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.key = $root.proto.MessageKey.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 2: {
+                            m.updateType = r.int32();
+                            break;
+                        }
+                    case 3: {
+                            m.senderTimestampMs = r.int64();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            RequestLocationUpdateMessage.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.RequestLocationUpdateMessage)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.RequestLocationUpdateMessage: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.RequestLocationUpdateMessage();
+                if (d.key != null) {
+                    if (!$util.isObject(d.key))
+                        throw TypeError(".proto.Message.RequestLocationUpdateMessage.key: object expected");
+                    m.key = $root.proto.MessageKey.fromObject(d.key, n + 1);
+                }
+                switch (d.updateType) {
+                default:
+                    if (typeof d.updateType === "number") {
+                        m.updateType = d.updateType;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    m.updateType = 0;
+                    break;
+                case "CANCEL":
+                case 1:
+                    m.updateType = 1;
+                    break;
+                }
+                if (d.senderTimestampMs != null) {
+                    if ($util.Long)
+                        m.senderTimestampMs = $util.Long.fromValue(d.senderTimestampMs, false);
+                    else if (typeof d.senderTimestampMs === "string")
+                        m.senderTimestampMs = parseInt(d.senderTimestampMs, 10);
+                    else if (typeof d.senderTimestampMs === "number")
+                        m.senderTimestampMs = d.senderTimestampMs;
+                    else if (typeof d.senderTimestampMs === "object")
+                        m.senderTimestampMs = new $util.LongBits(d.senderTimestampMs.low >>> 0, d.senderTimestampMs.high >>> 0).toNumber();
+                }
+                return m;
+            };
+
+            RequestLocationUpdateMessage.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.key != null && Object.hasOwnProperty.call(m, "key")) {
+                    d.key = $root.proto.MessageKey.toObject(m.key, o, q + 1);
+                    if (o.oneofs)
+                        d._key = "key";
+                }
+                if (m.updateType != null && Object.hasOwnProperty.call(m, "updateType")) {
+                    d.updateType = o.enums === String ? $root.proto.Message.RequestLocationUpdateMessage.UpdateType[m.updateType] === undefined ? m.updateType : $root.proto.Message.RequestLocationUpdateMessage.UpdateType[m.updateType] : m.updateType;
+                    if (o.oneofs)
+                        d._updateType = "updateType";
+                }
+                if (m.senderTimestampMs != null && Object.hasOwnProperty.call(m, "senderTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.senderTimestampMs = typeof m.senderTimestampMs === "number" ? BigInt(m.senderTimestampMs) : $util.Long.fromBits(m.senderTimestampMs.low >>> 0, m.senderTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.senderTimestampMs === "number")
+                        d.senderTimestampMs = o.longs === String ? String(m.senderTimestampMs) : m.senderTimestampMs;
+                    else
+                        d.senderTimestampMs = o.longs === String ? longToString(m.senderTimestampMs) : o.longs === Number ? longToNumber(m.senderTimestampMs) : m.senderTimestampMs;
+                    if (o.oneofs)
+                        d._senderTimestampMs = "senderTimestampMs";
+                }
+                return d;
+            };
+
+            RequestLocationUpdateMessage.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            RequestLocationUpdateMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.RequestLocationUpdateMessage";
+            };
+
+            RequestLocationUpdateMessage.UpdateType = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "CANCEL"] = 1;
+                return values;
+            })();
+
+            return RequestLocationUpdateMessage;
         })();
 
         Message.RequestPaymentMessage = (function() {
@@ -85812,6 +93490,7 @@ export const proto = $root.proto = (() => {
             RequestWelcomeMessageMetadata.prototype.localChatState = null;
             RequestWelcomeMessageMetadata.prototype.welcomeTrigger = null;
             RequestWelcomeMessageMetadata.prototype.botAgentMetadata = null;
+            RequestWelcomeMessageMetadata.prototype.activationVariant = null;
 
             let $oneOfFields;
 
@@ -85833,6 +93512,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_activationVariant", {
+                get: $util.oneOfGetter($oneOfFields = ["activationVariant"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             RequestWelcomeMessageMetadata.create = function create(properties) {
                 return new RequestWelcomeMessageMetadata(properties);
             };
@@ -85850,6 +93535,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(16).int32(m.welcomeTrigger);
                 if (m.botAgentMetadata != null && Object.hasOwnProperty.call(m, "botAgentMetadata"))
                     $root.proto.BotAgentMetadata.encode(m.botAgentMetadata, w.uint32(26).fork(), q + 1).ldelim();
+                if (m.activationVariant != null && Object.hasOwnProperty.call(m, "activationVariant"))
+                    w.uint32(32).uint32(m.activationVariant);
                 return w;
             };
 
@@ -85886,6 +93573,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 3: {
                             m.botAgentMetadata = $root.proto.BotAgentMetadata.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 4: {
+                            m.activationVariant = r.uint32();
                             break;
                         }
                     default:
@@ -85942,11 +93633,18 @@ export const proto = $root.proto = (() => {
                 case 1:
                     m.welcomeTrigger = 1;
                     break;
+                case "NON_META_AI_ACTIVATION":
+                case 2:
+                    m.welcomeTrigger = 2;
+                    break;
                 }
                 if (d.botAgentMetadata != null) {
                     if (!$util.isObject(d.botAgentMetadata))
                         throw TypeError(".proto.Message.RequestWelcomeMessageMetadata.botAgentMetadata: object expected");
                     m.botAgentMetadata = $root.proto.BotAgentMetadata.fromObject(d.botAgentMetadata, n + 1);
+                }
+                if (d.activationVariant != null) {
+                    m.activationVariant = d.activationVariant >>> 0;
                 }
                 return m;
             };
@@ -85974,6 +93672,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._botAgentMetadata = "botAgentMetadata";
                 }
+                if (m.activationVariant != null && Object.hasOwnProperty.call(m, "activationVariant")) {
+                    d.activationVariant = m.activationVariant;
+                    if (o.oneofs)
+                        d._activationVariant = "activationVariant";
+                }
                 return d;
             };
 
@@ -85999,6 +93702,7 @@ export const proto = $root.proto = (() => {
                 const valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "CHAT_OPEN"] = 0;
                 values[valuesById[1] = "COMPANION_PAIRING"] = 1;
+                values[valuesById[2] = "NON_META_AI_ACTIVATION"] = 2;
                 return values;
             })();
 
@@ -86756,6 +94460,7 @@ export const proto = $root.proto = (() => {
             SendPaymentMessage.prototype.requestMessageKey = null;
             SendPaymentMessage.prototype.background = null;
             SendPaymentMessage.prototype.transactionData = null;
+            SendPaymentMessage.prototype.gift = null;
 
             let $oneOfFields;
 
@@ -86783,6 +94488,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(SendPaymentMessage.prototype, "_gift", {
+                get: $util.oneOfGetter($oneOfFields = ["gift"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             SendPaymentMessage.create = function create(properties) {
                 return new SendPaymentMessage(properties);
             };
@@ -86802,6 +94513,8 @@ export const proto = $root.proto = (() => {
                     $root.proto.PaymentBackground.encode(m.background, w.uint32(34).fork(), q + 1).ldelim();
                 if (m.transactionData != null && Object.hasOwnProperty.call(m, "transactionData"))
                     w.uint32(42).string(m.transactionData);
+                if (m.gift != null && Object.hasOwnProperty.call(m, "gift"))
+                    $root.proto.PaymentGift.encode(m.gift, w.uint32(50).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -86842,6 +94555,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 5: {
                             m.transactionData = r.string();
+                            break;
+                        }
+                    case 6: {
+                            m.gift = $root.proto.PaymentGift.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -86885,6 +94602,11 @@ export const proto = $root.proto = (() => {
                 if (d.transactionData != null) {
                     m.transactionData = String(d.transactionData);
                 }
+                if (d.gift != null) {
+                    if (!$util.isObject(d.gift))
+                        throw TypeError(".proto.Message.SendPaymentMessage.gift: object expected");
+                    m.gift = $root.proto.PaymentGift.fromObject(d.gift, n + 1);
+                }
                 return m;
             };
 
@@ -86915,6 +94637,11 @@ export const proto = $root.proto = (() => {
                     d.transactionData = m.transactionData;
                     if (o.oneofs)
                         d._transactionData = "transactionData";
+                }
+                if (m.gift != null && Object.hasOwnProperty.call(m, "gift")) {
+                    d.gift = $root.proto.PaymentGift.toObject(m.gift, o, q + 1);
+                    if (o.oneofs)
+                        d._gift = "gift";
                 }
                 return d;
             };
@@ -89036,6 +96763,7 @@ export const proto = $root.proto = (() => {
             StickerMessage.prototype.accessibilityLabel = null;
             StickerMessage.prototype.premium = null;
             StickerMessage.prototype.emojis = null;
+            StickerMessage.prototype.audioMessage = null;
 
             let $oneOfFields;
 
@@ -89171,6 +96899,11 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            Object.defineProperty(StickerMessage.prototype, "audio", {
+                get: $util.oneOfGetter($oneOfFields = ["audioMessage"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             StickerMessage.create = function create(properties) {
                 return new StickerMessage(properties);
             };
@@ -89226,6 +96959,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(192).int32(m.premium);
                 if (m.emojis != null && Object.hasOwnProperty.call(m, "emojis"))
                     w.uint32(202).string(m.emojis);
+                if (m.audioMessage != null && Object.hasOwnProperty.call(m, "audioMessage"))
+                    $root.proto.Message.AudioMessage.encode(m.audioMessage, w.uint32(210).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -89338,6 +97073,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 25: {
                             m.emojis = r.string();
+                            break;
+                        }
+                    case 26: {
+                            m.audioMessage = $root.proto.Message.AudioMessage.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -89466,6 +97205,11 @@ export const proto = $root.proto = (() => {
                 }
                 if (d.emojis != null) {
                     m.emojis = String(d.emojis);
+                }
+                if (d.audioMessage != null) {
+                    if (!$util.isObject(d.audioMessage))
+                        throw TypeError(".proto.Message.StickerMessage.audioMessage: object expected");
+                    m.audioMessage = $root.proto.Message.AudioMessage.fromObject(d.audioMessage, n + 1);
                 }
                 return m;
             };
@@ -89602,6 +97346,11 @@ export const proto = $root.proto = (() => {
                     d.emojis = m.emojis;
                     if (o.oneofs)
                         d._emojis = "emojis";
+                }
+                if (m.audioMessage != null && Object.hasOwnProperty.call(m, "audioMessage")) {
+                    d.audioMessage = $root.proto.Message.AudioMessage.toObject(m.audioMessage, o, q + 1);
+                    if (o.oneofs)
+                        d.audio = "audioMessage";
                 }
                 return d;
             };
@@ -90276,6 +98025,7 @@ export const proto = $root.proto = (() => {
                 Sticker.prototype.isLottie = null;
                 Sticker.prototype.mimetype = null;
                 Sticker.prototype.premium = null;
+                Sticker.prototype.audio = null;
 
                 let $oneOfFields;
 
@@ -90315,6 +98065,12 @@ export const proto = $root.proto = (() => {
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Sticker.prototype, "_audio", {
+                    get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
                 Sticker.create = function create(properties) {
                     return new Sticker(properties);
                 };
@@ -90342,6 +98098,8 @@ export const proto = $root.proto = (() => {
                         w.uint32(50).string(m.mimetype);
                     if (m.premium != null && Object.hasOwnProperty.call(m, "premium"))
                         w.uint32(56).int32(m.premium);
+                    if (m.audio != null && Object.hasOwnProperty.call(m, "audio"))
+                        $root.proto.Message.StickerPackMessage.Sticker.Audio.encode(m.audio, w.uint32(66).fork(), q + 1).ldelim();
                     return w;
                 };
 
@@ -90398,6 +98156,10 @@ export const proto = $root.proto = (() => {
                                 m.premium = r.int32();
                                 break;
                             }
+                        case 8: {
+                                m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.decode(r, r.uint32(), undefined, n + 1);
+                                break;
+                            }
                         default:
                             r.skipType(t & 7, n);
                             break;
@@ -90446,6 +98208,11 @@ export const proto = $root.proto = (() => {
                     }
                     if (d.premium != null) {
                         m.premium = d.premium | 0;
+                    }
+                    if (d.audio != null) {
+                        if (!$util.isObject(d.audio))
+                            throw TypeError(".proto.Message.StickerPackMessage.Sticker.audio: object expected");
+                        m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.fromObject(d.audio, n + 1);
                     }
                     return m;
                 };
@@ -90497,6 +98264,11 @@ export const proto = $root.proto = (() => {
                         if (o.oneofs)
                             d._premium = "premium";
                     }
+                    if (m.audio != null && Object.hasOwnProperty.call(m, "audio")) {
+                        d.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.toObject(m.audio, o, q + 1);
+                        if (o.oneofs)
+                            d._audio = "audio";
+                    }
                     return d;
                 };
 
@@ -90510,6 +98282,196 @@ export const proto = $root.proto = (() => {
                     }
                     return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    function Audio(p) {
+                        if (p)
+                            for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                                if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                    this[ks[i]] = p[ks[i]];
+                    }
+
+                    Audio.prototype.fileName = null;
+                    Audio.prototype.fileSha256 = null;
+                    Audio.prototype.mimetype = null;
+                    Audio.prototype.waveform = null;
+
+                    let $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileName", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileSha256", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_mimetype", {
+                        get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_waveform", {
+                        get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    Audio.create = function create(properties) {
+                        return new Audio(properties);
+                    };
+
+                    Audio.encode = function encode(m, w, q) {
+                        if (!w)
+                            w = $Writer.create();
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        if (m.fileName != null && Object.hasOwnProperty.call(m, "fileName"))
+                            w.uint32(10).string(m.fileName);
+                        if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
+                            w.uint32(18).bytes(m.fileSha256);
+                        if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype"))
+                            w.uint32(26).string(m.mimetype);
+                        if (m.waveform != null && Object.hasOwnProperty.call(m, "waveform"))
+                            w.uint32(34).bytes(m.waveform);
+                        return w;
+                    };
+
+                    Audio.decode = function decode(r, l, e, n) {
+                        if (!(r instanceof $Reader))
+                            r = $Reader.create(r);
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $Reader.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var c, m;
+                        if (l === undefined)
+                            c = r.len;
+                        else {
+                            c = r.pos + l;
+                            if (c > r.len)
+                                throw RangeError("index out of range");
+                            l = r.len;
+                            r.len = c;
+                        }
+                        m = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        while (r.pos < c) {
+                            var t = r.uint32();
+                            if (t === e)
+                                break;
+                            switch (t >>> 3) {
+                            case 1: {
+                                    m.fileName = r.string();
+                                    break;
+                                }
+                            case 2: {
+                                    m.fileSha256 = r.bytes();
+                                    break;
+                                }
+                            case 3: {
+                                    m.mimetype = r.string();
+                                    break;
+                                }
+                            case 4: {
+                                    m.waveform = r.bytes();
+                                    break;
+                                }
+                            default:
+                                r.skipType(t & 7, n);
+                                break;
+                            }
+                        }
+                        if (l !== undefined) {
+                            if (r.pos !== c)
+                                throw RangeError("index out of range");
+                            r.len = l;
+                        }
+                        return m;
+                    };
+
+                    Audio.fromObject = function fromObject(d, n) {
+                        if (d instanceof $root.proto.Message.StickerPackMessage.Sticker.Audio)
+                            return d;
+                        if (!$util.isObject(d))
+                            throw TypeError(".proto.Message.StickerPackMessage.Sticker.Audio: object expected");
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $util.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var m = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        if (d.fileName != null) {
+                            m.fileName = String(d.fileName);
+                        }
+                        if (d.fileSha256 != null) {
+                            if (typeof d.fileSha256 === "string")
+                                $util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
+                            else if (d.fileSha256.length >= 0)
+                                m.fileSha256 = d.fileSha256;
+                        }
+                        if (d.mimetype != null) {
+                            m.mimetype = String(d.mimetype);
+                        }
+                        if (d.waveform != null) {
+                            if (typeof d.waveform === "string")
+                                $util.base64.decode(d.waveform, m.waveform = $util.newBuffer($util.base64.length(d.waveform)), 0);
+                            else if (d.waveform.length >= 0)
+                                m.waveform = d.waveform;
+                        }
+                        return m;
+                    };
+
+                    Audio.toObject = function toObject(m, o, q) {
+                        if (!o)
+                            o = {};
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        var d = {};
+                        if (m.fileName != null && Object.hasOwnProperty.call(m, "fileName")) {
+                            d.fileName = m.fileName;
+                            if (o.oneofs)
+                                d._fileName = "fileName";
+                        }
+                        if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256")) {
+                            d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
+                            if (o.oneofs)
+                                d._fileSha256 = "fileSha256";
+                        }
+                        if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype")) {
+                            d.mimetype = m.mimetype;
+                            if (o.oneofs)
+                                d._mimetype = "mimetype";
+                        }
+                        if (m.waveform != null && Object.hasOwnProperty.call(m, "waveform")) {
+                            d.waveform = o.bytes === String ? $util.base64.encode(m.waveform, 0, m.waveform.length) : o.bytes === Array ? Array.prototype.slice.call(m.waveform) : m.waveform;
+                            if (o.oneofs)
+                                d._waveform = "waveform";
+                        }
+                        return d;
+                    };
+
+                    Audio.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    Audio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                        if (typeUrlPrefix === undefined) {
+                            typeUrlPrefix = "type.googleapis.com";
+                        }
+                        return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();
@@ -92056,6 +100018,7 @@ export const proto = $root.proto = (() => {
             VideoMessage.prototype.metadataUrl = null;
             VideoMessage.prototype.videoSourceType = null;
             VideoMessage.prototype.dashManifestUrl = null;
+            VideoMessage.prototype.smartThumbnailTs = null;
 
             let $oneOfFields;
 
@@ -92227,6 +100190,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(VideoMessage.prototype, "_smartThumbnailTs", {
+                get: $util.oneOfGetter($oneOfFields = ["smartThumbnailTs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             VideoMessage.create = function create(properties) {
                 return new VideoMessage(properties);
             };
@@ -92306,6 +100275,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(248).int32(m.videoSourceType);
                 if (m.dashManifestUrl != null && Object.hasOwnProperty.call(m, "dashManifestUrl"))
                     w.uint32(266).string(m.dashManifestUrl);
+                if (m.smartThumbnailTs != null && Object.hasOwnProperty.call(m, "smartThumbnailTs"))
+                    w.uint32(272).int64(m.smartThumbnailTs);
                 return w;
             };
 
@@ -92460,6 +100431,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 33: {
                             m.dashManifestUrl = r.string();
+                            break;
+                        }
+                    case 34: {
+                            m.smartThumbnailTs = r.int64();
                             break;
                         }
                     default:
@@ -92677,6 +100652,16 @@ export const proto = $root.proto = (() => {
                 if (d.dashManifestUrl != null) {
                     m.dashManifestUrl = String(d.dashManifestUrl);
                 }
+                if (d.smartThumbnailTs != null) {
+                    if ($util.Long)
+                        m.smartThumbnailTs = $util.Long.fromValue(d.smartThumbnailTs, false);
+                    else if (typeof d.smartThumbnailTs === "string")
+                        m.smartThumbnailTs = parseInt(d.smartThumbnailTs, 10);
+                    else if (typeof d.smartThumbnailTs === "number")
+                        m.smartThumbnailTs = d.smartThumbnailTs;
+                    else if (typeof d.smartThumbnailTs === "object")
+                        m.smartThumbnailTs = new $util.LongBits(d.smartThumbnailTs.low >>> 0, d.smartThumbnailTs.high >>> 0).toNumber();
+                }
                 return m;
             };
 
@@ -92866,6 +100851,16 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._dashManifestUrl = "dashManifestUrl";
                 }
+                if (m.smartThumbnailTs != null && Object.hasOwnProperty.call(m, "smartThumbnailTs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.smartThumbnailTs = typeof m.smartThumbnailTs === "number" ? BigInt(m.smartThumbnailTs) : $util.Long.fromBits(m.smartThumbnailTs.low >>> 0, m.smartThumbnailTs.high >>> 0, false).toBigInt();
+                    else if (typeof m.smartThumbnailTs === "number")
+                        d.smartThumbnailTs = o.longs === String ? String(m.smartThumbnailTs) : m.smartThumbnailTs;
+                    else
+                        d.smartThumbnailTs = o.longs === String ? longToString(m.smartThumbnailTs) : o.longs === Number ? longToNumber(m.smartThumbnailTs) : m.smartThumbnailTs;
+                    if (o.oneofs)
+                        d._smartThumbnailTs = "smartThumbnailTs";
+                }
                 return d;
             };
 
@@ -92897,6 +100892,212 @@ export const proto = $root.proto = (() => {
             })();
 
             return VideoMessage;
+        })();
+
+        Message.VpcRequestMessage = (function() {
+
+            function VpcRequestMessage(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            VpcRequestMessage.prototype.payloadSchemaVersion = null;
+            VpcRequestMessage.prototype.scopeHint = null;
+            VpcRequestMessage.prototype.token = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(VpcRequestMessage.prototype, "_payloadSchemaVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["payloadSchemaVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(VpcRequestMessage.prototype, "_scopeHint", {
+                get: $util.oneOfGetter($oneOfFields = ["scopeHint"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(VpcRequestMessage.prototype, "_token", {
+                get: $util.oneOfGetter($oneOfFields = ["token"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            VpcRequestMessage.create = function create(properties) {
+                return new VpcRequestMessage(properties);
+            };
+
+            VpcRequestMessage.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.payloadSchemaVersion != null && Object.hasOwnProperty.call(m, "payloadSchemaVersion"))
+                    w.uint32(8).uint32(m.payloadSchemaVersion);
+                if (m.scopeHint != null && Object.hasOwnProperty.call(m, "scopeHint"))
+                    w.uint32(24).int32(m.scopeHint);
+                if (m.token != null && Object.hasOwnProperty.call(m, "token"))
+                    w.uint32(34).bytes(m.token);
+                return w;
+            };
+
+            VpcRequestMessage.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.Message.VpcRequestMessage();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.payloadSchemaVersion = r.uint32();
+                            break;
+                        }
+                    case 3: {
+                            m.scopeHint = r.int32();
+                            break;
+                        }
+                    case 4: {
+                            m.token = r.bytes();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            VpcRequestMessage.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.Message.VpcRequestMessage)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.Message.VpcRequestMessage: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.Message.VpcRequestMessage();
+                if (d.payloadSchemaVersion != null) {
+                    m.payloadSchemaVersion = d.payloadSchemaVersion >>> 0;
+                }
+                switch (d.scopeHint) {
+                default:
+                    if (typeof d.scopeHint === "number") {
+                        m.scopeHint = d.scopeHint;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    m.scopeHint = 0;
+                    break;
+                case "WA_ONLY":
+                case 1:
+                    m.scopeHint = 1;
+                    break;
+                case "WAFFLE":
+                case 2:
+                    m.scopeHint = 2;
+                    break;
+                case "WA_META_AI":
+                case 3:
+                    m.scopeHint = 3;
+                    break;
+                case "META_AI_ONLY":
+                case 4:
+                    m.scopeHint = 4;
+                    break;
+                case "FOA_ONLY":
+                case 5:
+                    m.scopeHint = 5;
+                    break;
+                }
+                if (d.token != null) {
+                    if (typeof d.token === "string")
+                        $util.base64.decode(d.token, m.token = $util.newBuffer($util.base64.length(d.token)), 0);
+                    else if (d.token.length >= 0)
+                        m.token = d.token;
+                }
+                return m;
+            };
+
+            VpcRequestMessage.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.payloadSchemaVersion != null && Object.hasOwnProperty.call(m, "payloadSchemaVersion")) {
+                    d.payloadSchemaVersion = m.payloadSchemaVersion;
+                    if (o.oneofs)
+                        d._payloadSchemaVersion = "payloadSchemaVersion";
+                }
+                if (m.scopeHint != null && Object.hasOwnProperty.call(m, "scopeHint")) {
+                    d.scopeHint = o.enums === String ? $root.proto.Message.VpcRequestMessage.ScopeHint[m.scopeHint] === undefined ? m.scopeHint : $root.proto.Message.VpcRequestMessage.ScopeHint[m.scopeHint] : m.scopeHint;
+                    if (o.oneofs)
+                        d._scopeHint = "scopeHint";
+                }
+                if (m.token != null && Object.hasOwnProperty.call(m, "token")) {
+                    d.token = o.bytes === String ? $util.base64.encode(m.token, 0, m.token.length) : o.bytes === Array ? Array.prototype.slice.call(m.token) : m.token;
+                    if (o.oneofs)
+                        d._token = "token";
+                }
+                return d;
+            };
+
+            VpcRequestMessage.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            VpcRequestMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.VpcRequestMessage";
+            };
+
+            VpcRequestMessage.ScopeHint = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "WA_ONLY"] = 1;
+                values[valuesById[2] = "WAFFLE"] = 2;
+                values[valuesById[3] = "WA_META_AI"] = 3;
+                values[valuesById[4] = "META_AI_ONLY"] = 4;
+                values[valuesById[5] = "FOA_ONLY"] = 5;
+                return values;
+            })();
+
+            return VpcRequestMessage;
         })();
 
         return Message;
@@ -93105,6 +101306,10 @@ export const proto = $root.proto = (() => {
             case 4:
                 m.messageAddOnType = 4;
                 break;
+            case "REQUEST_LOCATION_UPDATE":
+            case 5:
+                m.messageAddOnType = 5;
+                break;
             }
             if (d.messageAddOn != null) {
                 if (!$util.isObject(d.messageAddOn))
@@ -93260,6 +101465,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[2] = "EVENT_RESPONSE"] = 2;
             values[valuesById[3] = "POLL_UPDATE"] = 3;
             values[valuesById[4] = "PIN_IN_CHAT"] = 4;
+            values[valuesById[5] = "REQUEST_LOCATION_UPDATE"] = 5;
             return values;
         })();
 
@@ -93623,6 +101829,26 @@ export const proto = $root.proto = (() => {
             case 20:
                 m.associationType = 20;
                 break;
+            case "AV1_VIDEO_DUAL_UPLOAD":
+            case 21:
+                m.associationType = 21;
+                break;
+            case "STREAMED_HD_VIDEO_DUAL_UPLOAD":
+            case 22:
+                m.associationType = 22;
+                break;
+            case "ORIGINAL_VIDEO_DUAL_UPLOAD":
+            case 23:
+                m.associationType = 23;
+                break;
+            case "ORIGINAL_IMAGE_DUAL_UPLOAD":
+            case 24:
+                m.associationType = 24;
+                break;
+            case "STREAMED_HEVC_VIDEO_DUAL_UPLOAD":
+            case 25:
+                m.associationType = 25;
+                break;
             }
             if (d.parentMessageKey != null) {
                 if (!$util.isObject(d.parentMessageKey))
@@ -93695,6 +101921,11 @@ export const proto = $root.proto = (() => {
             values[valuesById[18] = "STATUS_REACTION"] = 18;
             values[valuesById[19] = "HEVC_VIDEO_DUAL_UPLOAD"] = 19;
             values[valuesById[20] = "POLL_ADD_OPTION"] = 20;
+            values[valuesById[21] = "AV1_VIDEO_DUAL_UPLOAD"] = 21;
+            values[valuesById[22] = "STREAMED_HD_VIDEO_DUAL_UPLOAD"] = 22;
+            values[valuesById[23] = "ORIGINAL_VIDEO_DUAL_UPLOAD"] = 23;
+            values[valuesById[24] = "ORIGINAL_IMAGE_DUAL_UPLOAD"] = 24;
+            values[valuesById[25] = "STREAMED_HEVC_VIDEO_DUAL_UPLOAD"] = 25;
             return values;
         })();
 
@@ -93732,6 +101963,7 @@ export const proto = $root.proto = (() => {
         MessageContextInfo.prototype.associatedPrimaryIdentityKey = null;
         MessageContextInfo.prototype.teeContextAnchorMessageId = null;
         MessageContextInfo.prototype.acp2Setting = null;
+        MessageContextInfo.prototype.chatModeFutureProof = null;
 
         let $oneOfFields;
 
@@ -93855,6 +102087,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MessageContextInfo.prototype, "_chatModeFutureProof", {
+            get: $util.oneOfGetter($oneOfFields = ["chatModeFutureProof"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         MessageContextInfo.create = function create(properties) {
             return new MessageContextInfo(properties);
         };
@@ -93910,6 +102148,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(162).string(m.teeContextAnchorMessageId);
             if (m.acp2Setting != null && Object.hasOwnProperty.call(m, "acp2Setting"))
                 $root.proto.ACP2Setting.encode(m.acp2Setting, w.uint32(170).fork(), q + 1).ldelim();
+            if (m.chatModeFutureProof != null && Object.hasOwnProperty.call(m, "chatModeFutureProof"))
+                $root.proto.Message.ChatModeFutureProof.encode(m.chatModeFutureProof, w.uint32(186).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -94020,6 +102260,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 21: {
                         m.acp2Setting = $root.proto.ACP2Setting.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 23: {
+                        m.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -94170,6 +102414,11 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.MessageContextInfo.acp2Setting: object expected");
                 m.acp2Setting = $root.proto.ACP2Setting.fromObject(d.acp2Setting, n + 1);
             }
+            if (d.chatModeFutureProof != null) {
+                if (!$util.isObject(d.chatModeFutureProof))
+                    throw TypeError(".proto.MessageContextInfo.chatModeFutureProof: object expected");
+                m.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.fromObject(d.chatModeFutureProof, n + 1);
+            }
             return m;
         };
 
@@ -94289,6 +102538,11 @@ export const proto = $root.proto = (() => {
                 d.acp2Setting = $root.proto.ACP2Setting.toObject(m.acp2Setting, o, q + 1);
                 if (o.oneofs)
                     d._acp2Setting = "acp2Setting";
+            }
+            if (m.chatModeFutureProof != null && Object.hasOwnProperty.call(m, "chatModeFutureProof")) {
+                d.chatModeFutureProof = $root.proto.Message.ChatModeFutureProof.toObject(m.chatModeFutureProof, o, q + 1);
+                if (o.oneofs)
+                    d._chatModeFutureProof = "chatModeFutureProof";
             }
             return d;
         };
@@ -94909,6 +103163,15 @@ export const proto = $root.proto = (() => {
         MsgOpaqueData.prototype.sharableEventInviteCallLink = null;
         MsgOpaqueData.prototype.mediaPngThumbnail = null;
         MsgOpaqueData.prototype.qrUrl = null;
+        MsgOpaqueData.prototype.musicData = null;
+        MsgOpaqueData.prototype.pollAddedOptionName = null;
+        MsgOpaqueData.prototype.sharableEventInviteStatus = null;
+        MsgOpaqueData.prototype.sharableEventInviteLocationName = null;
+        MsgOpaqueData.prototype.sharableEventInviteCoverImageHandle = null;
+        MsgOpaqueData.prototype.sharableEventInviteLastUpdatedTsUsec = null;
+        MsgOpaqueData.prototype.reportingTokenContentInfo = null;
+        MsgOpaqueData.prototype.pollShuffleOptions = null;
+        MsgOpaqueData.prototype.openingEncryptionNoticeOrigin = null;
 
         let $oneOfFields;
 
@@ -95248,6 +103511,60 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_musicData", {
+            get: $util.oneOfGetter($oneOfFields = ["musicData"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_pollAddedOptionName", {
+            get: $util.oneOfGetter($oneOfFields = ["pollAddedOptionName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_sharableEventInviteStatus", {
+            get: $util.oneOfGetter($oneOfFields = ["sharableEventInviteStatus"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_sharableEventInviteLocationName", {
+            get: $util.oneOfGetter($oneOfFields = ["sharableEventInviteLocationName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_sharableEventInviteCoverImageHandle", {
+            get: $util.oneOfGetter($oneOfFields = ["sharableEventInviteCoverImageHandle"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_sharableEventInviteLastUpdatedTsUsec", {
+            get: $util.oneOfGetter($oneOfFields = ["sharableEventInviteLastUpdatedTsUsec"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_reportingTokenContentInfo", {
+            get: $util.oneOfGetter($oneOfFields = ["reportingTokenContentInfo"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_pollShuffleOptions", {
+            get: $util.oneOfGetter($oneOfFields = ["pollShuffleOptions"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_openingEncryptionNoticeOrigin", {
+            get: $util.oneOfGetter($oneOfFields = ["openingEncryptionNoticeOrigin"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         MsgOpaqueData.create = function create(properties) {
             return new MsgOpaqueData(properties);
         };
@@ -95375,6 +103692,24 @@ export const proto = $root.proto = (() => {
                 w.uint32(490).string(m.mediaPngThumbnail);
             if (m.qrUrl != null && Object.hasOwnProperty.call(m, "qrUrl"))
                 w.uint32(498).string(m.qrUrl);
+            if (m.musicData != null && Object.hasOwnProperty.call(m, "musicData"))
+                $root.proto.MsgOpaqueData.MusicData.encode(m.musicData, w.uint32(506).fork(), q + 1).ldelim();
+            if (m.pollAddedOptionName != null && Object.hasOwnProperty.call(m, "pollAddedOptionName"))
+                w.uint32(514).string(m.pollAddedOptionName);
+            if (m.sharableEventInviteStatus != null && Object.hasOwnProperty.call(m, "sharableEventInviteStatus"))
+                w.uint32(522).string(m.sharableEventInviteStatus);
+            if (m.sharableEventInviteLocationName != null && Object.hasOwnProperty.call(m, "sharableEventInviteLocationName"))
+                w.uint32(530).string(m.sharableEventInviteLocationName);
+            if (m.sharableEventInviteCoverImageHandle != null && Object.hasOwnProperty.call(m, "sharableEventInviteCoverImageHandle"))
+                w.uint32(538).string(m.sharableEventInviteCoverImageHandle);
+            if (m.sharableEventInviteLastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "sharableEventInviteLastUpdatedTsUsec"))
+                w.uint32(544).int64(m.sharableEventInviteLastUpdatedTsUsec);
+            if (m.reportingTokenContentInfo != null && Object.hasOwnProperty.call(m, "reportingTokenContentInfo"))
+                $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(m.reportingTokenContentInfo, w.uint32(554).fork(), q + 1).ldelim();
+            if (m.pollShuffleOptions != null && Object.hasOwnProperty.call(m, "pollShuffleOptions"))
+                w.uint32(560).bool(m.pollShuffleOptions);
+            if (m.openingEncryptionNoticeOrigin != null && Object.hasOwnProperty.call(m, "openingEncryptionNoticeOrigin"))
+                w.uint32(568).int32(m.openingEncryptionNoticeOrigin);
             return w;
         };
 
@@ -95629,6 +103964,42 @@ export const proto = $root.proto = (() => {
                     }
                 case 62: {
                         m.qrUrl = r.string();
+                        break;
+                    }
+                case 63: {
+                        m.musicData = $root.proto.MsgOpaqueData.MusicData.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 64: {
+                        m.pollAddedOptionName = r.string();
+                        break;
+                    }
+                case 65: {
+                        m.sharableEventInviteStatus = r.string();
+                        break;
+                    }
+                case 66: {
+                        m.sharableEventInviteLocationName = r.string();
+                        break;
+                    }
+                case 67: {
+                        m.sharableEventInviteCoverImageHandle = r.string();
+                        break;
+                    }
+                case 68: {
+                        m.sharableEventInviteLastUpdatedTsUsec = r.int64();
+                        break;
+                    }
+                case 69: {
+                        m.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 70: {
+                        m.pollShuffleOptions = r.bool();
+                        break;
+                    }
+                case 71: {
+                        m.openingEncryptionNoticeOrigin = r.int32();
                         break;
                     }
                 default:
@@ -95936,6 +104307,61 @@ export const proto = $root.proto = (() => {
             }
             if (d.qrUrl != null) {
                 m.qrUrl = String(d.qrUrl);
+            }
+            if (d.musicData != null) {
+                if (!$util.isObject(d.musicData))
+                    throw TypeError(".proto.MsgOpaqueData.musicData: object expected");
+                m.musicData = $root.proto.MsgOpaqueData.MusicData.fromObject(d.musicData, n + 1);
+            }
+            if (d.pollAddedOptionName != null) {
+                m.pollAddedOptionName = String(d.pollAddedOptionName);
+            }
+            if (d.sharableEventInviteStatus != null) {
+                m.sharableEventInviteStatus = String(d.sharableEventInviteStatus);
+            }
+            if (d.sharableEventInviteLocationName != null) {
+                m.sharableEventInviteLocationName = String(d.sharableEventInviteLocationName);
+            }
+            if (d.sharableEventInviteCoverImageHandle != null) {
+                m.sharableEventInviteCoverImageHandle = String(d.sharableEventInviteCoverImageHandle);
+            }
+            if (d.sharableEventInviteLastUpdatedTsUsec != null) {
+                if ($util.Long)
+                    m.sharableEventInviteLastUpdatedTsUsec = $util.Long.fromValue(d.sharableEventInviteLastUpdatedTsUsec, false);
+                else if (typeof d.sharableEventInviteLastUpdatedTsUsec === "string")
+                    m.sharableEventInviteLastUpdatedTsUsec = parseInt(d.sharableEventInviteLastUpdatedTsUsec, 10);
+                else if (typeof d.sharableEventInviteLastUpdatedTsUsec === "number")
+                    m.sharableEventInviteLastUpdatedTsUsec = d.sharableEventInviteLastUpdatedTsUsec;
+                else if (typeof d.sharableEventInviteLastUpdatedTsUsec === "object")
+                    m.sharableEventInviteLastUpdatedTsUsec = new $util.LongBits(d.sharableEventInviteLastUpdatedTsUsec.low >>> 0, d.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber();
+            }
+            if (d.reportingTokenContentInfo != null) {
+                if (!$util.isObject(d.reportingTokenContentInfo))
+                    throw TypeError(".proto.MsgOpaqueData.reportingTokenContentInfo: object expected");
+                m.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.fromObject(d.reportingTokenContentInfo, n + 1);
+            }
+            if (d.pollShuffleOptions != null) {
+                m.pollShuffleOptions = Boolean(d.pollShuffleOptions);
+            }
+            switch (d.openingEncryptionNoticeOrigin) {
+            default:
+                if (typeof d.openingEncryptionNoticeOrigin === "number") {
+                    m.openingEncryptionNoticeOrigin = d.openingEncryptionNoticeOrigin;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                m.openingEncryptionNoticeOrigin = 0;
+                break;
+            case "WEB":
+            case 1:
+                m.openingEncryptionNoticeOrigin = 1;
+                break;
+            case "OMITTED_HISTORY":
+            case 2:
+                m.openingEncryptionNoticeOrigin = 2;
+                break;
             }
             return m;
         };
@@ -96267,6 +104693,56 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._qrUrl = "qrUrl";
             }
+            if (m.musicData != null && Object.hasOwnProperty.call(m, "musicData")) {
+                d.musicData = $root.proto.MsgOpaqueData.MusicData.toObject(m.musicData, o, q + 1);
+                if (o.oneofs)
+                    d._musicData = "musicData";
+            }
+            if (m.pollAddedOptionName != null && Object.hasOwnProperty.call(m, "pollAddedOptionName")) {
+                d.pollAddedOptionName = m.pollAddedOptionName;
+                if (o.oneofs)
+                    d._pollAddedOptionName = "pollAddedOptionName";
+            }
+            if (m.sharableEventInviteStatus != null && Object.hasOwnProperty.call(m, "sharableEventInviteStatus")) {
+                d.sharableEventInviteStatus = m.sharableEventInviteStatus;
+                if (o.oneofs)
+                    d._sharableEventInviteStatus = "sharableEventInviteStatus";
+            }
+            if (m.sharableEventInviteLocationName != null && Object.hasOwnProperty.call(m, "sharableEventInviteLocationName")) {
+                d.sharableEventInviteLocationName = m.sharableEventInviteLocationName;
+                if (o.oneofs)
+                    d._sharableEventInviteLocationName = "sharableEventInviteLocationName";
+            }
+            if (m.sharableEventInviteCoverImageHandle != null && Object.hasOwnProperty.call(m, "sharableEventInviteCoverImageHandle")) {
+                d.sharableEventInviteCoverImageHandle = m.sharableEventInviteCoverImageHandle;
+                if (o.oneofs)
+                    d._sharableEventInviteCoverImageHandle = "sharableEventInviteCoverImageHandle";
+            }
+            if (m.sharableEventInviteLastUpdatedTsUsec != null && Object.hasOwnProperty.call(m, "sharableEventInviteLastUpdatedTsUsec")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.sharableEventInviteLastUpdatedTsUsec = typeof m.sharableEventInviteLastUpdatedTsUsec === "number" ? BigInt(m.sharableEventInviteLastUpdatedTsUsec) : $util.Long.fromBits(m.sharableEventInviteLastUpdatedTsUsec.low >>> 0, m.sharableEventInviteLastUpdatedTsUsec.high >>> 0, false).toBigInt();
+                else if (typeof m.sharableEventInviteLastUpdatedTsUsec === "number")
+                    d.sharableEventInviteLastUpdatedTsUsec = o.longs === String ? String(m.sharableEventInviteLastUpdatedTsUsec) : m.sharableEventInviteLastUpdatedTsUsec;
+                else
+                    d.sharableEventInviteLastUpdatedTsUsec = o.longs === String ? longToString(m.sharableEventInviteLastUpdatedTsUsec) : o.longs === Number ? longToNumber(m.sharableEventInviteLastUpdatedTsUsec) : m.sharableEventInviteLastUpdatedTsUsec;
+                if (o.oneofs)
+                    d._sharableEventInviteLastUpdatedTsUsec = "sharableEventInviteLastUpdatedTsUsec";
+            }
+            if (m.reportingTokenContentInfo != null && Object.hasOwnProperty.call(m, "reportingTokenContentInfo")) {
+                d.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.toObject(m.reportingTokenContentInfo, o, q + 1);
+                if (o.oneofs)
+                    d._reportingTokenContentInfo = "reportingTokenContentInfo";
+            }
+            if (m.pollShuffleOptions != null && Object.hasOwnProperty.call(m, "pollShuffleOptions")) {
+                d.pollShuffleOptions = m.pollShuffleOptions;
+                if (o.oneofs)
+                    d._pollShuffleOptions = "pollShuffleOptions";
+            }
+            if (m.openingEncryptionNoticeOrigin != null && Object.hasOwnProperty.call(m, "openingEncryptionNoticeOrigin")) {
+                d.openingEncryptionNoticeOrigin = o.enums === String ? $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[m.openingEncryptionNoticeOrigin] === undefined ? m.openingEncryptionNoticeOrigin : $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[m.openingEncryptionNoticeOrigin] : m.openingEncryptionNoticeOrigin;
+                if (o.oneofs)
+                    d._openingEncryptionNoticeOrigin = "openingEncryptionNoticeOrigin";
+            }
             return d;
         };
 
@@ -96510,6 +104986,958 @@ export const proto = $root.proto = (() => {
             return EventLocation;
         })();
 
+        MsgOpaqueData.MusicData = (function() {
+
+            function MusicData(p) {
+                this.lyrics = [];
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            MusicData.prototype.musicContentMediaId = null;
+            MusicData.prototype.songId = null;
+            MusicData.prototype.author = null;
+            MusicData.prototype.title = null;
+            MusicData.prototype.songUri = null;
+            MusicData.prototype.artworkUri = null;
+            MusicData.prototype.style = null;
+            MusicData.prototype.songStartTimeMs = null;
+            MusicData.prototype.clipDurationMs = null;
+            MusicData.prototype.isExplicit = null;
+            MusicData.prototype.countryBlocklist = null;
+            MusicData.prototype.artistAttribution = null;
+            MusicData.prototype.artworkDirectPath = null;
+            MusicData.prototype.artworkSha256 = null;
+            MusicData.prototype.artworkEncSha256 = null;
+            MusicData.prototype.artworkMediaKey = null;
+            MusicData.prototype.consumptionCheckedAtS = null;
+            MusicData.prototype.isAvailableForConsumption = null;
+            MusicData.prototype.lyrics = $util.emptyArray;
+            MusicData.prototype.lyricsConfirmedAtS = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_musicContentMediaId", {
+                get: $util.oneOfGetter($oneOfFields = ["musicContentMediaId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_songId", {
+                get: $util.oneOfGetter($oneOfFields = ["songId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_author", {
+                get: $util.oneOfGetter($oneOfFields = ["author"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_title", {
+                get: $util.oneOfGetter($oneOfFields = ["title"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_songUri", {
+                get: $util.oneOfGetter($oneOfFields = ["songUri"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artworkUri", {
+                get: $util.oneOfGetter($oneOfFields = ["artworkUri"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_style", {
+                get: $util.oneOfGetter($oneOfFields = ["style"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_songStartTimeMs", {
+                get: $util.oneOfGetter($oneOfFields = ["songStartTimeMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_clipDurationMs", {
+                get: $util.oneOfGetter($oneOfFields = ["clipDurationMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_isExplicit", {
+                get: $util.oneOfGetter($oneOfFields = ["isExplicit"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_countryBlocklist", {
+                get: $util.oneOfGetter($oneOfFields = ["countryBlocklist"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artistAttribution", {
+                get: $util.oneOfGetter($oneOfFields = ["artistAttribution"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artworkDirectPath", {
+                get: $util.oneOfGetter($oneOfFields = ["artworkDirectPath"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artworkSha256", {
+                get: $util.oneOfGetter($oneOfFields = ["artworkSha256"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artworkEncSha256", {
+                get: $util.oneOfGetter($oneOfFields = ["artworkEncSha256"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_artworkMediaKey", {
+                get: $util.oneOfGetter($oneOfFields = ["artworkMediaKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_consumptionCheckedAtS", {
+                get: $util.oneOfGetter($oneOfFields = ["consumptionCheckedAtS"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_isAvailableForConsumption", {
+                get: $util.oneOfGetter($oneOfFields = ["isAvailableForConsumption"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(MusicData.prototype, "_lyricsConfirmedAtS", {
+                get: $util.oneOfGetter($oneOfFields = ["lyricsConfirmedAtS"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            MusicData.create = function create(properties) {
+                return new MusicData(properties);
+            };
+
+            MusicData.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.musicContentMediaId != null && Object.hasOwnProperty.call(m, "musicContentMediaId"))
+                    w.uint32(10).string(m.musicContentMediaId);
+                if (m.songId != null && Object.hasOwnProperty.call(m, "songId"))
+                    w.uint32(18).string(m.songId);
+                if (m.author != null && Object.hasOwnProperty.call(m, "author"))
+                    w.uint32(26).string(m.author);
+                if (m.title != null && Object.hasOwnProperty.call(m, "title"))
+                    w.uint32(34).string(m.title);
+                if (m.songUri != null && Object.hasOwnProperty.call(m, "songUri"))
+                    w.uint32(42).string(m.songUri);
+                if (m.artworkUri != null && Object.hasOwnProperty.call(m, "artworkUri"))
+                    w.uint32(50).string(m.artworkUri);
+                if (m.style != null && Object.hasOwnProperty.call(m, "style"))
+                    w.uint32(56).int32(m.style);
+                if (m.songStartTimeMs != null && Object.hasOwnProperty.call(m, "songStartTimeMs"))
+                    w.uint32(64).int32(m.songStartTimeMs);
+                if (m.clipDurationMs != null && Object.hasOwnProperty.call(m, "clipDurationMs"))
+                    w.uint32(72).int32(m.clipDurationMs);
+                if (m.isExplicit != null && Object.hasOwnProperty.call(m, "isExplicit"))
+                    w.uint32(80).bool(m.isExplicit);
+                if (m.countryBlocklist != null && Object.hasOwnProperty.call(m, "countryBlocklist"))
+                    w.uint32(90).bytes(m.countryBlocklist);
+                if (m.artistAttribution != null && Object.hasOwnProperty.call(m, "artistAttribution"))
+                    w.uint32(98).string(m.artistAttribution);
+                if (m.artworkDirectPath != null && Object.hasOwnProperty.call(m, "artworkDirectPath"))
+                    w.uint32(106).string(m.artworkDirectPath);
+                if (m.artworkSha256 != null && Object.hasOwnProperty.call(m, "artworkSha256"))
+                    w.uint32(114).bytes(m.artworkSha256);
+                if (m.artworkEncSha256 != null && Object.hasOwnProperty.call(m, "artworkEncSha256"))
+                    w.uint32(122).bytes(m.artworkEncSha256);
+                if (m.artworkMediaKey != null && Object.hasOwnProperty.call(m, "artworkMediaKey"))
+                    w.uint32(130).bytes(m.artworkMediaKey);
+                if (m.consumptionCheckedAtS != null && Object.hasOwnProperty.call(m, "consumptionCheckedAtS"))
+                    w.uint32(136).int64(m.consumptionCheckedAtS);
+                if (m.isAvailableForConsumption != null && Object.hasOwnProperty.call(m, "isAvailableForConsumption"))
+                    w.uint32(144).bool(m.isAvailableForConsumption);
+                if (m.lyrics != null && m.lyrics.length) {
+                    for (var i = 0; i < m.lyrics.length; ++i)
+                        $root.proto.MsgOpaqueData.MusicData.LyricsLine.encode(m.lyrics[i], w.uint32(154).fork(), q + 1).ldelim();
+                }
+                if (m.lyricsConfirmedAtS != null && Object.hasOwnProperty.call(m, "lyricsConfirmedAtS"))
+                    w.uint32(160).int64(m.lyricsConfirmedAtS);
+                return w;
+            };
+
+            MusicData.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.MsgOpaqueData.MusicData();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.musicContentMediaId = r.string();
+                            break;
+                        }
+                    case 2: {
+                            m.songId = r.string();
+                            break;
+                        }
+                    case 3: {
+                            m.author = r.string();
+                            break;
+                        }
+                    case 4: {
+                            m.title = r.string();
+                            break;
+                        }
+                    case 5: {
+                            m.songUri = r.string();
+                            break;
+                        }
+                    case 6: {
+                            m.artworkUri = r.string();
+                            break;
+                        }
+                    case 7: {
+                            m.style = r.int32();
+                            break;
+                        }
+                    case 8: {
+                            m.songStartTimeMs = r.int32();
+                            break;
+                        }
+                    case 9: {
+                            m.clipDurationMs = r.int32();
+                            break;
+                        }
+                    case 10: {
+                            m.isExplicit = r.bool();
+                            break;
+                        }
+                    case 11: {
+                            m.countryBlocklist = r.bytes();
+                            break;
+                        }
+                    case 12: {
+                            m.artistAttribution = r.string();
+                            break;
+                        }
+                    case 13: {
+                            m.artworkDirectPath = r.string();
+                            break;
+                        }
+                    case 14: {
+                            m.artworkSha256 = r.bytes();
+                            break;
+                        }
+                    case 15: {
+                            m.artworkEncSha256 = r.bytes();
+                            break;
+                        }
+                    case 16: {
+                            m.artworkMediaKey = r.bytes();
+                            break;
+                        }
+                    case 17: {
+                            m.consumptionCheckedAtS = r.int64();
+                            break;
+                        }
+                    case 18: {
+                            m.isAvailableForConsumption = r.bool();
+                            break;
+                        }
+                    case 19: {
+                            if (!(m.lyrics && m.lyrics.length))
+                                m.lyrics = [];
+                            m.lyrics.push($root.proto.MsgOpaqueData.MusicData.LyricsLine.decode(r, r.uint32(), undefined, n + 1));
+                            break;
+                        }
+                    case 20: {
+                            m.lyricsConfirmedAtS = r.int64();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            MusicData.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.MsgOpaqueData.MusicData)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.MsgOpaqueData.MusicData: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.MsgOpaqueData.MusicData();
+                if (d.musicContentMediaId != null) {
+                    m.musicContentMediaId = String(d.musicContentMediaId);
+                }
+                if (d.songId != null) {
+                    m.songId = String(d.songId);
+                }
+                if (d.author != null) {
+                    m.author = String(d.author);
+                }
+                if (d.title != null) {
+                    m.title = String(d.title);
+                }
+                if (d.songUri != null) {
+                    m.songUri = String(d.songUri);
+                }
+                if (d.artworkUri != null) {
+                    m.artworkUri = String(d.artworkUri);
+                }
+                if (d.style != null) {
+                    m.style = d.style | 0;
+                }
+                if (d.songStartTimeMs != null) {
+                    m.songStartTimeMs = d.songStartTimeMs | 0;
+                }
+                if (d.clipDurationMs != null) {
+                    m.clipDurationMs = d.clipDurationMs | 0;
+                }
+                if (d.isExplicit != null) {
+                    m.isExplicit = Boolean(d.isExplicit);
+                }
+                if (d.countryBlocklist != null) {
+                    if (typeof d.countryBlocklist === "string")
+                        $util.base64.decode(d.countryBlocklist, m.countryBlocklist = $util.newBuffer($util.base64.length(d.countryBlocklist)), 0);
+                    else if (d.countryBlocklist.length >= 0)
+                        m.countryBlocklist = d.countryBlocklist;
+                }
+                if (d.artistAttribution != null) {
+                    m.artistAttribution = String(d.artistAttribution);
+                }
+                if (d.artworkDirectPath != null) {
+                    m.artworkDirectPath = String(d.artworkDirectPath);
+                }
+                if (d.artworkSha256 != null) {
+                    if (typeof d.artworkSha256 === "string")
+                        $util.base64.decode(d.artworkSha256, m.artworkSha256 = $util.newBuffer($util.base64.length(d.artworkSha256)), 0);
+                    else if (d.artworkSha256.length >= 0)
+                        m.artworkSha256 = d.artworkSha256;
+                }
+                if (d.artworkEncSha256 != null) {
+                    if (typeof d.artworkEncSha256 === "string")
+                        $util.base64.decode(d.artworkEncSha256, m.artworkEncSha256 = $util.newBuffer($util.base64.length(d.artworkEncSha256)), 0);
+                    else if (d.artworkEncSha256.length >= 0)
+                        m.artworkEncSha256 = d.artworkEncSha256;
+                }
+                if (d.artworkMediaKey != null) {
+                    if (typeof d.artworkMediaKey === "string")
+                        $util.base64.decode(d.artworkMediaKey, m.artworkMediaKey = $util.newBuffer($util.base64.length(d.artworkMediaKey)), 0);
+                    else if (d.artworkMediaKey.length >= 0)
+                        m.artworkMediaKey = d.artworkMediaKey;
+                }
+                if (d.consumptionCheckedAtS != null) {
+                    if ($util.Long)
+                        m.consumptionCheckedAtS = $util.Long.fromValue(d.consumptionCheckedAtS, false);
+                    else if (typeof d.consumptionCheckedAtS === "string")
+                        m.consumptionCheckedAtS = parseInt(d.consumptionCheckedAtS, 10);
+                    else if (typeof d.consumptionCheckedAtS === "number")
+                        m.consumptionCheckedAtS = d.consumptionCheckedAtS;
+                    else if (typeof d.consumptionCheckedAtS === "object")
+                        m.consumptionCheckedAtS = new $util.LongBits(d.consumptionCheckedAtS.low >>> 0, d.consumptionCheckedAtS.high >>> 0).toNumber();
+                }
+                if (d.isAvailableForConsumption != null) {
+                    m.isAvailableForConsumption = Boolean(d.isAvailableForConsumption);
+                }
+                if (d.lyrics) {
+                    if (!Array.isArray(d.lyrics))
+                        throw TypeError(".proto.MsgOpaqueData.MusicData.lyrics: array expected");
+                    m.lyrics = [];
+                    for (var i = 0; i < d.lyrics.length; ++i) {
+                        if (!$util.isObject(d.lyrics[i]))
+                            throw TypeError(".proto.MsgOpaqueData.MusicData.lyrics: object expected");
+                        m.lyrics[i] = $root.proto.MsgOpaqueData.MusicData.LyricsLine.fromObject(d.lyrics[i], n + 1);
+                    }
+                }
+                if (d.lyricsConfirmedAtS != null) {
+                    if ($util.Long)
+                        m.lyricsConfirmedAtS = $util.Long.fromValue(d.lyricsConfirmedAtS, false);
+                    else if (typeof d.lyricsConfirmedAtS === "string")
+                        m.lyricsConfirmedAtS = parseInt(d.lyricsConfirmedAtS, 10);
+                    else if (typeof d.lyricsConfirmedAtS === "number")
+                        m.lyricsConfirmedAtS = d.lyricsConfirmedAtS;
+                    else if (typeof d.lyricsConfirmedAtS === "object")
+                        m.lyricsConfirmedAtS = new $util.LongBits(d.lyricsConfirmedAtS.low >>> 0, d.lyricsConfirmedAtS.high >>> 0).toNumber();
+                }
+                return m;
+            };
+
+            MusicData.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.lyrics = [];
+                }
+                if (m.musicContentMediaId != null && Object.hasOwnProperty.call(m, "musicContentMediaId")) {
+                    d.musicContentMediaId = m.musicContentMediaId;
+                    if (o.oneofs)
+                        d._musicContentMediaId = "musicContentMediaId";
+                }
+                if (m.songId != null && Object.hasOwnProperty.call(m, "songId")) {
+                    d.songId = m.songId;
+                    if (o.oneofs)
+                        d._songId = "songId";
+                }
+                if (m.author != null && Object.hasOwnProperty.call(m, "author")) {
+                    d.author = m.author;
+                    if (o.oneofs)
+                        d._author = "author";
+                }
+                if (m.title != null && Object.hasOwnProperty.call(m, "title")) {
+                    d.title = m.title;
+                    if (o.oneofs)
+                        d._title = "title";
+                }
+                if (m.songUri != null && Object.hasOwnProperty.call(m, "songUri")) {
+                    d.songUri = m.songUri;
+                    if (o.oneofs)
+                        d._songUri = "songUri";
+                }
+                if (m.artworkUri != null && Object.hasOwnProperty.call(m, "artworkUri")) {
+                    d.artworkUri = m.artworkUri;
+                    if (o.oneofs)
+                        d._artworkUri = "artworkUri";
+                }
+                if (m.style != null && Object.hasOwnProperty.call(m, "style")) {
+                    d.style = m.style;
+                    if (o.oneofs)
+                        d._style = "style";
+                }
+                if (m.songStartTimeMs != null && Object.hasOwnProperty.call(m, "songStartTimeMs")) {
+                    d.songStartTimeMs = m.songStartTimeMs;
+                    if (o.oneofs)
+                        d._songStartTimeMs = "songStartTimeMs";
+                }
+                if (m.clipDurationMs != null && Object.hasOwnProperty.call(m, "clipDurationMs")) {
+                    d.clipDurationMs = m.clipDurationMs;
+                    if (o.oneofs)
+                        d._clipDurationMs = "clipDurationMs";
+                }
+                if (m.isExplicit != null && Object.hasOwnProperty.call(m, "isExplicit")) {
+                    d.isExplicit = m.isExplicit;
+                    if (o.oneofs)
+                        d._isExplicit = "isExplicit";
+                }
+                if (m.countryBlocklist != null && Object.hasOwnProperty.call(m, "countryBlocklist")) {
+                    d.countryBlocklist = o.bytes === String ? $util.base64.encode(m.countryBlocklist, 0, m.countryBlocklist.length) : o.bytes === Array ? Array.prototype.slice.call(m.countryBlocklist) : m.countryBlocklist;
+                    if (o.oneofs)
+                        d._countryBlocklist = "countryBlocklist";
+                }
+                if (m.artistAttribution != null && Object.hasOwnProperty.call(m, "artistAttribution")) {
+                    d.artistAttribution = m.artistAttribution;
+                    if (o.oneofs)
+                        d._artistAttribution = "artistAttribution";
+                }
+                if (m.artworkDirectPath != null && Object.hasOwnProperty.call(m, "artworkDirectPath")) {
+                    d.artworkDirectPath = m.artworkDirectPath;
+                    if (o.oneofs)
+                        d._artworkDirectPath = "artworkDirectPath";
+                }
+                if (m.artworkSha256 != null && Object.hasOwnProperty.call(m, "artworkSha256")) {
+                    d.artworkSha256 = o.bytes === String ? $util.base64.encode(m.artworkSha256, 0, m.artworkSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.artworkSha256) : m.artworkSha256;
+                    if (o.oneofs)
+                        d._artworkSha256 = "artworkSha256";
+                }
+                if (m.artworkEncSha256 != null && Object.hasOwnProperty.call(m, "artworkEncSha256")) {
+                    d.artworkEncSha256 = o.bytes === String ? $util.base64.encode(m.artworkEncSha256, 0, m.artworkEncSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.artworkEncSha256) : m.artworkEncSha256;
+                    if (o.oneofs)
+                        d._artworkEncSha256 = "artworkEncSha256";
+                }
+                if (m.artworkMediaKey != null && Object.hasOwnProperty.call(m, "artworkMediaKey")) {
+                    d.artworkMediaKey = o.bytes === String ? $util.base64.encode(m.artworkMediaKey, 0, m.artworkMediaKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.artworkMediaKey) : m.artworkMediaKey;
+                    if (o.oneofs)
+                        d._artworkMediaKey = "artworkMediaKey";
+                }
+                if (m.consumptionCheckedAtS != null && Object.hasOwnProperty.call(m, "consumptionCheckedAtS")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.consumptionCheckedAtS = typeof m.consumptionCheckedAtS === "number" ? BigInt(m.consumptionCheckedAtS) : $util.Long.fromBits(m.consumptionCheckedAtS.low >>> 0, m.consumptionCheckedAtS.high >>> 0, false).toBigInt();
+                    else if (typeof m.consumptionCheckedAtS === "number")
+                        d.consumptionCheckedAtS = o.longs === String ? String(m.consumptionCheckedAtS) : m.consumptionCheckedAtS;
+                    else
+                        d.consumptionCheckedAtS = o.longs === String ? longToString(m.consumptionCheckedAtS) : o.longs === Number ? longToNumber(m.consumptionCheckedAtS) : m.consumptionCheckedAtS;
+                    if (o.oneofs)
+                        d._consumptionCheckedAtS = "consumptionCheckedAtS";
+                }
+                if (m.isAvailableForConsumption != null && Object.hasOwnProperty.call(m, "isAvailableForConsumption")) {
+                    d.isAvailableForConsumption = m.isAvailableForConsumption;
+                    if (o.oneofs)
+                        d._isAvailableForConsumption = "isAvailableForConsumption";
+                }
+                if (m.lyrics && m.lyrics.length) {
+                    d.lyrics = [];
+                    for (var j = 0; j < m.lyrics.length; ++j) {
+                        d.lyrics[j] = $root.proto.MsgOpaqueData.MusicData.LyricsLine.toObject(m.lyrics[j], o, q + 1);
+                    }
+                }
+                if (m.lyricsConfirmedAtS != null && Object.hasOwnProperty.call(m, "lyricsConfirmedAtS")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.lyricsConfirmedAtS = typeof m.lyricsConfirmedAtS === "number" ? BigInt(m.lyricsConfirmedAtS) : $util.Long.fromBits(m.lyricsConfirmedAtS.low >>> 0, m.lyricsConfirmedAtS.high >>> 0, false).toBigInt();
+                    else if (typeof m.lyricsConfirmedAtS === "number")
+                        d.lyricsConfirmedAtS = o.longs === String ? String(m.lyricsConfirmedAtS) : m.lyricsConfirmedAtS;
+                    else
+                        d.lyricsConfirmedAtS = o.longs === String ? longToString(m.lyricsConfirmedAtS) : o.longs === Number ? longToNumber(m.lyricsConfirmedAtS) : m.lyricsConfirmedAtS;
+                    if (o.oneofs)
+                        d._lyricsConfirmedAtS = "lyricsConfirmedAtS";
+                }
+                return d;
+            };
+
+            MusicData.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            MusicData.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.MsgOpaqueData.MusicData";
+            };
+
+            MusicData.LyricsLine = (function() {
+
+                function LyricsLine(p) {
+                    this.wordOffsets = [];
+                    if (p)
+                        for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                }
+
+                LyricsLine.prototype.startTimeMs = null;
+                LyricsLine.prototype.endTimeMs = null;
+                LyricsLine.prototype.text = null;
+                LyricsLine.prototype.wordOffsets = $util.emptyArray;
+
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(LyricsLine.prototype, "_startTimeMs", {
+                    get: $util.oneOfGetter($oneOfFields = ["startTimeMs"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(LyricsLine.prototype, "_endTimeMs", {
+                    get: $util.oneOfGetter($oneOfFields = ["endTimeMs"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(LyricsLine.prototype, "_text", {
+                    get: $util.oneOfGetter($oneOfFields = ["text"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                LyricsLine.create = function create(properties) {
+                    return new LyricsLine(properties);
+                };
+
+                LyricsLine.encode = function encode(m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (m.startTimeMs != null && Object.hasOwnProperty.call(m, "startTimeMs"))
+                        w.uint32(8).int32(m.startTimeMs);
+                    if (m.endTimeMs != null && Object.hasOwnProperty.call(m, "endTimeMs"))
+                        w.uint32(16).int32(m.endTimeMs);
+                    if (m.text != null && Object.hasOwnProperty.call(m, "text"))
+                        w.uint32(26).string(m.text);
+                    if (m.wordOffsets != null && m.wordOffsets.length) {
+                        for (var i = 0; i < m.wordOffsets.length; ++i)
+                            $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.encode(m.wordOffsets[i], w.uint32(34).fork(), q + 1).ldelim();
+                    }
+                    return w;
+                };
+
+                LyricsLine.decode = function decode(r, l, e, n) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var c, m;
+                    if (l === undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = new $root.proto.MsgOpaqueData.MusicData.LyricsLine();
+                    while (r.pos < c) {
+                        var t = r.uint32();
+                        if (t === e)
+                            break;
+                        switch (t >>> 3) {
+                        case 1: {
+                                m.startTimeMs = r.int32();
+                                break;
+                            }
+                        case 2: {
+                                m.endTimeMs = r.int32();
+                                break;
+                            }
+                        case 3: {
+                                m.text = r.string();
+                                break;
+                            }
+                        case 4: {
+                                if (!(m.wordOffsets && m.wordOffsets.length))
+                                    m.wordOffsets = [];
+                                m.wordOffsets.push($root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.decode(r, r.uint32(), undefined, n + 1));
+                                break;
+                            }
+                        default:
+                            r.skipType(t & 7, n);
+                            break;
+                        }
+                    }
+                    if (l !== undefined) {
+                        if (r.pos !== c)
+                            throw RangeError("index out of range");
+                        r.len = l;
+                    }
+                    return m;
+                };
+
+                LyricsLine.fromObject = function fromObject(d, n) {
+                    if (d instanceof $root.proto.MsgOpaqueData.MusicData.LyricsLine)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw TypeError(".proto.MsgOpaqueData.MusicData.LyricsLine: object expected");
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var m = new $root.proto.MsgOpaqueData.MusicData.LyricsLine();
+                    if (d.startTimeMs != null) {
+                        m.startTimeMs = d.startTimeMs | 0;
+                    }
+                    if (d.endTimeMs != null) {
+                        m.endTimeMs = d.endTimeMs | 0;
+                    }
+                    if (d.text != null) {
+                        m.text = String(d.text);
+                    }
+                    if (d.wordOffsets) {
+                        if (!Array.isArray(d.wordOffsets))
+                            throw TypeError(".proto.MsgOpaqueData.MusicData.LyricsLine.wordOffsets: array expected");
+                        m.wordOffsets = [];
+                        for (var i = 0; i < d.wordOffsets.length; ++i) {
+                            if (!$util.isObject(d.wordOffsets[i]))
+                                throw TypeError(".proto.MsgOpaqueData.MusicData.LyricsLine.wordOffsets: object expected");
+                            m.wordOffsets[i] = $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.fromObject(d.wordOffsets[i], n + 1);
+                        }
+                    }
+                    return m;
+                };
+
+                LyricsLine.toObject = function toObject(m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var d = {};
+                    if (o.arrays || o.defaults) {
+                        d.wordOffsets = [];
+                    }
+                    if (m.startTimeMs != null && Object.hasOwnProperty.call(m, "startTimeMs")) {
+                        d.startTimeMs = m.startTimeMs;
+                        if (o.oneofs)
+                            d._startTimeMs = "startTimeMs";
+                    }
+                    if (m.endTimeMs != null && Object.hasOwnProperty.call(m, "endTimeMs")) {
+                        d.endTimeMs = m.endTimeMs;
+                        if (o.oneofs)
+                            d._endTimeMs = "endTimeMs";
+                    }
+                    if (m.text != null && Object.hasOwnProperty.call(m, "text")) {
+                        d.text = m.text;
+                        if (o.oneofs)
+                            d._text = "text";
+                    }
+                    if (m.wordOffsets && m.wordOffsets.length) {
+                        d.wordOffsets = [];
+                        for (var j = 0; j < m.wordOffsets.length; ++j) {
+                            d.wordOffsets[j] = $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.toObject(m.wordOffsets[j], o, q + 1);
+                        }
+                    }
+                    return d;
+                };
+
+                LyricsLine.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                LyricsLine.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.MsgOpaqueData.MusicData.LyricsLine";
+                };
+
+                LyricsLine.WordOffset = (function() {
+
+                    function WordOffset(p) {
+                        if (p)
+                            for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                                if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                    this[ks[i]] = p[ks[i]];
+                    }
+
+                    WordOffset.prototype.startIndex = null;
+                    WordOffset.prototype.endIndex = null;
+                    WordOffset.prototype.startOffsetMs = null;
+                    WordOffset.prototype.endOffsetMs = null;
+
+                    let $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(WordOffset.prototype, "_startIndex", {
+                        get: $util.oneOfGetter($oneOfFields = ["startIndex"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(WordOffset.prototype, "_endIndex", {
+                        get: $util.oneOfGetter($oneOfFields = ["endIndex"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(WordOffset.prototype, "_startOffsetMs", {
+                        get: $util.oneOfGetter($oneOfFields = ["startOffsetMs"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(WordOffset.prototype, "_endOffsetMs", {
+                        get: $util.oneOfGetter($oneOfFields = ["endOffsetMs"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    WordOffset.create = function create(properties) {
+                        return new WordOffset(properties);
+                    };
+
+                    WordOffset.encode = function encode(m, w, q) {
+                        if (!w)
+                            w = $Writer.create();
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        if (m.startIndex != null && Object.hasOwnProperty.call(m, "startIndex"))
+                            w.uint32(8).int32(m.startIndex);
+                        if (m.endIndex != null && Object.hasOwnProperty.call(m, "endIndex"))
+                            w.uint32(16).int32(m.endIndex);
+                        if (m.startOffsetMs != null && Object.hasOwnProperty.call(m, "startOffsetMs"))
+                            w.uint32(24).int32(m.startOffsetMs);
+                        if (m.endOffsetMs != null && Object.hasOwnProperty.call(m, "endOffsetMs"))
+                            w.uint32(32).int32(m.endOffsetMs);
+                        return w;
+                    };
+
+                    WordOffset.decode = function decode(r, l, e, n) {
+                        if (!(r instanceof $Reader))
+                            r = $Reader.create(r);
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $Reader.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var c, m;
+                        if (l === undefined)
+                            c = r.len;
+                        else {
+                            c = r.pos + l;
+                            if (c > r.len)
+                                throw RangeError("index out of range");
+                            l = r.len;
+                            r.len = c;
+                        }
+                        m = new $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset();
+                        while (r.pos < c) {
+                            var t = r.uint32();
+                            if (t === e)
+                                break;
+                            switch (t >>> 3) {
+                            case 1: {
+                                    m.startIndex = r.int32();
+                                    break;
+                                }
+                            case 2: {
+                                    m.endIndex = r.int32();
+                                    break;
+                                }
+                            case 3: {
+                                    m.startOffsetMs = r.int32();
+                                    break;
+                                }
+                            case 4: {
+                                    m.endOffsetMs = r.int32();
+                                    break;
+                                }
+                            default:
+                                r.skipType(t & 7, n);
+                                break;
+                            }
+                        }
+                        if (l !== undefined) {
+                            if (r.pos !== c)
+                                throw RangeError("index out of range");
+                            r.len = l;
+                        }
+                        return m;
+                    };
+
+                    WordOffset.fromObject = function fromObject(d, n) {
+                        if (d instanceof $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset)
+                            return d;
+                        if (!$util.isObject(d))
+                            throw TypeError(".proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset: object expected");
+                        if (n === undefined)
+                            n = 0;
+                        if (n > $util.recursionLimit)
+                            throw Error("maximum nesting depth exceeded");
+                        var m = new $root.proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset();
+                        if (d.startIndex != null) {
+                            m.startIndex = d.startIndex | 0;
+                        }
+                        if (d.endIndex != null) {
+                            m.endIndex = d.endIndex | 0;
+                        }
+                        if (d.startOffsetMs != null) {
+                            m.startOffsetMs = d.startOffsetMs | 0;
+                        }
+                        if (d.endOffsetMs != null) {
+                            m.endOffsetMs = d.endOffsetMs | 0;
+                        }
+                        return m;
+                    };
+
+                    WordOffset.toObject = function toObject(m, o, q) {
+                        if (!o)
+                            o = {};
+                        if (q === undefined)
+                            q = 0;
+                        if (q > $util.recursionLimit)
+                            throw Error("max depth exceeded");
+                        var d = {};
+                        if (m.startIndex != null && Object.hasOwnProperty.call(m, "startIndex")) {
+                            d.startIndex = m.startIndex;
+                            if (o.oneofs)
+                                d._startIndex = "startIndex";
+                        }
+                        if (m.endIndex != null && Object.hasOwnProperty.call(m, "endIndex")) {
+                            d.endIndex = m.endIndex;
+                            if (o.oneofs)
+                                d._endIndex = "endIndex";
+                        }
+                        if (m.startOffsetMs != null && Object.hasOwnProperty.call(m, "startOffsetMs")) {
+                            d.startOffsetMs = m.startOffsetMs;
+                            if (o.oneofs)
+                                d._startOffsetMs = "startOffsetMs";
+                        }
+                        if (m.endOffsetMs != null && Object.hasOwnProperty.call(m, "endOffsetMs")) {
+                            d.endOffsetMs = m.endOffsetMs;
+                            if (o.oneofs)
+                                d._endOffsetMs = "endOffsetMs";
+                        }
+                        return d;
+                    };
+
+                    WordOffset.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    WordOffset.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                        if (typeUrlPrefix === undefined) {
+                            typeUrlPrefix = "type.googleapis.com";
+                        }
+                        return typeUrlPrefix + "/proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset";
+                    };
+
+                    return WordOffset;
+                })();
+
+                return LyricsLine;
+            })();
+
+            return MusicData;
+        })();
+
+        MsgOpaqueData.OpeningEncryptionNoticeOrigin = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "WEB"] = 1;
+            values[valuesById[2] = "OMITTED_HISTORY"] = 2;
+            return values;
+        })();
+
         MsgOpaqueData.PollContentType = (function() {
             const valuesById = {}, values = Object.create(valuesById);
             values[valuesById[0] = "UNKNOWN"] = 0;
@@ -96529,6 +105957,10 @@ export const proto = $root.proto = (() => {
 
             PollOption.prototype.name = null;
             PollOption.prototype.hash = null;
+            PollOption.prototype.addOptionMsgKey = null;
+            PollOption.prototype.localId = null;
+            PollOption.prototype.addOptionMsgT = null;
+            PollOption.prototype.authoredIndex = null;
 
             let $oneOfFields;
 
@@ -96541,6 +105973,30 @@ export const proto = $root.proto = (() => {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(PollOption.prototype, "_hash", {
                 get: $util.oneOfGetter($oneOfFields = ["hash"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOption.prototype, "_addOptionMsgKey", {
+                get: $util.oneOfGetter($oneOfFields = ["addOptionMsgKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOption.prototype, "_localId", {
+                get: $util.oneOfGetter($oneOfFields = ["localId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOption.prototype, "_addOptionMsgT", {
+                get: $util.oneOfGetter($oneOfFields = ["addOptionMsgT"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOption.prototype, "_authoredIndex", {
+                get: $util.oneOfGetter($oneOfFields = ["authoredIndex"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -96559,6 +106015,14 @@ export const proto = $root.proto = (() => {
                     w.uint32(10).string(m.name);
                 if (m.hash != null && Object.hasOwnProperty.call(m, "hash"))
                     w.uint32(18).string(m.hash);
+                if (m.addOptionMsgKey != null && Object.hasOwnProperty.call(m, "addOptionMsgKey"))
+                    w.uint32(26).string(m.addOptionMsgKey);
+                if (m.localId != null && Object.hasOwnProperty.call(m, "localId"))
+                    w.uint32(32).uint32(m.localId);
+                if (m.addOptionMsgT != null && Object.hasOwnProperty.call(m, "addOptionMsgT"))
+                    w.uint32(40).uint32(m.addOptionMsgT);
+                if (m.authoredIndex != null && Object.hasOwnProperty.call(m, "authoredIndex"))
+                    w.uint32(48).uint32(m.authoredIndex);
                 return w;
             };
 
@@ -96593,6 +106057,22 @@ export const proto = $root.proto = (() => {
                             m.hash = r.string();
                             break;
                         }
+                    case 3: {
+                            m.addOptionMsgKey = r.string();
+                            break;
+                        }
+                    case 4: {
+                            m.localId = r.uint32();
+                            break;
+                        }
+                    case 5: {
+                            m.addOptionMsgT = r.uint32();
+                            break;
+                        }
+                    case 6: {
+                            m.authoredIndex = r.uint32();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -96622,6 +106102,18 @@ export const proto = $root.proto = (() => {
                 if (d.hash != null) {
                     m.hash = String(d.hash);
                 }
+                if (d.addOptionMsgKey != null) {
+                    m.addOptionMsgKey = String(d.addOptionMsgKey);
+                }
+                if (d.localId != null) {
+                    m.localId = d.localId >>> 0;
+                }
+                if (d.addOptionMsgT != null) {
+                    m.addOptionMsgT = d.addOptionMsgT >>> 0;
+                }
+                if (d.authoredIndex != null) {
+                    m.authoredIndex = d.authoredIndex >>> 0;
+                }
                 return m;
             };
 
@@ -96642,6 +106134,26 @@ export const proto = $root.proto = (() => {
                     d.hash = m.hash;
                     if (o.oneofs)
                         d._hash = "hash";
+                }
+                if (m.addOptionMsgKey != null && Object.hasOwnProperty.call(m, "addOptionMsgKey")) {
+                    d.addOptionMsgKey = m.addOptionMsgKey;
+                    if (o.oneofs)
+                        d._addOptionMsgKey = "addOptionMsgKey";
+                }
+                if (m.localId != null && Object.hasOwnProperty.call(m, "localId")) {
+                    d.localId = m.localId;
+                    if (o.oneofs)
+                        d._localId = "localId";
+                }
+                if (m.addOptionMsgT != null && Object.hasOwnProperty.call(m, "addOptionMsgT")) {
+                    d.addOptionMsgT = m.addOptionMsgT;
+                    if (o.oneofs)
+                        d._addOptionMsgT = "addOptionMsgT";
+                }
+                if (m.authoredIndex != null && Object.hasOwnProperty.call(m, "authoredIndex")) {
+                    d.authoredIndex = m.authoredIndex;
+                    if (o.oneofs)
+                        d._authoredIndex = "authoredIndex";
                 }
                 return d;
             };
@@ -96940,6 +106452,151 @@ export const proto = $root.proto = (() => {
             return PollVotesSnapshot;
         })();
 
+        MsgOpaqueData.ReportingTokenContentInfo = (function() {
+
+            function ReportingTokenContentInfo(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            ReportingTokenContentInfo.prototype.content = null;
+            ReportingTokenContentInfo.prototype.version = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_content", {
+                get: $util.oneOfGetter($oneOfFields = ["content"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            ReportingTokenContentInfo.create = function create(properties) {
+                return new ReportingTokenContentInfo(properties);
+            };
+
+            ReportingTokenContentInfo.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.content != null && Object.hasOwnProperty.call(m, "content"))
+                    w.uint32(10).bytes(m.content);
+                if (m.version != null && Object.hasOwnProperty.call(m, "version"))
+                    w.uint32(16).uint32(m.version);
+                return w;
+            };
+
+            ReportingTokenContentInfo.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.MsgOpaqueData.ReportingTokenContentInfo();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.content = r.bytes();
+                            break;
+                        }
+                    case 2: {
+                            m.version = r.uint32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            ReportingTokenContentInfo.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.MsgOpaqueData.ReportingTokenContentInfo)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.MsgOpaqueData.ReportingTokenContentInfo: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.MsgOpaqueData.ReportingTokenContentInfo();
+                if (d.content != null) {
+                    if (typeof d.content === "string")
+                        $util.base64.decode(d.content, m.content = $util.newBuffer($util.base64.length(d.content)), 0);
+                    else if (d.content.length >= 0)
+                        m.content = d.content;
+                }
+                if (d.version != null) {
+                    m.version = d.version >>> 0;
+                }
+                return m;
+            };
+
+            ReportingTokenContentInfo.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.content != null && Object.hasOwnProperty.call(m, "content")) {
+                    d.content = o.bytes === String ? $util.base64.encode(m.content, 0, m.content.length) : o.bytes === Array ? Array.prototype.slice.call(m.content) : m.content;
+                    if (o.oneofs)
+                        d._content = "content";
+                }
+                if (m.version != null && Object.hasOwnProperty.call(m, "version")) {
+                    d.version = m.version;
+                    if (o.oneofs)
+                        d._version = "version";
+                }
+                return d;
+            };
+
+            ReportingTokenContentInfo.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            ReportingTokenContentInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.MsgOpaqueData.ReportingTokenContentInfo";
+            };
+
+            return ReportingTokenContentInfo;
+        })();
+
         return MsgOpaqueData;
     })();
 
@@ -97181,6 +106838,13 @@ export const proto = $root.proto = (() => {
         values[valuesById[94] = "SHARED_DEVICE_ALLOWLIST_ACTION"] = 94;
         values[valuesById[95] = "CONTACT_MANAGER_METADATA_ACTION"] = 95;
         values[valuesById[96] = "BUSINESS_FOLDER_ACTIVATION_ACTION"] = 96;
+        values[valuesById[97] = "GROUP_HISTORY_TOGGLE_ACTION"] = 97;
+        values[valuesById[98] = "BB_PRO_PENDING_CUSTOMER_BASE_ACTION"] = 98;
+        values[valuesById[99] = "COMMUNITY_NESTING_STATE_ACTION"] = 99;
+        values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
+        values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
+        values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
+        values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -98125,6 +107789,254 @@ export const proto = $root.proto = (() => {
         };
 
         return NotificationSettings;
+    })();
+
+    proto.OmittedConversationMetadata = (function() {
+
+        function OmittedConversationMetadata(p) {
+            this.conversations = [];
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        OmittedConversationMetadata.prototype.snapshotId = null;
+        OmittedConversationMetadata.prototype.snapshotTimestampMs = null;
+        OmittedConversationMetadata.prototype.batchIndex = null;
+        OmittedConversationMetadata.prototype.batchCount = null;
+        OmittedConversationMetadata.prototype.complete = null;
+        OmittedConversationMetadata.prototype.conversations = $util.emptyArray;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(OmittedConversationMetadata.prototype, "_snapshotId", {
+            get: $util.oneOfGetter($oneOfFields = ["snapshotId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(OmittedConversationMetadata.prototype, "_snapshotTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["snapshotTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(OmittedConversationMetadata.prototype, "_batchIndex", {
+            get: $util.oneOfGetter($oneOfFields = ["batchIndex"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(OmittedConversationMetadata.prototype, "_batchCount", {
+            get: $util.oneOfGetter($oneOfFields = ["batchCount"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(OmittedConversationMetadata.prototype, "_complete", {
+            get: $util.oneOfGetter($oneOfFields = ["complete"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        OmittedConversationMetadata.create = function create(properties) {
+            return new OmittedConversationMetadata(properties);
+        };
+
+        OmittedConversationMetadata.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.snapshotId != null && Object.hasOwnProperty.call(m, "snapshotId"))
+                w.uint32(10).string(m.snapshotId);
+            if (m.snapshotTimestampMs != null && Object.hasOwnProperty.call(m, "snapshotTimestampMs"))
+                w.uint32(16).uint64(m.snapshotTimestampMs);
+            if (m.batchIndex != null && Object.hasOwnProperty.call(m, "batchIndex"))
+                w.uint32(24).uint32(m.batchIndex);
+            if (m.batchCount != null && Object.hasOwnProperty.call(m, "batchCount"))
+                w.uint32(32).uint32(m.batchCount);
+            if (m.complete != null && Object.hasOwnProperty.call(m, "complete"))
+                w.uint32(40).bool(m.complete);
+            if (m.conversations != null && m.conversations.length) {
+                for (var i = 0; i < m.conversations.length; ++i)
+                    $root.proto.Conversation.encode(m.conversations[i], w.uint32(50).fork(), q + 1).ldelim();
+            }
+            return w;
+        };
+
+        OmittedConversationMetadata.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.OmittedConversationMetadata();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.snapshotId = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.snapshotTimestampMs = r.uint64();
+                        break;
+                    }
+                case 3: {
+                        m.batchIndex = r.uint32();
+                        break;
+                    }
+                case 4: {
+                        m.batchCount = r.uint32();
+                        break;
+                    }
+                case 5: {
+                        m.complete = r.bool();
+                        break;
+                    }
+                case 6: {
+                        if (!(m.conversations && m.conversations.length))
+                            m.conversations = [];
+                        m.conversations.push($root.proto.Conversation.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        OmittedConversationMetadata.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.OmittedConversationMetadata)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.OmittedConversationMetadata: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.OmittedConversationMetadata();
+            if (d.snapshotId != null) {
+                m.snapshotId = String(d.snapshotId);
+            }
+            if (d.snapshotTimestampMs != null) {
+                if ($util.Long)
+                    m.snapshotTimestampMs = $util.Long.fromValue(d.snapshotTimestampMs, true);
+                else if (typeof d.snapshotTimestampMs === "string")
+                    m.snapshotTimestampMs = parseInt(d.snapshotTimestampMs, 10);
+                else if (typeof d.snapshotTimestampMs === "number")
+                    m.snapshotTimestampMs = d.snapshotTimestampMs;
+                else if (typeof d.snapshotTimestampMs === "object")
+                    m.snapshotTimestampMs = new $util.LongBits(d.snapshotTimestampMs.low >>> 0, d.snapshotTimestampMs.high >>> 0).toNumber(true);
+            }
+            if (d.batchIndex != null) {
+                m.batchIndex = d.batchIndex >>> 0;
+            }
+            if (d.batchCount != null) {
+                m.batchCount = d.batchCount >>> 0;
+            }
+            if (d.complete != null) {
+                m.complete = Boolean(d.complete);
+            }
+            if (d.conversations) {
+                if (!Array.isArray(d.conversations))
+                    throw TypeError(".proto.OmittedConversationMetadata.conversations: array expected");
+                m.conversations = [];
+                for (var i = 0; i < d.conversations.length; ++i) {
+                    if (!$util.isObject(d.conversations[i]))
+                        throw TypeError(".proto.OmittedConversationMetadata.conversations: object expected");
+                    m.conversations[i] = $root.proto.Conversation.fromObject(d.conversations[i], n + 1);
+                }
+            }
+            return m;
+        };
+
+        OmittedConversationMetadata.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (o.arrays || o.defaults) {
+                d.conversations = [];
+            }
+            if (m.snapshotId != null && Object.hasOwnProperty.call(m, "snapshotId")) {
+                d.snapshotId = m.snapshotId;
+                if (o.oneofs)
+                    d._snapshotId = "snapshotId";
+            }
+            if (m.snapshotTimestampMs != null && Object.hasOwnProperty.call(m, "snapshotTimestampMs")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.snapshotTimestampMs = typeof m.snapshotTimestampMs === "number" ? BigInt(m.snapshotTimestampMs) : $util.Long.fromBits(m.snapshotTimestampMs.low >>> 0, m.snapshotTimestampMs.high >>> 0, true).toBigInt();
+                else if (typeof m.snapshotTimestampMs === "number")
+                    d.snapshotTimestampMs = o.longs === String ? String(m.snapshotTimestampMs) : m.snapshotTimestampMs;
+                else
+                    d.snapshotTimestampMs = o.longs === String ? longToString(m.snapshotTimestampMs, true) : o.longs === Number ? longToNumber(m.snapshotTimestampMs, true) : m.snapshotTimestampMs;
+                if (o.oneofs)
+                    d._snapshotTimestampMs = "snapshotTimestampMs";
+            }
+            if (m.batchIndex != null && Object.hasOwnProperty.call(m, "batchIndex")) {
+                d.batchIndex = m.batchIndex;
+                if (o.oneofs)
+                    d._batchIndex = "batchIndex";
+            }
+            if (m.batchCount != null && Object.hasOwnProperty.call(m, "batchCount")) {
+                d.batchCount = m.batchCount;
+                if (o.oneofs)
+                    d._batchCount = "batchCount";
+            }
+            if (m.complete != null && Object.hasOwnProperty.call(m, "complete")) {
+                d.complete = m.complete;
+                if (o.oneofs)
+                    d._complete = "complete";
+            }
+            if (m.conversations && m.conversations.length) {
+                d.conversations = [];
+                for (var j = 0; j < m.conversations.length; ++j) {
+                    d.conversations[j] = $root.proto.Conversation.toObject(m.conversations[j], o, q + 1);
+                }
+            }
+            return d;
+        };
+
+        OmittedConversationMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        OmittedConversationMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.OmittedConversationMetadata";
+        };
+
+        return OmittedConversationMetadata;
     })();
 
     proto.PairingRequest = (function() {
@@ -99635,6 +109547,253 @@ export const proto = $root.proto = (() => {
         return PaymentBackground;
     })();
 
+    proto.PaymentGift = (function() {
+
+        function PaymentGift(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        PaymentGift.prototype.version = null;
+        PaymentGift.prototype.look = null;
+        PaymentGift.prototype.design = null;
+        PaymentGift.prototype.seed = null;
+        PaymentGift.prototype.occasion = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_version", {
+            get: $util.oneOfGetter($oneOfFields = ["version"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_look", {
+            get: $util.oneOfGetter($oneOfFields = ["look"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_design", {
+            get: $util.oneOfGetter($oneOfFields = ["design"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_seed", {
+            get: $util.oneOfGetter($oneOfFields = ["seed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PaymentGift.prototype, "_occasion", {
+            get: $util.oneOfGetter($oneOfFields = ["occasion"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        PaymentGift.create = function create(properties) {
+            return new PaymentGift(properties);
+        };
+
+        PaymentGift.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.version != null && Object.hasOwnProperty.call(m, "version"))
+                w.uint32(8).uint32(m.version);
+            if (m.look != null && Object.hasOwnProperty.call(m, "look"))
+                w.uint32(18).string(m.look);
+            if (m.design != null && Object.hasOwnProperty.call(m, "design"))
+                w.uint32(24).uint32(m.design);
+            if (m.seed != null && Object.hasOwnProperty.call(m, "seed"))
+                w.uint32(32).int64(m.seed);
+            if (m.occasion != null && Object.hasOwnProperty.call(m, "occasion"))
+                w.uint32(40).int32(m.occasion);
+            return w;
+        };
+
+        PaymentGift.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.PaymentGift();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.version = r.uint32();
+                        break;
+                    }
+                case 2: {
+                        m.look = r.string();
+                        break;
+                    }
+                case 3: {
+                        m.design = r.uint32();
+                        break;
+                    }
+                case 4: {
+                        m.seed = r.int64();
+                        break;
+                    }
+                case 5: {
+                        m.occasion = r.int32();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        PaymentGift.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.PaymentGift)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.PaymentGift: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.PaymentGift();
+            if (d.version != null) {
+                m.version = d.version >>> 0;
+            }
+            if (d.look != null) {
+                m.look = String(d.look);
+            }
+            if (d.design != null) {
+                m.design = d.design >>> 0;
+            }
+            if (d.seed != null) {
+                if ($util.Long)
+                    m.seed = $util.Long.fromValue(d.seed, false);
+                else if (typeof d.seed === "string")
+                    m.seed = parseInt(d.seed, 10);
+                else if (typeof d.seed === "number")
+                    m.seed = d.seed;
+                else if (typeof d.seed === "object")
+                    m.seed = new $util.LongBits(d.seed.low >>> 0, d.seed.high >>> 0).toNumber();
+            }
+            switch (d.occasion) {
+            default:
+                if (typeof d.occasion === "number") {
+                    m.occasion = d.occasion;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                m.occasion = 0;
+                break;
+            case "BIRTHDAY":
+            case 1:
+                m.occasion = 1;
+                break;
+            case "NEW_YEAR":
+            case 2:
+                m.occasion = 2;
+                break;
+            case "CHRISTMAS":
+            case 3:
+                m.occasion = 3;
+                break;
+            }
+            return m;
+        };
+
+        PaymentGift.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.version != null && Object.hasOwnProperty.call(m, "version")) {
+                d.version = m.version;
+                if (o.oneofs)
+                    d._version = "version";
+            }
+            if (m.look != null && Object.hasOwnProperty.call(m, "look")) {
+                d.look = m.look;
+                if (o.oneofs)
+                    d._look = "look";
+            }
+            if (m.design != null && Object.hasOwnProperty.call(m, "design")) {
+                d.design = m.design;
+                if (o.oneofs)
+                    d._design = "design";
+            }
+            if (m.seed != null && Object.hasOwnProperty.call(m, "seed")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.seed = typeof m.seed === "number" ? BigInt(m.seed) : $util.Long.fromBits(m.seed.low >>> 0, m.seed.high >>> 0, false).toBigInt();
+                else if (typeof m.seed === "number")
+                    d.seed = o.longs === String ? String(m.seed) : m.seed;
+                else
+                    d.seed = o.longs === String ? longToString(m.seed) : o.longs === Number ? longToNumber(m.seed) : m.seed;
+                if (o.oneofs)
+                    d._seed = "seed";
+            }
+            if (m.occasion != null && Object.hasOwnProperty.call(m, "occasion")) {
+                d.occasion = o.enums === String ? $root.proto.PaymentGift.Occasion[m.occasion] === undefined ? m.occasion : $root.proto.PaymentGift.Occasion[m.occasion] : m.occasion;
+                if (o.oneofs)
+                    d._occasion = "occasion";
+            }
+            return d;
+        };
+
+        PaymentGift.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        PaymentGift.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PaymentGift";
+        };
+
+        PaymentGift.Occasion = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "BIRTHDAY"] = 1;
+            values[valuesById[2] = "NEW_YEAR"] = 2;
+            values[valuesById[3] = "CHRISTMAS"] = 3;
+            return values;
+        })();
+
+        return PaymentGift;
+    })();
+
     proto.PaymentInfo = (function() {
 
         function PaymentInfo(p) {
@@ -101067,6 +111226,8 @@ export const proto = $root.proto = (() => {
 
         function PollAdditionalMetadata(p) {
             this.pollNameHashHistory = [];
+            this.originalOptions = [];
+            this.pollOptionReplayEntries = [];
             if (p)
                 for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
                     if (p[ks[i]] != null && ks[i] !== "__proto__")
@@ -101075,12 +111236,21 @@ export const proto = $root.proto = (() => {
 
         PollAdditionalMetadata.prototype.pollInvalidated = null;
         PollAdditionalMetadata.prototype.pollNameHashHistory = $util.emptyArray;
+        PollAdditionalMetadata.prototype.originalOptions = $util.emptyArray;
+        PollAdditionalMetadata.prototype.pollOptionReplayEntries = $util.emptyArray;
+        PollAdditionalMetadata.prototype.pollOptionReplayBase = null;
 
         let $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(PollAdditionalMetadata.prototype, "_pollInvalidated", {
             get: $util.oneOfGetter($oneOfFields = ["pollInvalidated"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PollAdditionalMetadata.prototype, "_pollOptionReplayBase", {
+            get: $util.oneOfGetter($oneOfFields = ["pollOptionReplayBase"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -101101,6 +111271,16 @@ export const proto = $root.proto = (() => {
                 for (var i = 0; i < m.pollNameHashHistory.length; ++i)
                     $root.proto.PollAdditionalMetadata.PollNameHashHistoryEntry.encode(m.pollNameHashHistory[i], w.uint32(18).fork(), q + 1).ldelim();
             }
+            if (m.originalOptions != null && m.originalOptions.length) {
+                for (var i = 0; i < m.originalOptions.length; ++i)
+                    $root.proto.Message.PollCreationMessage.Option.encode(m.originalOptions[i], w.uint32(26).fork(), q + 1).ldelim();
+            }
+            if (m.pollOptionReplayEntries != null && m.pollOptionReplayEntries.length) {
+                for (var i = 0; i < m.pollOptionReplayEntries.length; ++i)
+                    $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.encode(m.pollOptionReplayEntries[i], w.uint32(34).fork(), q + 1).ldelim();
+            }
+            if (m.pollOptionReplayBase != null && Object.hasOwnProperty.call(m, "pollOptionReplayBase"))
+                $root.proto.PollAdditionalMetadata.PollOptionReplayBase.encode(m.pollOptionReplayBase, w.uint32(42).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -101135,6 +111315,22 @@ export const proto = $root.proto = (() => {
                         if (!(m.pollNameHashHistory && m.pollNameHashHistory.length))
                             m.pollNameHashHistory = [];
                         m.pollNameHashHistory.push($root.proto.PollAdditionalMetadata.PollNameHashHistoryEntry.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                case 3: {
+                        if (!(m.originalOptions && m.originalOptions.length))
+                            m.originalOptions = [];
+                        m.originalOptions.push($root.proto.Message.PollCreationMessage.Option.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                case 4: {
+                        if (!(m.pollOptionReplayEntries && m.pollOptionReplayEntries.length))
+                            m.pollOptionReplayEntries = [];
+                        m.pollOptionReplayEntries.push($root.proto.PollAdditionalMetadata.PollOptionReplayEntry.decode(r, r.uint32(), undefined, n + 1));
+                        break;
+                    }
+                case 5: {
+                        m.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -101173,6 +111369,31 @@ export const proto = $root.proto = (() => {
                     m.pollNameHashHistory[i] = $root.proto.PollAdditionalMetadata.PollNameHashHistoryEntry.fromObject(d.pollNameHashHistory[i], n + 1);
                 }
             }
+            if (d.originalOptions) {
+                if (!Array.isArray(d.originalOptions))
+                    throw TypeError(".proto.PollAdditionalMetadata.originalOptions: array expected");
+                m.originalOptions = [];
+                for (var i = 0; i < d.originalOptions.length; ++i) {
+                    if (!$util.isObject(d.originalOptions[i]))
+                        throw TypeError(".proto.PollAdditionalMetadata.originalOptions: object expected");
+                    m.originalOptions[i] = $root.proto.Message.PollCreationMessage.Option.fromObject(d.originalOptions[i], n + 1);
+                }
+            }
+            if (d.pollOptionReplayEntries) {
+                if (!Array.isArray(d.pollOptionReplayEntries))
+                    throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayEntries: array expected");
+                m.pollOptionReplayEntries = [];
+                for (var i = 0; i < d.pollOptionReplayEntries.length; ++i) {
+                    if (!$util.isObject(d.pollOptionReplayEntries[i]))
+                        throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayEntries: object expected");
+                    m.pollOptionReplayEntries[i] = $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.fromObject(d.pollOptionReplayEntries[i], n + 1);
+                }
+            }
+            if (d.pollOptionReplayBase != null) {
+                if (!$util.isObject(d.pollOptionReplayBase))
+                    throw TypeError(".proto.PollAdditionalMetadata.pollOptionReplayBase: object expected");
+                m.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.fromObject(d.pollOptionReplayBase, n + 1);
+            }
             return m;
         };
 
@@ -101186,6 +111407,8 @@ export const proto = $root.proto = (() => {
             var d = {};
             if (o.arrays || o.defaults) {
                 d.pollNameHashHistory = [];
+                d.originalOptions = [];
+                d.pollOptionReplayEntries = [];
             }
             if (m.pollInvalidated != null && Object.hasOwnProperty.call(m, "pollInvalidated")) {
                 d.pollInvalidated = m.pollInvalidated;
@@ -101197,6 +111420,23 @@ export const proto = $root.proto = (() => {
                 for (var j = 0; j < m.pollNameHashHistory.length; ++j) {
                     d.pollNameHashHistory[j] = $root.proto.PollAdditionalMetadata.PollNameHashHistoryEntry.toObject(m.pollNameHashHistory[j], o, q + 1);
                 }
+            }
+            if (m.originalOptions && m.originalOptions.length) {
+                d.originalOptions = [];
+                for (var j = 0; j < m.originalOptions.length; ++j) {
+                    d.originalOptions[j] = $root.proto.Message.PollCreationMessage.Option.toObject(m.originalOptions[j], o, q + 1);
+                }
+            }
+            if (m.pollOptionReplayEntries && m.pollOptionReplayEntries.length) {
+                d.pollOptionReplayEntries = [];
+                for (var j = 0; j < m.pollOptionReplayEntries.length; ++j) {
+                    d.pollOptionReplayEntries[j] = $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.toObject(m.pollOptionReplayEntries[j], o, q + 1);
+                }
+            }
+            if (m.pollOptionReplayBase != null && Object.hasOwnProperty.call(m, "pollOptionReplayBase")) {
+                d.pollOptionReplayBase = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.toObject(m.pollOptionReplayBase, o, q + 1);
+                if (o.oneofs)
+                    d._pollOptionReplayBase = "pollOptionReplayBase";
             }
             return d;
         };
@@ -101355,6 +111595,678 @@ export const proto = $root.proto = (() => {
             };
 
             return PollNameHashHistoryEntry;
+        })();
+
+        PollAdditionalMetadata.PollOptionReplayBase = (function() {
+
+            function PollOptionReplayBase(p) {
+                this.options = [];
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            PollOptionReplayBase.prototype.boundaryTimestampMs = null;
+            PollOptionReplayBase.prototype.editTimestampMs = null;
+            PollOptionReplayBase.prototype.options = $util.emptyArray;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayBase.prototype, "_boundaryTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["boundaryTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayBase.prototype, "_editTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            PollOptionReplayBase.create = function create(properties) {
+                return new PollOptionReplayBase(properties);
+            };
+
+            PollOptionReplayBase.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.boundaryTimestampMs != null && Object.hasOwnProperty.call(m, "boundaryTimestampMs"))
+                    w.uint32(8).int64(m.boundaryTimestampMs);
+                if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs"))
+                    w.uint32(16).int64(m.editTimestampMs);
+                if (m.options != null && m.options.length) {
+                    for (var i = 0; i < m.options.length; ++i)
+                        $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.encode(m.options[i], w.uint32(26).fork(), q + 1).ldelim();
+                }
+                return w;
+            };
+
+            PollOptionReplayBase.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.boundaryTimestampMs = r.int64();
+                            break;
+                        }
+                    case 2: {
+                            m.editTimestampMs = r.int64();
+                            break;
+                        }
+                    case 3: {
+                            if (!(m.options && m.options.length))
+                                m.options = [];
+                            m.options.push($root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.decode(r, r.uint32(), undefined, n + 1));
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            PollOptionReplayBase.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayBase)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase();
+                if (d.boundaryTimestampMs != null) {
+                    if ($util.Long)
+                        m.boundaryTimestampMs = $util.Long.fromValue(d.boundaryTimestampMs, false);
+                    else if (typeof d.boundaryTimestampMs === "string")
+                        m.boundaryTimestampMs = parseInt(d.boundaryTimestampMs, 10);
+                    else if (typeof d.boundaryTimestampMs === "number")
+                        m.boundaryTimestampMs = d.boundaryTimestampMs;
+                    else if (typeof d.boundaryTimestampMs === "object")
+                        m.boundaryTimestampMs = new $util.LongBits(d.boundaryTimestampMs.low >>> 0, d.boundaryTimestampMs.high >>> 0).toNumber();
+                }
+                if (d.editTimestampMs != null) {
+                    if ($util.Long)
+                        m.editTimestampMs = $util.Long.fromValue(d.editTimestampMs, false);
+                    else if (typeof d.editTimestampMs === "string")
+                        m.editTimestampMs = parseInt(d.editTimestampMs, 10);
+                    else if (typeof d.editTimestampMs === "number")
+                        m.editTimestampMs = d.editTimestampMs;
+                    else if (typeof d.editTimestampMs === "object")
+                        m.editTimestampMs = new $util.LongBits(d.editTimestampMs.low >>> 0, d.editTimestampMs.high >>> 0).toNumber();
+                }
+                if (d.options) {
+                    if (!Array.isArray(d.options))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.options: array expected");
+                    m.options = [];
+                    for (var i = 0; i < d.options.length; ++i) {
+                        if (!$util.isObject(d.options[i]))
+                            throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.options: object expected");
+                        m.options[i] = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.fromObject(d.options[i], n + 1);
+                    }
+                }
+                return m;
+            };
+
+            PollOptionReplayBase.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.options = [];
+                }
+                if (m.boundaryTimestampMs != null && Object.hasOwnProperty.call(m, "boundaryTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.boundaryTimestampMs = typeof m.boundaryTimestampMs === "number" ? BigInt(m.boundaryTimestampMs) : $util.Long.fromBits(m.boundaryTimestampMs.low >>> 0, m.boundaryTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.boundaryTimestampMs === "number")
+                        d.boundaryTimestampMs = o.longs === String ? String(m.boundaryTimestampMs) : m.boundaryTimestampMs;
+                    else
+                        d.boundaryTimestampMs = o.longs === String ? longToString(m.boundaryTimestampMs) : o.longs === Number ? longToNumber(m.boundaryTimestampMs) : m.boundaryTimestampMs;
+                    if (o.oneofs)
+                        d._boundaryTimestampMs = "boundaryTimestampMs";
+                }
+                if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.editTimestampMs = typeof m.editTimestampMs === "number" ? BigInt(m.editTimestampMs) : $util.Long.fromBits(m.editTimestampMs.low >>> 0, m.editTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.editTimestampMs === "number")
+                        d.editTimestampMs = o.longs === String ? String(m.editTimestampMs) : m.editTimestampMs;
+                    else
+                        d.editTimestampMs = o.longs === String ? longToString(m.editTimestampMs) : o.longs === Number ? longToNumber(m.editTimestampMs) : m.editTimestampMs;
+                    if (o.oneofs)
+                        d._editTimestampMs = "editTimestampMs";
+                }
+                if (m.options && m.options.length) {
+                    d.options = [];
+                    for (var j = 0; j < m.options.length; ++j) {
+                        d.options[j] = $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option.toObject(m.options[j], o, q + 1);
+                    }
+                }
+                return d;
+            };
+
+            PollOptionReplayBase.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            PollOptionReplayBase.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayBase";
+            };
+
+            PollOptionReplayBase.Option = (function() {
+
+                function Option(p) {
+                    if (p)
+                        for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                            if (p[ks[i]] != null && ks[i] !== "__proto__")
+                                this[ks[i]] = p[ks[i]];
+                }
+
+                Option.prototype.optionHash = null;
+                Option.prototype.enteredTimestampMs = null;
+                Option.prototype.addMessageKey = null;
+
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_optionHash", {
+                    get: $util.oneOfGetter($oneOfFields = ["optionHash"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_enteredTimestampMs", {
+                    get: $util.oneOfGetter($oneOfFields = ["enteredTimestampMs"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_addMessageKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["addMessageKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Option.create = function create(properties) {
+                    return new Option(properties);
+                };
+
+                Option.encode = function encode(m, w, q) {
+                    if (!w)
+                        w = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (m.optionHash != null && Object.hasOwnProperty.call(m, "optionHash"))
+                        w.uint32(10).bytes(m.optionHash);
+                    if (m.enteredTimestampMs != null && Object.hasOwnProperty.call(m, "enteredTimestampMs"))
+                        w.uint32(16).int64(m.enteredTimestampMs);
+                    if (m.addMessageKey != null && Object.hasOwnProperty.call(m, "addMessageKey"))
+                        $root.proto.MessageKey.encode(m.addMessageKey, w.uint32(26).fork(), q + 1).ldelim();
+                    return w;
+                };
+
+                Option.decode = function decode(r, l, e, n) {
+                    if (!(r instanceof $Reader))
+                        r = $Reader.create(r);
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var c, m;
+                    if (l === undefined)
+                        c = r.len;
+                    else {
+                        c = r.pos + l;
+                        if (c > r.len)
+                            throw RangeError("index out of range");
+                        l = r.len;
+                        r.len = c;
+                    }
+                    m = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option();
+                    while (r.pos < c) {
+                        var t = r.uint32();
+                        if (t === e)
+                            break;
+                        switch (t >>> 3) {
+                        case 1: {
+                                m.optionHash = r.bytes();
+                                break;
+                            }
+                        case 2: {
+                                m.enteredTimestampMs = r.int64();
+                                break;
+                            }
+                        case 3: {
+                                m.addMessageKey = $root.proto.MessageKey.decode(r, r.uint32(), undefined, n + 1);
+                                break;
+                            }
+                        default:
+                            r.skipType(t & 7, n);
+                            break;
+                        }
+                    }
+                    if (l !== undefined) {
+                        if (r.pos !== c)
+                            throw RangeError("index out of range");
+                        r.len = l;
+                    }
+                    return m;
+                };
+
+                Option.fromObject = function fromObject(d, n) {
+                    if (d instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option)
+                        return d;
+                    if (!$util.isObject(d))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.Option: object expected");
+                    if (n === undefined)
+                        n = 0;
+                    if (n > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    var m = new $root.proto.PollAdditionalMetadata.PollOptionReplayBase.Option();
+                    if (d.optionHash != null) {
+                        if (typeof d.optionHash === "string")
+                            $util.base64.decode(d.optionHash, m.optionHash = $util.newBuffer($util.base64.length(d.optionHash)), 0);
+                        else if (d.optionHash.length >= 0)
+                            m.optionHash = d.optionHash;
+                    }
+                    if (d.enteredTimestampMs != null) {
+                        if ($util.Long)
+                            m.enteredTimestampMs = $util.Long.fromValue(d.enteredTimestampMs, false);
+                        else if (typeof d.enteredTimestampMs === "string")
+                            m.enteredTimestampMs = parseInt(d.enteredTimestampMs, 10);
+                        else if (typeof d.enteredTimestampMs === "number")
+                            m.enteredTimestampMs = d.enteredTimestampMs;
+                        else if (typeof d.enteredTimestampMs === "object")
+                            m.enteredTimestampMs = new $util.LongBits(d.enteredTimestampMs.low >>> 0, d.enteredTimestampMs.high >>> 0).toNumber();
+                    }
+                    if (d.addMessageKey != null) {
+                        if (!$util.isObject(d.addMessageKey))
+                            throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayBase.Option.addMessageKey: object expected");
+                        m.addMessageKey = $root.proto.MessageKey.fromObject(d.addMessageKey, n + 1);
+                    }
+                    return m;
+                };
+
+                Option.toObject = function toObject(m, o, q) {
+                    if (!o)
+                        o = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    var d = {};
+                    if (m.optionHash != null && Object.hasOwnProperty.call(m, "optionHash")) {
+                        d.optionHash = o.bytes === String ? $util.base64.encode(m.optionHash, 0, m.optionHash.length) : o.bytes === Array ? Array.prototype.slice.call(m.optionHash) : m.optionHash;
+                        if (o.oneofs)
+                            d._optionHash = "optionHash";
+                    }
+                    if (m.enteredTimestampMs != null && Object.hasOwnProperty.call(m, "enteredTimestampMs")) {
+                        if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                            d.enteredTimestampMs = typeof m.enteredTimestampMs === "number" ? BigInt(m.enteredTimestampMs) : $util.Long.fromBits(m.enteredTimestampMs.low >>> 0, m.enteredTimestampMs.high >>> 0, false).toBigInt();
+                        else if (typeof m.enteredTimestampMs === "number")
+                            d.enteredTimestampMs = o.longs === String ? String(m.enteredTimestampMs) : m.enteredTimestampMs;
+                        else
+                            d.enteredTimestampMs = o.longs === String ? longToString(m.enteredTimestampMs) : o.longs === Number ? longToNumber(m.enteredTimestampMs) : m.enteredTimestampMs;
+                        if (o.oneofs)
+                            d._enteredTimestampMs = "enteredTimestampMs";
+                    }
+                    if (m.addMessageKey != null && Object.hasOwnProperty.call(m, "addMessageKey")) {
+                        d.addMessageKey = $root.proto.MessageKey.toObject(m.addMessageKey, o, q + 1);
+                        if (o.oneofs)
+                            d._addMessageKey = "addMessageKey";
+                    }
+                    return d;
+                };
+
+                Option.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                Option.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                    if (typeUrlPrefix === undefined) {
+                        typeUrlPrefix = "type.googleapis.com";
+                    }
+                    return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayBase.Option";
+                };
+
+                return Option;
+            })();
+
+            return PollOptionReplayBase;
+        })();
+
+        PollAdditionalMetadata.PollOptionReplayEntry = (function() {
+
+            function PollOptionReplayEntry(p) {
+                this.optionHashes = [];
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            PollOptionReplayEntry.prototype.type = null;
+            PollOptionReplayEntry.prototype.messageKey = null;
+            PollOptionReplayEntry.prototype.serverTimestampMs = null;
+            PollOptionReplayEntry.prototype.editTimestampMs = null;
+            PollOptionReplayEntry.prototype.optionHashes = $util.emptyArray;
+            PollOptionReplayEntry.prototype.revokedMessageKey = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_type", {
+                get: $util.oneOfGetter($oneOfFields = ["type"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_messageKey", {
+                get: $util.oneOfGetter($oneOfFields = ["messageKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_serverTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["serverTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_editTimestampMs", {
+                get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(PollOptionReplayEntry.prototype, "_revokedMessageKey", {
+                get: $util.oneOfGetter($oneOfFields = ["revokedMessageKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            PollOptionReplayEntry.create = function create(properties) {
+                return new PollOptionReplayEntry(properties);
+            };
+
+            PollOptionReplayEntry.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.type != null && Object.hasOwnProperty.call(m, "type"))
+                    w.uint32(8).int32(m.type);
+                if (m.messageKey != null && Object.hasOwnProperty.call(m, "messageKey"))
+                    $root.proto.MessageKey.encode(m.messageKey, w.uint32(18).fork(), q + 1).ldelim();
+                if (m.serverTimestampMs != null && Object.hasOwnProperty.call(m, "serverTimestampMs"))
+                    w.uint32(24).int64(m.serverTimestampMs);
+                if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs"))
+                    w.uint32(32).int64(m.editTimestampMs);
+                if (m.optionHashes != null && m.optionHashes.length) {
+                    for (var i = 0; i < m.optionHashes.length; ++i)
+                        w.uint32(42).bytes(m.optionHashes[i]);
+                }
+                if (m.revokedMessageKey != null && Object.hasOwnProperty.call(m, "revokedMessageKey"))
+                    $root.proto.MessageKey.encode(m.revokedMessageKey, w.uint32(50).fork(), q + 1).ldelim();
+                return w;
+            };
+
+            PollOptionReplayEntry.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.PollAdditionalMetadata.PollOptionReplayEntry();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.type = r.int32();
+                            break;
+                        }
+                    case 2: {
+                            m.messageKey = $root.proto.MessageKey.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    case 3: {
+                            m.serverTimestampMs = r.int64();
+                            break;
+                        }
+                    case 4: {
+                            m.editTimestampMs = r.int64();
+                            break;
+                        }
+                    case 5: {
+                            if (!(m.optionHashes && m.optionHashes.length))
+                                m.optionHashes = [];
+                            m.optionHashes.push(r.bytes());
+                            break;
+                        }
+                    case 6: {
+                            m.revokedMessageKey = $root.proto.MessageKey.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            PollOptionReplayEntry.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.PollAdditionalMetadata.PollOptionReplayEntry)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.PollAdditionalMetadata.PollOptionReplayEntry();
+                switch (d.type) {
+                default:
+                    if (typeof d.type === "number") {
+                        m.type = d.type;
+                        break;
+                    }
+                    break;
+                case "UNKNOWN":
+                case 0:
+                    m.type = 0;
+                    break;
+                case "EDIT":
+                case 1:
+                    m.type = 1;
+                    break;
+                case "ADD":
+                case 2:
+                    m.type = 2;
+                    break;
+                case "REVOKE":
+                case 3:
+                    m.type = 3;
+                    break;
+                }
+                if (d.messageKey != null) {
+                    if (!$util.isObject(d.messageKey))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.messageKey: object expected");
+                    m.messageKey = $root.proto.MessageKey.fromObject(d.messageKey, n + 1);
+                }
+                if (d.serverTimestampMs != null) {
+                    if ($util.Long)
+                        m.serverTimestampMs = $util.Long.fromValue(d.serverTimestampMs, false);
+                    else if (typeof d.serverTimestampMs === "string")
+                        m.serverTimestampMs = parseInt(d.serverTimestampMs, 10);
+                    else if (typeof d.serverTimestampMs === "number")
+                        m.serverTimestampMs = d.serverTimestampMs;
+                    else if (typeof d.serverTimestampMs === "object")
+                        m.serverTimestampMs = new $util.LongBits(d.serverTimestampMs.low >>> 0, d.serverTimestampMs.high >>> 0).toNumber();
+                }
+                if (d.editTimestampMs != null) {
+                    if ($util.Long)
+                        m.editTimestampMs = $util.Long.fromValue(d.editTimestampMs, false);
+                    else if (typeof d.editTimestampMs === "string")
+                        m.editTimestampMs = parseInt(d.editTimestampMs, 10);
+                    else if (typeof d.editTimestampMs === "number")
+                        m.editTimestampMs = d.editTimestampMs;
+                    else if (typeof d.editTimestampMs === "object")
+                        m.editTimestampMs = new $util.LongBits(d.editTimestampMs.low >>> 0, d.editTimestampMs.high >>> 0).toNumber();
+                }
+                if (d.optionHashes) {
+                    if (!Array.isArray(d.optionHashes))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.optionHashes: array expected");
+                    m.optionHashes = [];
+                    for (var i = 0; i < d.optionHashes.length; ++i) {
+                        if (typeof d.optionHashes[i] === "string")
+                            $util.base64.decode(d.optionHashes[i], m.optionHashes[i] = $util.newBuffer($util.base64.length(d.optionHashes[i])), 0);
+                        else if (d.optionHashes[i].length >= 0)
+                            m.optionHashes[i] = d.optionHashes[i];
+                    }
+                }
+                if (d.revokedMessageKey != null) {
+                    if (!$util.isObject(d.revokedMessageKey))
+                        throw TypeError(".proto.PollAdditionalMetadata.PollOptionReplayEntry.revokedMessageKey: object expected");
+                    m.revokedMessageKey = $root.proto.MessageKey.fromObject(d.revokedMessageKey, n + 1);
+                }
+                return m;
+            };
+
+            PollOptionReplayEntry.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (o.arrays || o.defaults) {
+                    d.optionHashes = [];
+                }
+                if (m.type != null && Object.hasOwnProperty.call(m, "type")) {
+                    d.type = o.enums === String ? $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.Type[m.type] === undefined ? m.type : $root.proto.PollAdditionalMetadata.PollOptionReplayEntry.Type[m.type] : m.type;
+                    if (o.oneofs)
+                        d._type = "type";
+                }
+                if (m.messageKey != null && Object.hasOwnProperty.call(m, "messageKey")) {
+                    d.messageKey = $root.proto.MessageKey.toObject(m.messageKey, o, q + 1);
+                    if (o.oneofs)
+                        d._messageKey = "messageKey";
+                }
+                if (m.serverTimestampMs != null && Object.hasOwnProperty.call(m, "serverTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.serverTimestampMs = typeof m.serverTimestampMs === "number" ? BigInt(m.serverTimestampMs) : $util.Long.fromBits(m.serverTimestampMs.low >>> 0, m.serverTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.serverTimestampMs === "number")
+                        d.serverTimestampMs = o.longs === String ? String(m.serverTimestampMs) : m.serverTimestampMs;
+                    else
+                        d.serverTimestampMs = o.longs === String ? longToString(m.serverTimestampMs) : o.longs === Number ? longToNumber(m.serverTimestampMs) : m.serverTimestampMs;
+                    if (o.oneofs)
+                        d._serverTimestampMs = "serverTimestampMs";
+                }
+                if (m.editTimestampMs != null && Object.hasOwnProperty.call(m, "editTimestampMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.editTimestampMs = typeof m.editTimestampMs === "number" ? BigInt(m.editTimestampMs) : $util.Long.fromBits(m.editTimestampMs.low >>> 0, m.editTimestampMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.editTimestampMs === "number")
+                        d.editTimestampMs = o.longs === String ? String(m.editTimestampMs) : m.editTimestampMs;
+                    else
+                        d.editTimestampMs = o.longs === String ? longToString(m.editTimestampMs) : o.longs === Number ? longToNumber(m.editTimestampMs) : m.editTimestampMs;
+                    if (o.oneofs)
+                        d._editTimestampMs = "editTimestampMs";
+                }
+                if (m.optionHashes && m.optionHashes.length) {
+                    d.optionHashes = [];
+                    for (var j = 0; j < m.optionHashes.length; ++j) {
+                        d.optionHashes[j] = o.bytes === String ? $util.base64.encode(m.optionHashes[j], 0, m.optionHashes[j].length) : o.bytes === Array ? Array.prototype.slice.call(m.optionHashes[j]) : m.optionHashes[j];
+                    }
+                }
+                if (m.revokedMessageKey != null && Object.hasOwnProperty.call(m, "revokedMessageKey")) {
+                    d.revokedMessageKey = $root.proto.MessageKey.toObject(m.revokedMessageKey, o, q + 1);
+                    if (o.oneofs)
+                        d._revokedMessageKey = "revokedMessageKey";
+                }
+                return d;
+            };
+
+            PollOptionReplayEntry.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            PollOptionReplayEntry.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.PollAdditionalMetadata.PollOptionReplayEntry";
+            };
+
+            PollOptionReplayEntry.Type = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "UNKNOWN"] = 0;
+                values[valuesById[1] = "EDIT"] = 1;
+                values[valuesById[2] = "ADD"] = 2;
+                values[valuesById[3] = "REVOKE"] = 3;
+                return values;
+            })();
+
+            return PollOptionReplayEntry;
         })();
 
         return PollAdditionalMetadata;
@@ -102345,6 +113257,8 @@ export const proto = $root.proto = (() => {
 
         PrimaryEphemeralIdentity.prototype.publicKey = null;
         PrimaryEphemeralIdentity.prototype.nonce = null;
+        PrimaryEphemeralIdentity.prototype.selectedSuite = null;
+        PrimaryEphemeralIdentity.prototype.handoffSkip = null;
 
         let $oneOfFields;
 
@@ -102357,6 +113271,18 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_nonce", {
             get: $util.oneOfGetter($oneOfFields = ["nonce"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_selectedSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["selectedSuite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryEphemeralIdentity.prototype, "_handoffSkip", {
+            get: $util.oneOfGetter($oneOfFields = ["handoffSkip"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -102375,6 +113301,10 @@ export const proto = $root.proto = (() => {
                 w.uint32(10).bytes(m.publicKey);
             if (m.nonce != null && Object.hasOwnProperty.call(m, "nonce"))
                 w.uint32(18).bytes(m.nonce);
+            if (m.selectedSuite != null && Object.hasOwnProperty.call(m, "selectedSuite"))
+                w.uint32(24).int32(m.selectedSuite);
+            if (m.handoffSkip != null && Object.hasOwnProperty.call(m, "handoffSkip"))
+                w.uint32(32).bool(m.handoffSkip);
             return w;
         };
 
@@ -102407,6 +113337,14 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.nonce = r.bytes();
+                        break;
+                    }
+                case 3: {
+                        m.selectedSuite = r.int32();
+                        break;
+                    }
+                case 4: {
+                        m.handoffSkip = r.bool();
                         break;
                     }
                 default:
@@ -102444,6 +113382,21 @@ export const proto = $root.proto = (() => {
                 else if (d.nonce.length >= 0)
                     m.nonce = d.nonce;
             }
+            switch (d.selectedSuite) {
+            default:
+                if (typeof d.selectedSuite === "number") {
+                    m.selectedSuite = d.selectedSuite;
+                    break;
+                }
+                break;
+            case "XWING":
+            case 1:
+                m.selectedSuite = 1;
+                break;
+            }
+            if (d.handoffSkip != null) {
+                m.handoffSkip = Boolean(d.handoffSkip);
+            }
             return m;
         };
 
@@ -102465,6 +113418,16 @@ export const proto = $root.proto = (() => {
                 if (o.oneofs)
                     d._nonce = "nonce";
             }
+            if (m.selectedSuite != null && Object.hasOwnProperty.call(m, "selectedSuite")) {
+                d.selectedSuite = o.enums === String ? $root.proto.ShortcakeSuite[m.selectedSuite] === undefined ? m.selectedSuite : $root.proto.ShortcakeSuite[m.selectedSuite] : m.selectedSuite;
+                if (o.oneofs)
+                    d._selectedSuite = "selectedSuite";
+            }
+            if (m.handoffSkip != null && Object.hasOwnProperty.call(m, "handoffSkip")) {
+                d.handoffSkip = m.handoffSkip;
+                if (o.oneofs)
+                    d._handoffSkip = "handoffSkip";
+            }
             return d;
         };
 
@@ -102480,6 +113443,154 @@ export const proto = $root.proto = (() => {
         };
 
         return PrimaryEphemeralIdentity;
+    })();
+
+    proto.PrimaryPayload = (function() {
+
+        function PrimaryPayload(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        PrimaryPayload.prototype.primaryEphemeralIdentity = null;
+        PrimaryPayload.prototype.shortcakeMessage2 = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryPayload.prototype, "_primaryEphemeralIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["primaryEphemeralIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(PrimaryPayload.prototype, "_shortcakeMessage2", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage2"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        PrimaryPayload.create = function create(properties) {
+            return new PrimaryPayload(properties);
+        };
+
+        PrimaryPayload.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.primaryEphemeralIdentity != null && Object.hasOwnProperty.call(m, "primaryEphemeralIdentity"))
+                w.uint32(130).bytes(m.primaryEphemeralIdentity);
+            if (m.shortcakeMessage2 != null && Object.hasOwnProperty.call(m, "shortcakeMessage2"))
+                w.uint32(138).bytes(m.shortcakeMessage2);
+            return w;
+        };
+
+        PrimaryPayload.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.PrimaryPayload();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 16: {
+                        m.primaryEphemeralIdentity = r.bytes();
+                        break;
+                    }
+                case 17: {
+                        m.shortcakeMessage2 = r.bytes();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        PrimaryPayload.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.PrimaryPayload)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.PrimaryPayload: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.PrimaryPayload();
+            if (d.primaryEphemeralIdentity != null) {
+                if (typeof d.primaryEphemeralIdentity === "string")
+                    $util.base64.decode(d.primaryEphemeralIdentity, m.primaryEphemeralIdentity = $util.newBuffer($util.base64.length(d.primaryEphemeralIdentity)), 0);
+                else if (d.primaryEphemeralIdentity.length >= 0)
+                    m.primaryEphemeralIdentity = d.primaryEphemeralIdentity;
+            }
+            if (d.shortcakeMessage2 != null) {
+                if (typeof d.shortcakeMessage2 === "string")
+                    $util.base64.decode(d.shortcakeMessage2, m.shortcakeMessage2 = $util.newBuffer($util.base64.length(d.shortcakeMessage2)), 0);
+                else if (d.shortcakeMessage2.length >= 0)
+                    m.shortcakeMessage2 = d.shortcakeMessage2;
+            }
+            return m;
+        };
+
+        PrimaryPayload.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.primaryEphemeralIdentity != null && Object.hasOwnProperty.call(m, "primaryEphemeralIdentity")) {
+                d.primaryEphemeralIdentity = o.bytes === String ? $util.base64.encode(m.primaryEphemeralIdentity, 0, m.primaryEphemeralIdentity.length) : o.bytes === Array ? Array.prototype.slice.call(m.primaryEphemeralIdentity) : m.primaryEphemeralIdentity;
+                if (o.oneofs)
+                    d._primaryEphemeralIdentity = "primaryEphemeralIdentity";
+            }
+            if (m.shortcakeMessage2 != null && Object.hasOwnProperty.call(m, "shortcakeMessage2")) {
+                d.shortcakeMessage2 = o.bytes === String ? $util.base64.encode(m.shortcakeMessage2, 0, m.shortcakeMessage2.length) : o.bytes === Array ? Array.prototype.slice.call(m.shortcakeMessage2) : m.shortcakeMessage2;
+                if (o.oneofs)
+                    d._shortcakeMessage2 = "shortcakeMessage2";
+            }
+            return d;
+        };
+
+        PrimaryPayload.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        PrimaryPayload.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PrimaryPayload";
+        };
+
+        return PrimaryPayload;
     })();
 
     proto.PrivacySystemMessage = (function() {
@@ -102822,6 +113933,7 @@ export const proto = $root.proto = (() => {
 
         ProloguePayload.prototype.companionEphemeralIdentity = null;
         ProloguePayload.prototype.commitment = null;
+        ProloguePayload.prototype.shortcakeMessage1 = null;
 
         let $oneOfFields;
 
@@ -102834,6 +113946,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(ProloguePayload.prototype, "_commitment", {
             get: $util.oneOfGetter($oneOfFields = ["commitment"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ProloguePayload.prototype, "_shortcakeMessage1", {
+            get: $util.oneOfGetter($oneOfFields = ["shortcakeMessage1"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -102852,6 +113970,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(10).bytes(m.companionEphemeralIdentity);
             if (m.commitment != null && Object.hasOwnProperty.call(m, "commitment"))
                 $root.proto.CompanionCommitment.encode(m.commitment, w.uint32(18).fork(), q + 1).ldelim();
+            if (m.shortcakeMessage1 != null && Object.hasOwnProperty.call(m, "shortcakeMessage1"))
+                w.uint32(26).bytes(m.shortcakeMessage1);
             return w;
         };
 
@@ -102884,6 +114004,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.commitment = $root.proto.CompanionCommitment.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 3: {
+                        m.shortcakeMessage1 = r.bytes();
                         break;
                     }
                 default:
@@ -102920,6 +114044,12 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.ProloguePayload.commitment: object expected");
                 m.commitment = $root.proto.CompanionCommitment.fromObject(d.commitment, n + 1);
             }
+            if (d.shortcakeMessage1 != null) {
+                if (typeof d.shortcakeMessage1 === "string")
+                    $util.base64.decode(d.shortcakeMessage1, m.shortcakeMessage1 = $util.newBuffer($util.base64.length(d.shortcakeMessage1)), 0);
+                else if (d.shortcakeMessage1.length >= 0)
+                    m.shortcakeMessage1 = d.shortcakeMessage1;
+            }
             return m;
         };
 
@@ -102940,6 +114070,11 @@ export const proto = $root.proto = (() => {
                 d.commitment = $root.proto.CompanionCommitment.toObject(m.commitment, o, q + 1);
                 if (o.oneofs)
                     d._commitment = "commitment";
+            }
+            if (m.shortcakeMessage1 != null && Object.hasOwnProperty.call(m, "shortcakeMessage1")) {
+                d.shortcakeMessage1 = o.bytes === String ? $util.base64.encode(m.shortcakeMessage1, 0, m.shortcakeMessage1.length) : o.bytes === Array ? Array.prototype.slice.call(m.shortcakeMessage1) : m.shortcakeMessage1;
+                if (o.oneofs)
+                    d._shortcakeMessage1 = "shortcakeMessage1";
             }
             return d;
         };
@@ -103758,190 +114893,6 @@ export const proto = $root.proto = (() => {
         };
 
         return RecordStructure;
-    })();
-
-    proto.Reportable = (function() {
-
-        function Reportable(p) {
-            if (p)
-                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
-                    if (p[ks[i]] != null && ks[i] !== "__proto__")
-                        this[ks[i]] = p[ks[i]];
-        }
-
-        Reportable.prototype.minVersion = null;
-        Reportable.prototype.maxVersion = null;
-        Reportable.prototype.notReportableMinVersion = null;
-        Reportable.prototype.never = null;
-
-        let $oneOfFields;
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Reportable.prototype, "_minVersion", {
-            get: $util.oneOfGetter($oneOfFields = ["minVersion"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Reportable.prototype, "_maxVersion", {
-            get: $util.oneOfGetter($oneOfFields = ["maxVersion"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Reportable.prototype, "_notReportableMinVersion", {
-            get: $util.oneOfGetter($oneOfFields = ["notReportableMinVersion"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(Reportable.prototype, "_never", {
-            get: $util.oneOfGetter($oneOfFields = ["never"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        Reportable.create = function create(properties) {
-            return new Reportable(properties);
-        };
-
-        Reportable.encode = function encode(m, w, q) {
-            if (!w)
-                w = $Writer.create();
-            if (q === undefined)
-                q = 0;
-            if (q > $util.recursionLimit)
-                throw Error("max depth exceeded");
-            if (m.minVersion != null && Object.hasOwnProperty.call(m, "minVersion"))
-                w.uint32(8).uint32(m.minVersion);
-            if (m.maxVersion != null && Object.hasOwnProperty.call(m, "maxVersion"))
-                w.uint32(16).uint32(m.maxVersion);
-            if (m.notReportableMinVersion != null && Object.hasOwnProperty.call(m, "notReportableMinVersion"))
-                w.uint32(24).uint32(m.notReportableMinVersion);
-            if (m.never != null && Object.hasOwnProperty.call(m, "never"))
-                w.uint32(32).bool(m.never);
-            return w;
-        };
-
-        Reportable.decode = function decode(r, l, e, n) {
-            if (!(r instanceof $Reader))
-                r = $Reader.create(r);
-            if (n === undefined)
-                n = 0;
-            if (n > $Reader.recursionLimit)
-                throw Error("maximum nesting depth exceeded");
-            var c, m;
-            if (l === undefined)
-                c = r.len;
-            else {
-                c = r.pos + l;
-                if (c > r.len)
-                    throw RangeError("index out of range");
-                l = r.len;
-                r.len = c;
-            }
-            m = new $root.proto.Reportable();
-            while (r.pos < c) {
-                var t = r.uint32();
-                if (t === e)
-                    break;
-                switch (t >>> 3) {
-                case 1: {
-                        m.minVersion = r.uint32();
-                        break;
-                    }
-                case 2: {
-                        m.maxVersion = r.uint32();
-                        break;
-                    }
-                case 3: {
-                        m.notReportableMinVersion = r.uint32();
-                        break;
-                    }
-                case 4: {
-                        m.never = r.bool();
-                        break;
-                    }
-                default:
-                    r.skipType(t & 7, n);
-                    break;
-                }
-            }
-            if (l !== undefined) {
-                if (r.pos !== c)
-                    throw RangeError("index out of range");
-                r.len = l;
-            }
-            return m;
-        };
-
-        Reportable.fromObject = function fromObject(d, n) {
-            if (d instanceof $root.proto.Reportable)
-                return d;
-            if (!$util.isObject(d))
-                throw TypeError(".proto.Reportable: object expected");
-            if (n === undefined)
-                n = 0;
-            if (n > $util.recursionLimit)
-                throw Error("maximum nesting depth exceeded");
-            var m = new $root.proto.Reportable();
-            if (d.minVersion != null) {
-                m.minVersion = d.minVersion >>> 0;
-            }
-            if (d.maxVersion != null) {
-                m.maxVersion = d.maxVersion >>> 0;
-            }
-            if (d.notReportableMinVersion != null) {
-                m.notReportableMinVersion = d.notReportableMinVersion >>> 0;
-            }
-            if (d.never != null) {
-                m.never = Boolean(d.never);
-            }
-            return m;
-        };
-
-        Reportable.toObject = function toObject(m, o, q) {
-            if (!o)
-                o = {};
-            if (q === undefined)
-                q = 0;
-            if (q > $util.recursionLimit)
-                throw Error("max depth exceeded");
-            var d = {};
-            if (m.minVersion != null && Object.hasOwnProperty.call(m, "minVersion")) {
-                d.minVersion = m.minVersion;
-                if (o.oneofs)
-                    d._minVersion = "minVersion";
-            }
-            if (m.maxVersion != null && Object.hasOwnProperty.call(m, "maxVersion")) {
-                d.maxVersion = m.maxVersion;
-                if (o.oneofs)
-                    d._maxVersion = "maxVersion";
-            }
-            if (m.notReportableMinVersion != null && Object.hasOwnProperty.call(m, "notReportableMinVersion")) {
-                d.notReportableMinVersion = m.notReportableMinVersion;
-                if (o.oneofs)
-                    d._notReportableMinVersion = "notReportableMinVersion";
-            }
-            if (m.never != null && Object.hasOwnProperty.call(m, "never")) {
-                d.never = m.never;
-                if (o.oneofs)
-                    d._never = "never";
-            }
-            return d;
-        };
-
-        Reportable.prototype.toJSON = function toJSON() {
-            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-        };
-
-        Reportable.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
-            if (typeUrlPrefix === undefined) {
-                typeUrlPrefix = "type.googleapis.com";
-            }
-            return typeUrlPrefix + "/proto.Reportable";
-        };
-
-        return Reportable;
     })();
 
     proto.ReportingTokenInfo = (function() {
@@ -105410,12 +116361,19 @@ export const proto = $root.proto = (() => {
         }
 
         ServerErrorReceipt.prototype.stanzaId = null;
+        ServerErrorReceipt.prototype.keepMediaKey = null;
 
         let $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(ServerErrorReceipt.prototype, "_stanzaId", {
             get: $util.oneOfGetter($oneOfFields = ["stanzaId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ServerErrorReceipt.prototype, "_keepMediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["keepMediaKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -105432,6 +116390,8 @@ export const proto = $root.proto = (() => {
                 throw Error("max depth exceeded");
             if (m.stanzaId != null && Object.hasOwnProperty.call(m, "stanzaId"))
                 w.uint32(10).string(m.stanzaId);
+            if (m.keepMediaKey != null && Object.hasOwnProperty.call(m, "keepMediaKey"))
+                w.uint32(16).bool(m.keepMediaKey);
             return w;
         };
 
@@ -105462,6 +116422,10 @@ export const proto = $root.proto = (() => {
                         m.stanzaId = r.string();
                         break;
                     }
+                case 2: {
+                        m.keepMediaKey = r.bool();
+                        break;
+                    }
                 default:
                     r.skipType(t & 7, n);
                     break;
@@ -105488,6 +116452,9 @@ export const proto = $root.proto = (() => {
             if (d.stanzaId != null) {
                 m.stanzaId = String(d.stanzaId);
             }
+            if (d.keepMediaKey != null) {
+                m.keepMediaKey = Boolean(d.keepMediaKey);
+            }
             return m;
         };
 
@@ -105503,6 +116470,11 @@ export const proto = $root.proto = (() => {
                 d.stanzaId = m.stanzaId;
                 if (o.oneofs)
                     d._stanzaId = "stanzaId";
+            }
+            if (m.keepMediaKey != null && Object.hasOwnProperty.call(m, "keepMediaKey")) {
+                d.keepMediaKey = m.keepMediaKey;
+                if (o.oneofs)
+                    d._keepMediaKey = "keepMediaKey";
             }
             return d;
         };
@@ -107121,6 +118093,12 @@ export const proto = $root.proto = (() => {
         return values;
     })();
 
+    proto.ShortcakeSuite = (function() {
+        const valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[1] = "XWING"] = 1;
+        return values;
+    })();
+
     proto.SignalMessage = (function() {
 
         function SignalMessage(p) {
@@ -107554,6 +118532,7 @@ export const proto = $root.proto = (() => {
         StatusAttribution.prototype.groupStatus = null;
         StatusAttribution.prototype.rlAttribution = null;
         StatusAttribution.prototype.aiCreatedAttribution = null;
+        StatusAttribution.prototype.statusTemplate = null;
 
         let $oneOfFields;
 
@@ -107570,7 +118549,7 @@ export const proto = $root.proto = (() => {
         });
 
         Object.defineProperty(StatusAttribution.prototype, "attributionData", {
-            get: $util.oneOfGetter($oneOfFields = ["statusReshare", "externalShare", "music", "groupStatus", "rlAttribution", "aiCreatedAttribution"]),
+            get: $util.oneOfGetter($oneOfFields = ["statusReshare", "externalShare", "music", "groupStatus", "rlAttribution", "aiCreatedAttribution", "statusTemplate"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -107601,6 +118580,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.StatusAttribution.RLAttribution.encode(m.rlAttribution, w.uint32(58).fork(), q + 1).ldelim();
             if (m.aiCreatedAttribution != null && Object.hasOwnProperty.call(m, "aiCreatedAttribution"))
                 $root.proto.StatusAttribution.AiCreatedAttribution.encode(m.aiCreatedAttribution, w.uint32(66).fork(), q + 1).ldelim();
+            if (m.statusTemplate != null && Object.hasOwnProperty.call(m, "statusTemplate"))
+                $root.proto.StatusAttribution.StatusTemplate.encode(m.statusTemplate, w.uint32(74).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -107657,6 +118638,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 8: {
                         m.aiCreatedAttribution = $root.proto.StatusAttribution.AiCreatedAttribution.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 9: {
+                        m.statusTemplate = $root.proto.StatusAttribution.StatusTemplate.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -107741,6 +118726,10 @@ export const proto = $root.proto = (() => {
             case 12:
                 m.type = 12;
                 break;
+            case "STATUS_TEMPLATES":
+            case 13:
+                m.type = 13;
+                break;
             }
             if (d.actionUrl != null) {
                 m.actionUrl = String(d.actionUrl);
@@ -107774,6 +118763,11 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.aiCreatedAttribution))
                     throw TypeError(".proto.StatusAttribution.aiCreatedAttribution: object expected");
                 m.aiCreatedAttribution = $root.proto.StatusAttribution.AiCreatedAttribution.fromObject(d.aiCreatedAttribution, n + 1);
+            }
+            if (d.statusTemplate != null) {
+                if (!$util.isObject(d.statusTemplate))
+                    throw TypeError(".proto.StatusAttribution.statusTemplate: object expected");
+                m.statusTemplate = $root.proto.StatusAttribution.StatusTemplate.fromObject(d.statusTemplate, n + 1);
             }
             return m;
         };
@@ -107825,6 +118819,11 @@ export const proto = $root.proto = (() => {
                 d.aiCreatedAttribution = $root.proto.StatusAttribution.AiCreatedAttribution.toObject(m.aiCreatedAttribution, o, q + 1);
                 if (o.oneofs)
                     d.attributionData = "aiCreatedAttribution";
+            }
+            if (m.statusTemplate != null && Object.hasOwnProperty.call(m, "statusTemplate")) {
+                d.statusTemplate = $root.proto.StatusAttribution.StatusTemplate.toObject(m.statusTemplate, o, q + 1);
+                if (o.oneofs)
+                    d.attributionData = "statusTemplate";
             }
             return d;
         };
@@ -108700,6 +119699,10 @@ export const proto = $root.proto = (() => {
                 case 3:
                     m.source = 3;
                     break;
+                case "META_GLASSES":
+                case 4:
+                    m.source = 4;
+                    break;
                 }
                 return m;
             };
@@ -108737,6 +119740,7 @@ export const proto = $root.proto = (() => {
                 values[valuesById[1] = "RAY_BAN_META_GLASSES"] = 1;
                 values[valuesById[2] = "OAKLEY_META_GLASSES"] = 2;
                 values[valuesById[3] = "HYPERNOVA_GLASSES"] = 3;
+                values[valuesById[4] = "META_GLASSES"] = 4;
                 return values;
             })();
 
@@ -109106,6 +120110,211 @@ export const proto = $root.proto = (() => {
             return StatusReshare;
         })();
 
+        StatusAttribution.StatusTemplate = (function() {
+
+            function StatusTemplate(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            StatusTemplate.prototype.templateId = null;
+            StatusTemplate.prototype.templateName = null;
+            StatusTemplate.prototype.thumbnailUrl = null;
+            StatusTemplate.prototype.isAiGenerated = null;
+            StatusTemplate.prototype.categoryId = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_templateId", {
+                get: $util.oneOfGetter($oneOfFields = ["templateId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_templateName", {
+                get: $util.oneOfGetter($oneOfFields = ["templateName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_thumbnailUrl", {
+                get: $util.oneOfGetter($oneOfFields = ["thumbnailUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            StatusTemplate.create = function create(properties) {
+                return new StatusTemplate(properties);
+            };
+
+            StatusTemplate.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.templateId != null && Object.hasOwnProperty.call(m, "templateId"))
+                    w.uint32(10).string(m.templateId);
+                if (m.templateName != null && Object.hasOwnProperty.call(m, "templateName"))
+                    w.uint32(18).string(m.templateName);
+                if (m.thumbnailUrl != null && Object.hasOwnProperty.call(m, "thumbnailUrl"))
+                    w.uint32(26).string(m.thumbnailUrl);
+                if (m.isAiGenerated != null && Object.hasOwnProperty.call(m, "isAiGenerated"))
+                    w.uint32(32).bool(m.isAiGenerated);
+                if (m.categoryId != null && Object.hasOwnProperty.call(m, "categoryId"))
+                    w.uint32(42).string(m.categoryId);
+                return w;
+            };
+
+            StatusTemplate.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.StatusAttribution.StatusTemplate();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.templateId = r.string();
+                            break;
+                        }
+                    case 2: {
+                            m.templateName = r.string();
+                            break;
+                        }
+                    case 3: {
+                            m.thumbnailUrl = r.string();
+                            break;
+                        }
+                    case 4: {
+                            m.isAiGenerated = r.bool();
+                            break;
+                        }
+                    case 5: {
+                            m.categoryId = r.string();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            StatusTemplate.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.StatusAttribution.StatusTemplate)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.StatusAttribution.StatusTemplate: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.StatusAttribution.StatusTemplate();
+                if (d.templateId != null) {
+                    m.templateId = String(d.templateId);
+                }
+                if (d.templateName != null) {
+                    m.templateName = String(d.templateName);
+                }
+                if (d.thumbnailUrl != null) {
+                    m.thumbnailUrl = String(d.thumbnailUrl);
+                }
+                if (d.isAiGenerated != null) {
+                    m.isAiGenerated = Boolean(d.isAiGenerated);
+                }
+                if (d.categoryId != null) {
+                    m.categoryId = String(d.categoryId);
+                }
+                return m;
+            };
+
+            StatusTemplate.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.templateId != null && Object.hasOwnProperty.call(m, "templateId")) {
+                    d.templateId = m.templateId;
+                    if (o.oneofs)
+                        d._templateId = "templateId";
+                }
+                if (m.templateName != null && Object.hasOwnProperty.call(m, "templateName")) {
+                    d.templateName = m.templateName;
+                    if (o.oneofs)
+                        d._templateName = "templateName";
+                }
+                if (m.thumbnailUrl != null && Object.hasOwnProperty.call(m, "thumbnailUrl")) {
+                    d.thumbnailUrl = m.thumbnailUrl;
+                    if (o.oneofs)
+                        d._thumbnailUrl = "thumbnailUrl";
+                }
+                if (m.isAiGenerated != null && Object.hasOwnProperty.call(m, "isAiGenerated")) {
+                    d.isAiGenerated = m.isAiGenerated;
+                    if (o.oneofs)
+                        d._isAiGenerated = "isAiGenerated";
+                }
+                if (m.categoryId != null && Object.hasOwnProperty.call(m, "categoryId")) {
+                    d.categoryId = m.categoryId;
+                    if (o.oneofs)
+                        d._categoryId = "categoryId";
+                }
+                return d;
+            };
+
+            StatusTemplate.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            StatusTemplate.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.StatusAttribution.StatusTemplate";
+            };
+
+            return StatusTemplate;
+        })();
+
         StatusAttribution.Type = (function() {
             const valuesById = {}, values = Object.create(valuesById);
             values[valuesById[0] = "UNKNOWN"] = 0;
@@ -109121,6 +120330,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[10] = "STATUS_CLOSE_SHARING"] = 10;
             values[valuesById[11] = "PAID_PARTNERSHIP"] = 11;
             values[valuesById[12] = "USERNAME_STATUS"] = 12;
+            values[valuesById[13] = "STATUS_TEMPLATES"] = 13;
             return values;
         })();
 
@@ -109416,6 +120626,555 @@ export const proto = $root.proto = (() => {
         return StatusPSA;
     })();
 
+    proto.StatusPixKey = (function() {
+
+        function StatusPixKey(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        StatusPixKey.prototype.key = null;
+        StatusPixKey.prototype.keyType = null;
+        StatusPixKey.prototype.displayName = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_key", {
+            get: $util.oneOfGetter($oneOfFields = ["key"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_keyType", {
+            get: $util.oneOfGetter($oneOfFields = ["keyType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_displayName", {
+            get: $util.oneOfGetter($oneOfFields = ["displayName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        StatusPixKey.create = function create(properties) {
+            return new StatusPixKey(properties);
+        };
+
+        StatusPixKey.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.key != null && Object.hasOwnProperty.call(m, "key"))
+                w.uint32(10).string(m.key);
+            if (m.keyType != null && Object.hasOwnProperty.call(m, "keyType"))
+                w.uint32(16).int32(m.keyType);
+            if (m.displayName != null && Object.hasOwnProperty.call(m, "displayName"))
+                w.uint32(26).string(m.displayName);
+            return w;
+        };
+
+        StatusPixKey.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.StatusPixKey();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.key = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.keyType = r.int32();
+                        break;
+                    }
+                case 3: {
+                        m.displayName = r.string();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        StatusPixKey.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.StatusPixKey)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.StatusPixKey: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.StatusPixKey();
+            if (d.key != null) {
+                m.key = String(d.key);
+            }
+            switch (d.keyType) {
+            default:
+                if (typeof d.keyType === "number") {
+                    m.keyType = d.keyType;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                m.keyType = 0;
+                break;
+            case "CPF":
+            case 1:
+                m.keyType = 1;
+                break;
+            case "CNPJ":
+            case 2:
+                m.keyType = 2;
+                break;
+            case "PHONE":
+            case 3:
+                m.keyType = 3;
+                break;
+            case "EMAIL":
+            case 4:
+                m.keyType = 4;
+                break;
+            case "EVP":
+            case 5:
+                m.keyType = 5;
+                break;
+            }
+            if (d.displayName != null) {
+                m.displayName = String(d.displayName);
+            }
+            return m;
+        };
+
+        StatusPixKey.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.key != null && Object.hasOwnProperty.call(m, "key")) {
+                d.key = m.key;
+                if (o.oneofs)
+                    d._key = "key";
+            }
+            if (m.keyType != null && Object.hasOwnProperty.call(m, "keyType")) {
+                d.keyType = o.enums === String ? $root.proto.StatusPixKey.KeyType[m.keyType] === undefined ? m.keyType : $root.proto.StatusPixKey.KeyType[m.keyType] : m.keyType;
+                if (o.oneofs)
+                    d._keyType = "keyType";
+            }
+            if (m.displayName != null && Object.hasOwnProperty.call(m, "displayName")) {
+                d.displayName = m.displayName;
+                if (o.oneofs)
+                    d._displayName = "displayName";
+            }
+            return d;
+        };
+
+        StatusPixKey.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        StatusPixKey.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.StatusPixKey";
+        };
+
+        StatusPixKey.KeyType = (function() {
+            const valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "CPF"] = 1;
+            values[valuesById[2] = "CNPJ"] = 2;
+            values[valuesById[3] = "PHONE"] = 3;
+            values[valuesById[4] = "EMAIL"] = 4;
+            values[valuesById[5] = "EVP"] = 5;
+            return values;
+        })();
+
+        return StatusPixKey;
+    })();
+
+    proto.StickerAudio = (function() {
+
+        function StickerAudio(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        StickerAudio.prototype.url = null;
+        StickerAudio.prototype.mimetype = null;
+        StickerAudio.prototype.fileSha256 = null;
+        StickerAudio.prototype.fileLength = null;
+        StickerAudio.prototype.seconds = null;
+        StickerAudio.prototype.mediaKey = null;
+        StickerAudio.prototype.fileEncSha256 = null;
+        StickerAudio.prototype.directPath = null;
+        StickerAudio.prototype.mediaKeyTimestamp = null;
+        StickerAudio.prototype.waveform = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_url", {
+            get: $util.oneOfGetter($oneOfFields = ["url"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mimetype", {
+            get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileLength", {
+            get: $util.oneOfGetter($oneOfFields = ["fileLength"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_seconds", {
+            get: $util.oneOfGetter($oneOfFields = ["seconds"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileEncSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_directPath", {
+            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKeyTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_waveform", {
+            get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        StickerAudio.create = function create(properties) {
+            return new StickerAudio(properties);
+        };
+
+        StickerAudio.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.url != null && Object.hasOwnProperty.call(m, "url"))
+                w.uint32(10).string(m.url);
+            if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype"))
+                w.uint32(18).string(m.mimetype);
+            if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
+                w.uint32(26).bytes(m.fileSha256);
+            if (m.fileLength != null && Object.hasOwnProperty.call(m, "fileLength"))
+                w.uint32(32).uint64(m.fileLength);
+            if (m.seconds != null && Object.hasOwnProperty.call(m, "seconds"))
+                w.uint32(40).uint32(m.seconds);
+            if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey"))
+                w.uint32(58).bytes(m.mediaKey);
+            if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256"))
+                w.uint32(66).bytes(m.fileEncSha256);
+            if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath"))
+                w.uint32(74).string(m.directPath);
+            if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp"))
+                w.uint32(80).int64(m.mediaKeyTimestamp);
+            if (m.waveform != null && Object.hasOwnProperty.call(m, "waveform"))
+                w.uint32(154).bytes(m.waveform);
+            return w;
+        };
+
+        StickerAudio.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.StickerAudio();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.url = r.string();
+                        break;
+                    }
+                case 2: {
+                        m.mimetype = r.string();
+                        break;
+                    }
+                case 3: {
+                        m.fileSha256 = r.bytes();
+                        break;
+                    }
+                case 4: {
+                        m.fileLength = r.uint64();
+                        break;
+                    }
+                case 5: {
+                        m.seconds = r.uint32();
+                        break;
+                    }
+                case 7: {
+                        m.mediaKey = r.bytes();
+                        break;
+                    }
+                case 8: {
+                        m.fileEncSha256 = r.bytes();
+                        break;
+                    }
+                case 9: {
+                        m.directPath = r.string();
+                        break;
+                    }
+                case 10: {
+                        m.mediaKeyTimestamp = r.int64();
+                        break;
+                    }
+                case 19: {
+                        m.waveform = r.bytes();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        StickerAudio.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.StickerAudio)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.StickerAudio: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.StickerAudio();
+            if (d.url != null) {
+                m.url = String(d.url);
+            }
+            if (d.mimetype != null) {
+                m.mimetype = String(d.mimetype);
+            }
+            if (d.fileSha256 != null) {
+                if (typeof d.fileSha256 === "string")
+                    $util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
+                else if (d.fileSha256.length >= 0)
+                    m.fileSha256 = d.fileSha256;
+            }
+            if (d.fileLength != null) {
+                if ($util.Long)
+                    m.fileLength = $util.Long.fromValue(d.fileLength, true);
+                else if (typeof d.fileLength === "string")
+                    m.fileLength = parseInt(d.fileLength, 10);
+                else if (typeof d.fileLength === "number")
+                    m.fileLength = d.fileLength;
+                else if (typeof d.fileLength === "object")
+                    m.fileLength = new $util.LongBits(d.fileLength.low >>> 0, d.fileLength.high >>> 0).toNumber(true);
+            }
+            if (d.seconds != null) {
+                m.seconds = d.seconds >>> 0;
+            }
+            if (d.mediaKey != null) {
+                if (typeof d.mediaKey === "string")
+                    $util.base64.decode(d.mediaKey, m.mediaKey = $util.newBuffer($util.base64.length(d.mediaKey)), 0);
+                else if (d.mediaKey.length >= 0)
+                    m.mediaKey = d.mediaKey;
+            }
+            if (d.fileEncSha256 != null) {
+                if (typeof d.fileEncSha256 === "string")
+                    $util.base64.decode(d.fileEncSha256, m.fileEncSha256 = $util.newBuffer($util.base64.length(d.fileEncSha256)), 0);
+                else if (d.fileEncSha256.length >= 0)
+                    m.fileEncSha256 = d.fileEncSha256;
+            }
+            if (d.directPath != null) {
+                m.directPath = String(d.directPath);
+            }
+            if (d.mediaKeyTimestamp != null) {
+                if ($util.Long)
+                    m.mediaKeyTimestamp = $util.Long.fromValue(d.mediaKeyTimestamp, false);
+                else if (typeof d.mediaKeyTimestamp === "string")
+                    m.mediaKeyTimestamp = parseInt(d.mediaKeyTimestamp, 10);
+                else if (typeof d.mediaKeyTimestamp === "number")
+                    m.mediaKeyTimestamp = d.mediaKeyTimestamp;
+                else if (typeof d.mediaKeyTimestamp === "object")
+                    m.mediaKeyTimestamp = new $util.LongBits(d.mediaKeyTimestamp.low >>> 0, d.mediaKeyTimestamp.high >>> 0).toNumber();
+            }
+            if (d.waveform != null) {
+                if (typeof d.waveform === "string")
+                    $util.base64.decode(d.waveform, m.waveform = $util.newBuffer($util.base64.length(d.waveform)), 0);
+                else if (d.waveform.length >= 0)
+                    m.waveform = d.waveform;
+            }
+            return m;
+        };
+
+        StickerAudio.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.url != null && Object.hasOwnProperty.call(m, "url")) {
+                d.url = m.url;
+                if (o.oneofs)
+                    d._url = "url";
+            }
+            if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype")) {
+                d.mimetype = m.mimetype;
+                if (o.oneofs)
+                    d._mimetype = "mimetype";
+            }
+            if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256")) {
+                d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
+                if (o.oneofs)
+                    d._fileSha256 = "fileSha256";
+            }
+            if (m.fileLength != null && Object.hasOwnProperty.call(m, "fileLength")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.fileLength = typeof m.fileLength === "number" ? BigInt(m.fileLength) : $util.Long.fromBits(m.fileLength.low >>> 0, m.fileLength.high >>> 0, true).toBigInt();
+                else if (typeof m.fileLength === "number")
+                    d.fileLength = o.longs === String ? String(m.fileLength) : m.fileLength;
+                else
+                    d.fileLength = o.longs === String ? longToString(m.fileLength, true) : o.longs === Number ? longToNumber(m.fileLength, true) : m.fileLength;
+                if (o.oneofs)
+                    d._fileLength = "fileLength";
+            }
+            if (m.seconds != null && Object.hasOwnProperty.call(m, "seconds")) {
+                d.seconds = m.seconds;
+                if (o.oneofs)
+                    d._seconds = "seconds";
+            }
+            if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey")) {
+                d.mediaKey = o.bytes === String ? $util.base64.encode(m.mediaKey, 0, m.mediaKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.mediaKey) : m.mediaKey;
+                if (o.oneofs)
+                    d._mediaKey = "mediaKey";
+            }
+            if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256")) {
+                d.fileEncSha256 = o.bytes === String ? $util.base64.encode(m.fileEncSha256, 0, m.fileEncSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileEncSha256) : m.fileEncSha256;
+                if (o.oneofs)
+                    d._fileEncSha256 = "fileEncSha256";
+            }
+            if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath")) {
+                d.directPath = m.directPath;
+                if (o.oneofs)
+                    d._directPath = "directPath";
+            }
+            if (m.mediaKeyTimestamp != null && Object.hasOwnProperty.call(m, "mediaKeyTimestamp")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.mediaKeyTimestamp = typeof m.mediaKeyTimestamp === "number" ? BigInt(m.mediaKeyTimestamp) : $util.Long.fromBits(m.mediaKeyTimestamp.low >>> 0, m.mediaKeyTimestamp.high >>> 0, false).toBigInt();
+                else if (typeof m.mediaKeyTimestamp === "number")
+                    d.mediaKeyTimestamp = o.longs === String ? String(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
+                else
+                    d.mediaKeyTimestamp = o.longs === String ? longToString(m.mediaKeyTimestamp) : o.longs === Number ? longToNumber(m.mediaKeyTimestamp) : m.mediaKeyTimestamp;
+                if (o.oneofs)
+                    d._mediaKeyTimestamp = "mediaKeyTimestamp";
+            }
+            if (m.waveform != null && Object.hasOwnProperty.call(m, "waveform")) {
+                d.waveform = o.bytes === String ? $util.base64.encode(m.waveform, 0, m.waveform.length) : o.bytes === Array ? Array.prototype.slice.call(m.waveform) : m.waveform;
+                if (o.oneofs)
+                    d._waveform = "waveform";
+            }
+            return d;
+        };
+
+        StickerAudio.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        StickerAudio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.StickerAudio";
+        };
+
+        return StickerAudio;
+    })();
+
     proto.StickerMetadata = (function() {
 
         function StickerMetadata(p) {
@@ -109439,6 +121198,7 @@ export const proto = $root.proto = (() => {
         StickerMetadata.prototype.isLottie = null;
         StickerMetadata.prototype.imageHash = null;
         StickerMetadata.prototype.isAvatarSticker = null;
+        StickerMetadata.prototype.audio = null;
 
         let $oneOfFields;
 
@@ -109526,6 +121286,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerMetadata.prototype, "_audio", {
+            get: $util.oneOfGetter($oneOfFields = ["audio"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         StickerMetadata.create = function create(properties) {
             return new StickerMetadata(properties);
         };
@@ -109565,6 +121331,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(106).string(m.imageHash);
             if (m.isAvatarSticker != null && Object.hasOwnProperty.call(m, "isAvatarSticker"))
                 w.uint32(112).bool(m.isAvatarSticker);
+            if (m.audio != null && Object.hasOwnProperty.call(m, "audio"))
+                $root.proto.StickerAudio.encode(m.audio, w.uint32(122).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -109645,6 +121413,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 14: {
                         m.isAvatarSticker = r.bool();
+                        break;
+                    }
+                case 15: {
+                        m.audio = $root.proto.StickerAudio.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -109734,6 +121506,11 @@ export const proto = $root.proto = (() => {
             }
             if (d.isAvatarSticker != null) {
                 m.isAvatarSticker = Boolean(d.isAvatarSticker);
+            }
+            if (d.audio != null) {
+                if (!$util.isObject(d.audio))
+                    throw TypeError(".proto.StickerMetadata.audio: object expected");
+                m.audio = $root.proto.StickerAudio.fromObject(d.audio, n + 1);
             }
             return m;
         };
@@ -109825,6 +121602,11 @@ export const proto = $root.proto = (() => {
                 d.isAvatarSticker = m.isAvatarSticker;
                 if (o.oneofs)
                     d._isAvatarSticker = "isAvatarSticker";
+            }
+            if (m.audio != null && Object.hasOwnProperty.call(m, "audio")) {
+                d.audio = $root.proto.StickerAudio.toObject(m.audio, o, q + 1);
+                if (o.oneofs)
+                    d._audio = "audio";
             }
             return d;
         };
@@ -110131,6 +121913,13 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.sharedDeviceAllowlistAction = null;
         SyncActionValue.prototype.contactManagerMetadataAction = null;
         SyncActionValue.prototype.businessFolderActivationAction = null;
+        SyncActionValue.prototype.groupHistoryToggleAction = null;
+        SyncActionValue.prototype.bbProPendingCustomerBaseAction = null;
+        SyncActionValue.prototype.communityNestingStateAction = null;
+        SyncActionValue.prototype.sharedDeviceSecretAction = null;
+        SyncActionValue.prototype.hatchCvmSecretAction = null;
+        SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
+        SyncActionValue.prototype.teeClusterAssignmentAction = null;
 
         let $oneOfFields;
 
@@ -110656,6 +122445,48 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_groupHistoryToggleAction", {
+            get: $util.oneOfGetter($oneOfFields = ["groupHistoryToggleAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_bbProPendingCustomerBaseAction", {
+            get: $util.oneOfGetter($oneOfFields = ["bbProPendingCustomerBaseAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_communityNestingStateAction", {
+            get: $util.oneOfGetter($oneOfFields = ["communityNestingStateAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_sharedDeviceSecretAction", {
+            get: $util.oneOfGetter($oneOfFields = ["sharedDeviceSecretAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_hatchCvmSecretAction", {
+            get: $util.oneOfGetter($oneOfFields = ["hatchCvmSecretAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_businessFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["businessFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_teeClusterAssignmentAction", {
+            get: $util.oneOfGetter($oneOfFields = ["teeClusterAssignmentAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         SyncActionValue.create = function create(properties) {
             return new SyncActionValue(properties);
         };
@@ -110841,6 +122672,20 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.ContactManagerMetadataAction.encode(m.contactManagerMetadataAction, w.uint32(762).fork(), q + 1).ldelim();
             if (m.businessFolderActivationAction != null && Object.hasOwnProperty.call(m, "businessFolderActivationAction"))
                 $root.proto.SyncActionValue.BusinessFolderActivationAction.encode(m.businessFolderActivationAction, w.uint32(770).fork(), q + 1).ldelim();
+            if (m.groupHistoryToggleAction != null && Object.hasOwnProperty.call(m, "groupHistoryToggleAction"))
+                $root.proto.SyncActionValue.GroupHistoryToggleAction.encode(m.groupHistoryToggleAction, w.uint32(778).fork(), q + 1).ldelim();
+            if (m.bbProPendingCustomerBaseAction != null && Object.hasOwnProperty.call(m, "bbProPendingCustomerBaseAction"))
+                $root.proto.SyncActionValue.BBProPendingCustomerBaseAction.encode(m.bbProPendingCustomerBaseAction, w.uint32(786).fork(), q + 1).ldelim();
+            if (m.communityNestingStateAction != null && Object.hasOwnProperty.call(m, "communityNestingStateAction"))
+                $root.proto.SyncActionValue.CommunityNestingStateAction.encode(m.communityNestingStateAction, w.uint32(794).fork(), q + 1).ldelim();
+            if (m.sharedDeviceSecretAction != null && Object.hasOwnProperty.call(m, "sharedDeviceSecretAction"))
+                $root.proto.SyncActionValue.SharedDeviceSecretAction.encode(m.sharedDeviceSecretAction, w.uint32(802).fork(), q + 1).ldelim();
+            if (m.hatchCvmSecretAction != null && Object.hasOwnProperty.call(m, "hatchCvmSecretAction"))
+                $root.proto.SyncActionValue.HatchCVMSecretAction.encode(m.hatchCvmSecretAction, w.uint32(810).fork(), q + 1).ldelim();
+            if (m.businessFolderChatPreferenceAction != null && Object.hasOwnProperty.call(m, "businessFolderChatPreferenceAction"))
+                $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(m.businessFolderChatPreferenceAction, w.uint32(818).fork(), q + 1).ldelim();
+            if (m.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(m, "teeClusterAssignmentAction"))
+                $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(m.teeClusterAssignmentAction, w.uint32(826).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -111213,6 +123058,34 @@ export const proto = $root.proto = (() => {
                     }
                 case 96: {
                         m.businessFolderActivationAction = $root.proto.SyncActionValue.BusinessFolderActivationAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 97: {
+                        m.groupHistoryToggleAction = $root.proto.SyncActionValue.GroupHistoryToggleAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 98: {
+                        m.bbProPendingCustomerBaseAction = $root.proto.SyncActionValue.BBProPendingCustomerBaseAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 99: {
+                        m.communityNestingStateAction = $root.proto.SyncActionValue.CommunityNestingStateAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 100: {
+                        m.sharedDeviceSecretAction = $root.proto.SyncActionValue.SharedDeviceSecretAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 101: {
+                        m.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 102: {
+                        m.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 103: {
+                        m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -111678,6 +123551,41 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.SyncActionValue.businessFolderActivationAction: object expected");
                 m.businessFolderActivationAction = $root.proto.SyncActionValue.BusinessFolderActivationAction.fromObject(d.businessFolderActivationAction, n + 1);
             }
+            if (d.groupHistoryToggleAction != null) {
+                if (!$util.isObject(d.groupHistoryToggleAction))
+                    throw TypeError(".proto.SyncActionValue.groupHistoryToggleAction: object expected");
+                m.groupHistoryToggleAction = $root.proto.SyncActionValue.GroupHistoryToggleAction.fromObject(d.groupHistoryToggleAction, n + 1);
+            }
+            if (d.bbProPendingCustomerBaseAction != null) {
+                if (!$util.isObject(d.bbProPendingCustomerBaseAction))
+                    throw TypeError(".proto.SyncActionValue.bbProPendingCustomerBaseAction: object expected");
+                m.bbProPendingCustomerBaseAction = $root.proto.SyncActionValue.BBProPendingCustomerBaseAction.fromObject(d.bbProPendingCustomerBaseAction, n + 1);
+            }
+            if (d.communityNestingStateAction != null) {
+                if (!$util.isObject(d.communityNestingStateAction))
+                    throw TypeError(".proto.SyncActionValue.communityNestingStateAction: object expected");
+                m.communityNestingStateAction = $root.proto.SyncActionValue.CommunityNestingStateAction.fromObject(d.communityNestingStateAction, n + 1);
+            }
+            if (d.sharedDeviceSecretAction != null) {
+                if (!$util.isObject(d.sharedDeviceSecretAction))
+                    throw TypeError(".proto.SyncActionValue.sharedDeviceSecretAction: object expected");
+                m.sharedDeviceSecretAction = $root.proto.SyncActionValue.SharedDeviceSecretAction.fromObject(d.sharedDeviceSecretAction, n + 1);
+            }
+            if (d.hatchCvmSecretAction != null) {
+                if (!$util.isObject(d.hatchCvmSecretAction))
+                    throw TypeError(".proto.SyncActionValue.hatchCvmSecretAction: object expected");
+                m.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.fromObject(d.hatchCvmSecretAction, n + 1);
+            }
+            if (d.businessFolderChatPreferenceAction != null) {
+                if (!$util.isObject(d.businessFolderChatPreferenceAction))
+                    throw TypeError(".proto.SyncActionValue.businessFolderChatPreferenceAction: object expected");
+                m.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(d.businessFolderChatPreferenceAction, n + 1);
+            }
+            if (d.teeClusterAssignmentAction != null) {
+                if (!$util.isObject(d.teeClusterAssignmentAction))
+                    throw TypeError(".proto.SyncActionValue.teeClusterAssignmentAction: object expected");
+                m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.fromObject(d.teeClusterAssignmentAction, n + 1);
+            }
             return m;
         };
 
@@ -112128,6 +124036,41 @@ export const proto = $root.proto = (() => {
                 d.businessFolderActivationAction = $root.proto.SyncActionValue.BusinessFolderActivationAction.toObject(m.businessFolderActivationAction, o, q + 1);
                 if (o.oneofs)
                     d._businessFolderActivationAction = "businessFolderActivationAction";
+            }
+            if (m.groupHistoryToggleAction != null && Object.hasOwnProperty.call(m, "groupHistoryToggleAction")) {
+                d.groupHistoryToggleAction = $root.proto.SyncActionValue.GroupHistoryToggleAction.toObject(m.groupHistoryToggleAction, o, q + 1);
+                if (o.oneofs)
+                    d._groupHistoryToggleAction = "groupHistoryToggleAction";
+            }
+            if (m.bbProPendingCustomerBaseAction != null && Object.hasOwnProperty.call(m, "bbProPendingCustomerBaseAction")) {
+                d.bbProPendingCustomerBaseAction = $root.proto.SyncActionValue.BBProPendingCustomerBaseAction.toObject(m.bbProPendingCustomerBaseAction, o, q + 1);
+                if (o.oneofs)
+                    d._bbProPendingCustomerBaseAction = "bbProPendingCustomerBaseAction";
+            }
+            if (m.communityNestingStateAction != null && Object.hasOwnProperty.call(m, "communityNestingStateAction")) {
+                d.communityNestingStateAction = $root.proto.SyncActionValue.CommunityNestingStateAction.toObject(m.communityNestingStateAction, o, q + 1);
+                if (o.oneofs)
+                    d._communityNestingStateAction = "communityNestingStateAction";
+            }
+            if (m.sharedDeviceSecretAction != null && Object.hasOwnProperty.call(m, "sharedDeviceSecretAction")) {
+                d.sharedDeviceSecretAction = $root.proto.SyncActionValue.SharedDeviceSecretAction.toObject(m.sharedDeviceSecretAction, o, q + 1);
+                if (o.oneofs)
+                    d._sharedDeviceSecretAction = "sharedDeviceSecretAction";
+            }
+            if (m.hatchCvmSecretAction != null && Object.hasOwnProperty.call(m, "hatchCvmSecretAction")) {
+                d.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.toObject(m.hatchCvmSecretAction, o, q + 1);
+                if (o.oneofs)
+                    d._hatchCvmSecretAction = "hatchCvmSecretAction";
+            }
+            if (m.businessFolderChatPreferenceAction != null && Object.hasOwnProperty.call(m, "businessFolderChatPreferenceAction")) {
+                d.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(m.businessFolderChatPreferenceAction, o, q + 1);
+                if (o.oneofs)
+                    d._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
+            }
+            if (m.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(m, "teeClusterAssignmentAction")) {
+                d.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(m.teeClusterAssignmentAction, o, q + 1);
+                if (o.oneofs)
+                    d._teeClusterAssignmentAction = "teeClusterAssignmentAction";
             }
             return d;
         };
@@ -112988,6 +124931,127 @@ export const proto = $root.proto = (() => {
             })();
 
             return AvatarUpdatedAction;
+        })();
+
+        SyncActionValue.BBProPendingCustomerBaseAction = (function() {
+
+            function BBProPendingCustomerBaseAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            BBProPendingCustomerBaseAction.prototype.pending = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(BBProPendingCustomerBaseAction.prototype, "_pending", {
+                get: $util.oneOfGetter($oneOfFields = ["pending"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            BBProPendingCustomerBaseAction.create = function create(properties) {
+                return new BBProPendingCustomerBaseAction(properties);
+            };
+
+            BBProPendingCustomerBaseAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.pending != null && Object.hasOwnProperty.call(m, "pending"))
+                    w.uint32(8).bool(m.pending);
+                return w;
+            };
+
+            BBProPendingCustomerBaseAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.BBProPendingCustomerBaseAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.pending = r.bool();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            BBProPendingCustomerBaseAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.BBProPendingCustomerBaseAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.BBProPendingCustomerBaseAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.BBProPendingCustomerBaseAction();
+                if (d.pending != null) {
+                    m.pending = Boolean(d.pending);
+                }
+                return m;
+            };
+
+            BBProPendingCustomerBaseAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.pending != null && Object.hasOwnProperty.call(m, "pending")) {
+                    d.pending = m.pending;
+                    if (o.oneofs)
+                        d._pending = "pending";
+                }
+                return d;
+            };
+
+            BBProPendingCustomerBaseAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            BBProPendingCustomerBaseAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.BBProPendingCustomerBaseAction";
+            };
+
+            return BBProPendingCustomerBaseAction;
         })();
 
         SyncActionValue.BizAISettingsNudgeAction = (function() {
@@ -114745,6 +126809,157 @@ export const proto = $root.proto = (() => {
             return BusinessFolderActivationAction;
         })();
 
+        SyncActionValue.BusinessFolderChatPreferenceAction = (function() {
+
+            function BusinessFolderChatPreferenceAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            BusinessFolderChatPreferenceAction.prototype.preference = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(BusinessFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            BusinessFolderChatPreferenceAction.create = function create(properties) {
+                return new BusinessFolderChatPreferenceAction(properties);
+            };
+
+            BusinessFolderChatPreferenceAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.preference != null && Object.hasOwnProperty.call(m, "preference"))
+                    w.uint32(8).int32(m.preference);
+                return w;
+            };
+
+            BusinessFolderChatPreferenceAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.preference = r.int32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            BusinessFolderChatPreferenceAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.BusinessFolderChatPreferenceAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction();
+                switch (d.preference) {
+                default:
+                    if (typeof d.preference === "number") {
+                        m.preference = d.preference;
+                        break;
+                    }
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    m.preference = 0;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
+                case 1:
+                    m.preference = 1;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":
+                case 2:
+                    m.preference = 2;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS":
+                case 3:
+                    m.preference = 3;
+                    break;
+                }
+                return m;
+            };
+
+            BusinessFolderChatPreferenceAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.preference != null && Object.hasOwnProperty.call(m, "preference")) {
+                    d.preference = o.enums === String ? $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[m.preference] === undefined ? m.preference : $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[m.preference] : m.preference;
+                    if (o.oneofs)
+                        d._preference = "preference";
+                }
+                return d;
+            };
+
+            BusinessFolderChatPreferenceAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            BusinessFolderChatPreferenceAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.BusinessFolderChatPreferenceAction";
+            };
+
+            BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
+                values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
+                values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
+                return values;
+            })();
+
+            return BusinessFolderChatPreferenceAction;
+        })();
+
         SyncActionValue.CallLogAction = (function() {
 
             function CallLogAction(p) {
@@ -115366,6 +127581,152 @@ export const proto = $root.proto = (() => {
             return CoexV2VersionAction;
         })();
 
+        SyncActionValue.CommunityNestingStateAction = (function() {
+
+            function CommunityNestingStateAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            CommunityNestingStateAction.prototype.nestingState = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(CommunityNestingStateAction.prototype, "_nestingState", {
+                get: $util.oneOfGetter($oneOfFields = ["nestingState"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            CommunityNestingStateAction.create = function create(properties) {
+                return new CommunityNestingStateAction(properties);
+            };
+
+            CommunityNestingStateAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.nestingState != null && Object.hasOwnProperty.call(m, "nestingState"))
+                    w.uint32(8).int32(m.nestingState);
+                return w;
+            };
+
+            CommunityNestingStateAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.CommunityNestingStateAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.nestingState = r.int32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            CommunityNestingStateAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.CommunityNestingStateAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.CommunityNestingStateAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.CommunityNestingStateAction();
+                switch (d.nestingState) {
+                default:
+                    if (typeof d.nestingState === "number") {
+                        m.nestingState = d.nestingState;
+                        break;
+                    }
+                    break;
+                case "PLATFORM_DEFAULT":
+                case 0:
+                    m.nestingState = 0;
+                    break;
+                case "NESTED":
+                case 1:
+                    m.nestingState = 1;
+                    break;
+                case "UNNESTED":
+                case 2:
+                    m.nestingState = 2;
+                    break;
+                }
+                return m;
+            };
+
+            CommunityNestingStateAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.nestingState != null && Object.hasOwnProperty.call(m, "nestingState")) {
+                    d.nestingState = o.enums === String ? $root.proto.SyncActionValue.CommunityNestingStateAction.NestingState[m.nestingState] === undefined ? m.nestingState : $root.proto.SyncActionValue.CommunityNestingStateAction.NestingState[m.nestingState] : m.nestingState;
+                    if (o.oneofs)
+                        d._nestingState = "nestingState";
+                }
+                return d;
+            };
+
+            CommunityNestingStateAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            CommunityNestingStateAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.CommunityNestingStateAction";
+            };
+
+            CommunityNestingStateAction.NestingState = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "PLATFORM_DEFAULT"] = 0;
+                values[valuesById[1] = "NESTED"] = 1;
+                values[valuesById[2] = "UNNESTED"] = 2;
+                return values;
+            })();
+
+            return CommunityNestingStateAction;
+        })();
+
         SyncActionValue.ContactAction = (function() {
 
             function ContactAction(p) {
@@ -115381,6 +127742,8 @@ export const proto = $root.proto = (() => {
             ContactAction.prototype.saveOnPrimaryAddressbook = null;
             ContactAction.prototype.pnJid = null;
             ContactAction.prototype.username = null;
+            ContactAction.prototype.birthday = null;
+            ContactAction.prototype.nonE2EeType = null;
 
             let $oneOfFields;
 
@@ -115420,6 +127783,18 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ContactAction.prototype, "_birthday", {
+                get: $util.oneOfGetter($oneOfFields = ["birthday"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ContactAction.prototype, "_nonE2EeType", {
+                get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             ContactAction.create = function create(properties) {
                 return new ContactAction(properties);
             };
@@ -115443,6 +127818,10 @@ export const proto = $root.proto = (() => {
                     w.uint32(42).string(m.pnJid);
                 if (m.username != null && Object.hasOwnProperty.call(m, "username"))
                     w.uint32(50).string(m.username);
+                if (m.birthday != null && Object.hasOwnProperty.call(m, "birthday"))
+                    w.uint32(58).string(m.birthday);
+                if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType"))
+                    w.uint32(64).int32(m.nonE2EeType);
                 return w;
             };
 
@@ -115493,6 +127872,14 @@ export const proto = $root.proto = (() => {
                             m.username = r.string();
                             break;
                         }
+                    case 7: {
+                            m.birthday = r.string();
+                            break;
+                        }
+                    case 8: {
+                            m.nonE2EeType = r.int32();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -115534,6 +127921,12 @@ export const proto = $root.proto = (() => {
                 if (d.username != null) {
                     m.username = String(d.username);
                 }
+                if (d.birthday != null) {
+                    m.birthday = String(d.birthday);
+                }
+                if (d.nonE2EeType != null) {
+                    m.nonE2EeType = d.nonE2EeType | 0;
+                }
                 return m;
             };
 
@@ -115574,6 +127967,16 @@ export const proto = $root.proto = (() => {
                     d.username = m.username;
                     if (o.oneofs)
                         d._username = "username";
+                }
+                if (m.birthday != null && Object.hasOwnProperty.call(m, "birthday")) {
+                    d.birthday = m.birthday;
+                    if (o.oneofs)
+                        d._birthday = "birthday";
+                }
+                if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType")) {
+                    d.nonE2EeType = m.nonE2EeType;
+                    if (o.oneofs)
+                        d._nonE2EeType = "nonE2EeType";
                 }
                 return d;
             };
@@ -117710,6 +130113,309 @@ export const proto = $root.proto = (() => {
             return FavoritesAction;
         })();
 
+        SyncActionValue.GroupHistoryToggleAction = (function() {
+
+            function GroupHistoryToggleAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            GroupHistoryToggleAction.prototype.groupHistoryToggleMode = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(GroupHistoryToggleAction.prototype, "_groupHistoryToggleMode", {
+                get: $util.oneOfGetter($oneOfFields = ["groupHistoryToggleMode"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            GroupHistoryToggleAction.create = function create(properties) {
+                return new GroupHistoryToggleAction(properties);
+            };
+
+            GroupHistoryToggleAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.groupHistoryToggleMode != null && Object.hasOwnProperty.call(m, "groupHistoryToggleMode"))
+                    w.uint32(8).int32(m.groupHistoryToggleMode);
+                return w;
+            };
+
+            GroupHistoryToggleAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.GroupHistoryToggleAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.groupHistoryToggleMode = r.int32();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            GroupHistoryToggleAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.GroupHistoryToggleAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.GroupHistoryToggleAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.GroupHistoryToggleAction();
+                switch (d.groupHistoryToggleMode) {
+                default:
+                    if (typeof d.groupHistoryToggleMode === "number") {
+                        m.groupHistoryToggleMode = d.groupHistoryToggleMode;
+                        break;
+                    }
+                    break;
+                case "GROUP_HISTORY_TOGGLE_MODE_UNKNOWN":
+                case 0:
+                    m.groupHistoryToggleMode = 0;
+                    break;
+                case "GROUP_HISTORY_TOGGLE_MODE_ON":
+                case 1:
+                    m.groupHistoryToggleMode = 1;
+                    break;
+                case "GROUP_HISTORY_TOGGLE_MODE_OFF":
+                case 2:
+                    m.groupHistoryToggleMode = 2;
+                    break;
+                }
+                return m;
+            };
+
+            GroupHistoryToggleAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.groupHistoryToggleMode != null && Object.hasOwnProperty.call(m, "groupHistoryToggleMode")) {
+                    d.groupHistoryToggleMode = o.enums === String ? $root.proto.SyncActionValue.GroupHistoryToggleAction.GroupHistoryToggleMode[m.groupHistoryToggleMode] === undefined ? m.groupHistoryToggleMode : $root.proto.SyncActionValue.GroupHistoryToggleAction.GroupHistoryToggleMode[m.groupHistoryToggleMode] : m.groupHistoryToggleMode;
+                    if (o.oneofs)
+                        d._groupHistoryToggleMode = "groupHistoryToggleMode";
+                }
+                return d;
+            };
+
+            GroupHistoryToggleAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            GroupHistoryToggleAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.GroupHistoryToggleAction";
+            };
+
+            GroupHistoryToggleAction.GroupHistoryToggleMode = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "GROUP_HISTORY_TOGGLE_MODE_UNKNOWN"] = 0;
+                values[valuesById[1] = "GROUP_HISTORY_TOGGLE_MODE_ON"] = 1;
+                values[valuesById[2] = "GROUP_HISTORY_TOGGLE_MODE_OFF"] = 2;
+                return values;
+            })();
+
+            return GroupHistoryToggleAction;
+        })();
+
+        SyncActionValue.HatchCVMSecretAction = (function() {
+
+            function HatchCVMSecretAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            HatchCVMSecretAction.prototype.secret = null;
+            HatchCVMSecretAction.prototype.generation = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HatchCVMSecretAction.prototype, "_secret", {
+                get: $util.oneOfGetter($oneOfFields = ["secret"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HatchCVMSecretAction.prototype, "_generation", {
+                get: $util.oneOfGetter($oneOfFields = ["generation"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            HatchCVMSecretAction.create = function create(properties) {
+                return new HatchCVMSecretAction(properties);
+            };
+
+            HatchCVMSecretAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.secret != null && Object.hasOwnProperty.call(m, "secret"))
+                    w.uint32(10).bytes(m.secret);
+                if (m.generation != null && Object.hasOwnProperty.call(m, "generation"))
+                    w.uint32(16).int64(m.generation);
+                return w;
+            };
+
+            HatchCVMSecretAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.HatchCVMSecretAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.secret = r.bytes();
+                            break;
+                        }
+                    case 2: {
+                            m.generation = r.int64();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            HatchCVMSecretAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.HatchCVMSecretAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.HatchCVMSecretAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.HatchCVMSecretAction();
+                if (d.secret != null) {
+                    if (typeof d.secret === "string")
+                        $util.base64.decode(d.secret, m.secret = $util.newBuffer($util.base64.length(d.secret)), 0);
+                    else if (d.secret.length >= 0)
+                        m.secret = d.secret;
+                }
+                if (d.generation != null) {
+                    if ($util.Long)
+                        m.generation = $util.Long.fromValue(d.generation, false);
+                    else if (typeof d.generation === "string")
+                        m.generation = parseInt(d.generation, 10);
+                    else if (typeof d.generation === "number")
+                        m.generation = d.generation;
+                    else if (typeof d.generation === "object")
+                        m.generation = new $util.LongBits(d.generation.low >>> 0, d.generation.high >>> 0).toNumber();
+                }
+                return m;
+            };
+
+            HatchCVMSecretAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.secret != null && Object.hasOwnProperty.call(m, "secret")) {
+                    d.secret = o.bytes === String ? $util.base64.encode(m.secret, 0, m.secret.length) : o.bytes === Array ? Array.prototype.slice.call(m.secret) : m.secret;
+                    if (o.oneofs)
+                        d._secret = "secret";
+                }
+                if (m.generation != null && Object.hasOwnProperty.call(m, "generation")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.generation = typeof m.generation === "number" ? BigInt(m.generation) : $util.Long.fromBits(m.generation.low >>> 0, m.generation.high >>> 0, false).toBigInt();
+                    else if (typeof m.generation === "number")
+                        d.generation = o.longs === String ? String(m.generation) : m.generation;
+                    else
+                        d.generation = o.longs === String ? longToString(m.generation) : o.longs === Number ? longToNumber(m.generation) : m.generation;
+                    if (o.oneofs)
+                        d._generation = "generation";
+                }
+                return d;
+            };
+
+            HatchCVMSecretAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            HatchCVMSecretAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.HatchCVMSecretAction";
+            };
+
+            return HatchCVMSecretAction;
+        })();
+
         SyncActionValue.InteractiveMessageAction = (function() {
 
             function InteractiveMessageAction(p) {
@@ -118416,6 +131122,18 @@ export const proto = $root.proto = (() => {
                 case 17:
                     m.type = 17;
                     break;
+                case "REQUESTS":
+                case 18:
+                    m.type = 18;
+                    break;
+                case "BUSINESS":
+                case 19:
+                    m.type = 19;
+                    break;
+                case "ONE_ON_ONE":
+                case 20:
+                    m.type = 20;
+                    break;
                 }
                 if (d.isImmutable != null) {
                     m.isImmutable = Boolean(d.isImmutable);
@@ -118525,6 +131243,9 @@ export const proto = $root.proto = (() => {
                 values[valuesById[15] = "THIRD_PARTY"] = 15;
                 values[valuesById[16] = "LEAD"] = 16;
                 values[valuesById[17] = "MENTIONS_AND_REPLIES"] = 17;
+                values[valuesById[18] = "REQUESTS"] = 18;
+                values[valuesById[19] = "BUSINESS"] = 19;
+                values[valuesById[20] = "ONE_ON_ONE"] = 20;
                 return values;
             })();
 
@@ -118804,6 +131525,8 @@ export const proto = $root.proto = (() => {
             LidContactAction.prototype.fullName = null;
             LidContactAction.prototype.firstName = null;
             LidContactAction.prototype.username = null;
+            LidContactAction.prototype.birthday = null;
+            LidContactAction.prototype.nonE2EeType = null;
 
             let $oneOfFields;
 
@@ -118825,6 +131548,18 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(LidContactAction.prototype, "_birthday", {
+                get: $util.oneOfGetter($oneOfFields = ["birthday"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(LidContactAction.prototype, "_nonE2EeType", {
+                get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             LidContactAction.create = function create(properties) {
                 return new LidContactAction(properties);
             };
@@ -118842,6 +131577,10 @@ export const proto = $root.proto = (() => {
                     w.uint32(18).string(m.firstName);
                 if (m.username != null && Object.hasOwnProperty.call(m, "username"))
                     w.uint32(26).string(m.username);
+                if (m.birthday != null && Object.hasOwnProperty.call(m, "birthday"))
+                    w.uint32(34).string(m.birthday);
+                if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType"))
+                    w.uint32(40).int32(m.nonE2EeType);
                 return w;
             };
 
@@ -118880,6 +131619,14 @@ export const proto = $root.proto = (() => {
                             m.username = r.string();
                             break;
                         }
+                    case 4: {
+                            m.birthday = r.string();
+                            break;
+                        }
+                    case 5: {
+                            m.nonE2EeType = r.int32();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -118912,6 +131659,12 @@ export const proto = $root.proto = (() => {
                 if (d.username != null) {
                     m.username = String(d.username);
                 }
+                if (d.birthday != null) {
+                    m.birthday = String(d.birthday);
+                }
+                if (d.nonE2EeType != null) {
+                    m.nonE2EeType = d.nonE2EeType | 0;
+                }
                 return m;
             };
 
@@ -118937,6 +131690,16 @@ export const proto = $root.proto = (() => {
                     d.username = m.username;
                     if (o.oneofs)
                         d._username = "username";
+                }
+                if (m.birthday != null && Object.hasOwnProperty.call(m, "birthday")) {
+                    d.birthday = m.birthday;
+                    if (o.oneofs)
+                        d._birthday = "birthday";
+                }
+                if (m.nonE2EeType != null && Object.hasOwnProperty.call(m, "nonE2EeType")) {
+                    d.nonE2EeType = m.nonE2EeType;
+                    if (o.oneofs)
+                        d._nonE2EeType = "nonE2EeType";
                 }
                 return d;
             };
@@ -123372,6 +136135,7 @@ export const proto = $root.proto = (() => {
             SettingsSyncAction.prototype.chatThemeId = null;
             SettingsSyncAction.prototype.colorSchemeId = null;
             SettingsSyncAction.prototype.stockWallpaperImageId = null;
+            SettingsSyncAction.prototype.mediaAutoDownloadQuality = null;
 
             let $oneOfFields;
 
@@ -123579,6 +136343,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(SettingsSyncAction.prototype, "_mediaAutoDownloadQuality", {
+                get: $util.oneOfGetter($oneOfFields = ["mediaAutoDownloadQuality"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             SettingsSyncAction.create = function create(properties) {
                 return new SettingsSyncAction(properties);
             };
@@ -123658,6 +136428,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(266).string(m.colorSchemeId);
                 if (m.stockWallpaperImageId != null && Object.hasOwnProperty.call(m, "stockWallpaperImageId"))
                     w.uint32(274).string(m.stockWallpaperImageId);
+                if (m.mediaAutoDownloadQuality != null && Object.hasOwnProperty.call(m, "mediaAutoDownloadQuality"))
+                    w.uint32(280).int32(m.mediaAutoDownloadQuality);
                 return w;
             };
 
@@ -123818,6 +136590,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 34: {
                             m.stockWallpaperImageId = r.string();
+                            break;
+                        }
+                    case 35: {
+                            m.mediaAutoDownloadQuality = r.int32();
                             break;
                         }
                     default:
@@ -124004,6 +136780,30 @@ export const proto = $root.proto = (() => {
                 if (d.stockWallpaperImageId != null) {
                     m.stockWallpaperImageId = String(d.stockWallpaperImageId);
                 }
+                switch (d.mediaAutoDownloadQuality) {
+                default:
+                    if (typeof d.mediaAutoDownloadQuality === "number") {
+                        m.mediaAutoDownloadQuality = d.mediaAutoDownloadQuality;
+                        break;
+                    }
+                    break;
+                case "MEDIA_AUTO_DOWNLOAD_QUALITY_UNKNOWN":
+                case 0:
+                    m.mediaAutoDownloadQuality = 0;
+                    break;
+                case "MEDIA_AUTO_DOWNLOAD_QUALITY_STANDARD":
+                case 1:
+                    m.mediaAutoDownloadQuality = 1;
+                    break;
+                case "MEDIA_AUTO_DOWNLOAD_QUALITY_HD":
+                case 2:
+                    m.mediaAutoDownloadQuality = 2;
+                    break;
+                case "MEDIA_AUTO_DOWNLOAD_QUALITY_AUTO":
+                case 3:
+                    m.mediaAutoDownloadQuality = 3;
+                    break;
+                }
                 return m;
             };
 
@@ -124185,6 +136985,11 @@ export const proto = $root.proto = (() => {
                     if (o.oneofs)
                         d._stockWallpaperImageId = "stockWallpaperImageId";
                 }
+                if (m.mediaAutoDownloadQuality != null && Object.hasOwnProperty.call(m, "mediaAutoDownloadQuality")) {
+                    d.mediaAutoDownloadQuality = o.enums === String ? $root.proto.SyncActionValue.SettingsSyncAction.MediaAutoDownloadQualitySetting[m.mediaAutoDownloadQuality] === undefined ? m.mediaAutoDownloadQuality : $root.proto.SyncActionValue.SettingsSyncAction.MediaAutoDownloadQualitySetting[m.mediaAutoDownloadQuality] : m.mediaAutoDownloadQuality;
+                    if (o.oneofs)
+                        d._mediaAutoDownloadQuality = "mediaAutoDownloadQuality";
+                }
                 return d;
             };
 
@@ -124205,6 +137010,15 @@ export const proto = $root.proto = (() => {
                 values[valuesById[1] = "ALWAYS"] = 1;
                 values[valuesById[2] = "NEVER"] = 2;
                 values[valuesById[3] = "ONLY_WHEN_APP_IS_OPEN"] = 3;
+                return values;
+            })();
+
+            SettingsSyncAction.MediaAutoDownloadQualitySetting = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "MEDIA_AUTO_DOWNLOAD_QUALITY_UNKNOWN"] = 0;
+                values[valuesById[1] = "MEDIA_AUTO_DOWNLOAD_QUALITY_STANDARD"] = 1;
+                values[valuesById[2] = "MEDIA_AUTO_DOWNLOAD_QUALITY_HD"] = 2;
+                values[valuesById[3] = "MEDIA_AUTO_DOWNLOAD_QUALITY_AUTO"] = 3;
                 return values;
             })();
 
@@ -124253,6 +137067,7 @@ export const proto = $root.proto = (() => {
                 values[valuesById[32] = "CHAT_THEME_ID"] = 32;
                 values[valuesById[33] = "COLOR_SCHEME_ID"] = 33;
                 values[valuesById[34] = "STOCK_WALLPAPER_IMAGE_ID"] = 34;
+                values[valuesById[35] = "MEDIA_AUTO_DOWNLOAD_QUALITY"] = 35;
                 return values;
             })();
 
@@ -124388,6 +137203,163 @@ export const proto = $root.proto = (() => {
             };
 
             return SharedDeviceAllowlistAction;
+        })();
+
+        SyncActionValue.SharedDeviceSecretAction = (function() {
+
+            function SharedDeviceSecretAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            SharedDeviceSecretAction.prototype.secret = null;
+            SharedDeviceSecretAction.prototype.ttlMs = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(SharedDeviceSecretAction.prototype, "_secret", {
+                get: $util.oneOfGetter($oneOfFields = ["secret"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(SharedDeviceSecretAction.prototype, "_ttlMs", {
+                get: $util.oneOfGetter($oneOfFields = ["ttlMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            SharedDeviceSecretAction.create = function create(properties) {
+                return new SharedDeviceSecretAction(properties);
+            };
+
+            SharedDeviceSecretAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.secret != null && Object.hasOwnProperty.call(m, "secret"))
+                    w.uint32(10).bytes(m.secret);
+                if (m.ttlMs != null && Object.hasOwnProperty.call(m, "ttlMs"))
+                    w.uint32(16).int64(m.ttlMs);
+                return w;
+            };
+
+            SharedDeviceSecretAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.SharedDeviceSecretAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.secret = r.bytes();
+                            break;
+                        }
+                    case 2: {
+                            m.ttlMs = r.int64();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            SharedDeviceSecretAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.SharedDeviceSecretAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.SharedDeviceSecretAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.SharedDeviceSecretAction();
+                if (d.secret != null) {
+                    if (typeof d.secret === "string")
+                        $util.base64.decode(d.secret, m.secret = $util.newBuffer($util.base64.length(d.secret)), 0);
+                    else if (d.secret.length >= 0)
+                        m.secret = d.secret;
+                }
+                if (d.ttlMs != null) {
+                    if ($util.Long)
+                        m.ttlMs = $util.Long.fromValue(d.ttlMs, false);
+                    else if (typeof d.ttlMs === "string")
+                        m.ttlMs = parseInt(d.ttlMs, 10);
+                    else if (typeof d.ttlMs === "number")
+                        m.ttlMs = d.ttlMs;
+                    else if (typeof d.ttlMs === "object")
+                        m.ttlMs = new $util.LongBits(d.ttlMs.low >>> 0, d.ttlMs.high >>> 0).toNumber();
+                }
+                return m;
+            };
+
+            SharedDeviceSecretAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.secret != null && Object.hasOwnProperty.call(m, "secret")) {
+                    d.secret = o.bytes === String ? $util.base64.encode(m.secret, 0, m.secret.length) : o.bytes === Array ? Array.prototype.slice.call(m.secret) : m.secret;
+                    if (o.oneofs)
+                        d._secret = "secret";
+                }
+                if (m.ttlMs != null && Object.hasOwnProperty.call(m, "ttlMs")) {
+                    if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                        d.ttlMs = typeof m.ttlMs === "number" ? BigInt(m.ttlMs) : $util.Long.fromBits(m.ttlMs.low >>> 0, m.ttlMs.high >>> 0, false).toBigInt();
+                    else if (typeof m.ttlMs === "number")
+                        d.ttlMs = o.longs === String ? String(m.ttlMs) : m.ttlMs;
+                    else
+                        d.ttlMs = o.longs === String ? longToString(m.ttlMs) : o.longs === Number ? longToNumber(m.ttlMs) : m.ttlMs;
+                    if (o.oneofs)
+                        d._ttlMs = "ttlMs";
+                }
+                return d;
+            };
+
+            SharedDeviceSecretAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            SharedDeviceSecretAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.SharedDeviceSecretAction";
+            };
+
+            return SharedDeviceSecretAction;
         })();
 
         SyncActionValue.StarAction = (function() {
@@ -125189,6 +138161,7 @@ export const proto = $root.proto = (() => {
             StickerAction.prototype.isLottie = null;
             StickerAction.prototype.imageHash = null;
             StickerAction.prototype.isAvatarSticker = null;
+            StickerAction.prototype.audio = null;
 
             let $oneOfFields;
 
@@ -125270,6 +138243,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerAction.prototype, "_audio", {
+                get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             StickerAction.create = function create(properties) {
                 return new StickerAction(properties);
             };
@@ -125307,6 +138286,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(98).string(m.imageHash);
                 if (m.isAvatarSticker != null && Object.hasOwnProperty.call(m, "isAvatarSticker"))
                     w.uint32(104).bool(m.isAvatarSticker);
+                if (m.audio != null && Object.hasOwnProperty.call(m, "audio"))
+                    $root.proto.StickerAudio.encode(m.audio, w.uint32(114).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -125385,6 +138366,10 @@ export const proto = $root.proto = (() => {
                             m.isAvatarSticker = r.bool();
                             break;
                         }
+                    case 14: {
+                            m.audio = $root.proto.StickerAudio.decode(r, r.uint32(), undefined, n + 1);
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -125459,6 +138444,11 @@ export const proto = $root.proto = (() => {
                 }
                 if (d.isAvatarSticker != null) {
                     m.isAvatarSticker = Boolean(d.isAvatarSticker);
+                }
+                if (d.audio != null) {
+                    if (!$util.isObject(d.audio))
+                        throw TypeError(".proto.SyncActionValue.StickerAction.audio: object expected");
+                    m.audio = $root.proto.StickerAudio.fromObject(d.audio, n + 1);
                 }
                 return m;
             };
@@ -125540,6 +138530,11 @@ export const proto = $root.proto = (() => {
                     d.isAvatarSticker = m.isAvatarSticker;
                     if (o.oneofs)
                         d._isAvatarSticker = "isAvatarSticker";
+                }
+                if (m.audio != null && Object.hasOwnProperty.call(m, "audio")) {
+                    d.audio = $root.proto.StickerAudio.toObject(m.audio, o, q + 1);
+                    if (o.oneofs)
+                        d._audio = "audio";
                 }
                 return d;
             };
@@ -126744,6 +139739,175 @@ export const proto = $root.proto = (() => {
             return SyncActionMessageRange;
         })();
 
+        SyncActionValue.TeeClusterAssignmentAction = (function() {
+
+            function TeeClusterAssignmentAction(p) {
+                if (p)
+                    for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            }
+
+            TeeClusterAssignmentAction.prototype.clusterId = null;
+            TeeClusterAssignmentAction.prototype.membershipPublicKey = null;
+            TeeClusterAssignmentAction.prototype.tier = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_clusterId", {
+                get: $util.oneOfGetter($oneOfFields = ["clusterId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_membershipPublicKey", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipPublicKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_tier", {
+                get: $util.oneOfGetter($oneOfFields = ["tier"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            TeeClusterAssignmentAction.create = function create(properties) {
+                return new TeeClusterAssignmentAction(properties);
+            };
+
+            TeeClusterAssignmentAction.encode = function encode(m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (m.clusterId != null && Object.hasOwnProperty.call(m, "clusterId"))
+                    w.uint32(10).bytes(m.clusterId);
+                if (m.membershipPublicKey != null && Object.hasOwnProperty.call(m, "membershipPublicKey"))
+                    w.uint32(18).bytes(m.membershipPublicKey);
+                if (m.tier != null && Object.hasOwnProperty.call(m, "tier"))
+                    w.uint32(26).string(m.tier);
+                return w;
+            };
+
+            TeeClusterAssignmentAction.decode = function decode(r, l, e, n) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (n === undefined)
+                    n = 0;
+                if (n > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var c, m;
+                if (l === undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                while (r.pos < c) {
+                    var t = r.uint32();
+                    if (t === e)
+                        break;
+                    switch (t >>> 3) {
+                    case 1: {
+                            m.clusterId = r.bytes();
+                            break;
+                        }
+                    case 2: {
+                            m.membershipPublicKey = r.bytes();
+                            break;
+                        }
+                    case 3: {
+                            m.tier = r.string();
+                            break;
+                        }
+                    default:
+                        r.skipType(t & 7, n);
+                        break;
+                    }
+                }
+                if (l !== undefined) {
+                    if (r.pos !== c)
+                        throw RangeError("index out of range");
+                    r.len = l;
+                }
+                return m;
+            };
+
+            TeeClusterAssignmentAction.fromObject = function fromObject(d, n) {
+                if (d instanceof $root.proto.SyncActionValue.TeeClusterAssignmentAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw TypeError(".proto.SyncActionValue.TeeClusterAssignmentAction: object expected");
+                if (n === undefined)
+                    n = 0;
+                if (n > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                var m = new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                if (d.clusterId != null) {
+                    if (typeof d.clusterId === "string")
+                        $util.base64.decode(d.clusterId, m.clusterId = $util.newBuffer($util.base64.length(d.clusterId)), 0);
+                    else if (d.clusterId.length >= 0)
+                        m.clusterId = d.clusterId;
+                }
+                if (d.membershipPublicKey != null) {
+                    if (typeof d.membershipPublicKey === "string")
+                        $util.base64.decode(d.membershipPublicKey, m.membershipPublicKey = $util.newBuffer($util.base64.length(d.membershipPublicKey)), 0);
+                    else if (d.membershipPublicKey.length >= 0)
+                        m.membershipPublicKey = d.membershipPublicKey;
+                }
+                if (d.tier != null) {
+                    m.tier = String(d.tier);
+                }
+                return m;
+            };
+
+            TeeClusterAssignmentAction.toObject = function toObject(m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                var d = {};
+                if (m.clusterId != null && Object.hasOwnProperty.call(m, "clusterId")) {
+                    d.clusterId = o.bytes === String ? $util.base64.encode(m.clusterId, 0, m.clusterId.length) : o.bytes === Array ? Array.prototype.slice.call(m.clusterId) : m.clusterId;
+                    if (o.oneofs)
+                        d._clusterId = "clusterId";
+                }
+                if (m.membershipPublicKey != null && Object.hasOwnProperty.call(m, "membershipPublicKey")) {
+                    d.membershipPublicKey = o.bytes === String ? $util.base64.encode(m.membershipPublicKey, 0, m.membershipPublicKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.membershipPublicKey) : m.membershipPublicKey;
+                    if (o.oneofs)
+                        d._membershipPublicKey = "membershipPublicKey";
+                }
+                if (m.tier != null && Object.hasOwnProperty.call(m, "tier")) {
+                    d.tier = m.tier;
+                    if (o.oneofs)
+                        d._tier = "tier";
+                }
+                return d;
+            };
+
+            TeeClusterAssignmentAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            TeeClusterAssignmentAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.SyncActionValue.TeeClusterAssignmentAction";
+            };
+
+            return TeeClusterAssignmentAction;
+        })();
+
         SyncActionValue.ThreadPinAction = (function() {
 
             function ThreadPinAction(p) {
@@ -127120,12 +140284,19 @@ export const proto = $root.proto = (() => {
             }
 
             UnarchiveChatsSetting.prototype.unarchiveChats = null;
+            UnarchiveChatsSetting.prototype.unarchiveChannels = null;
 
             let $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChats", {
                 get: $util.oneOfGetter($oneOfFields = ["unarchiveChats"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChannels", {
+                get: $util.oneOfGetter($oneOfFields = ["unarchiveChannels"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -127142,6 +140313,8 @@ export const proto = $root.proto = (() => {
                     throw Error("max depth exceeded");
                 if (m.unarchiveChats != null && Object.hasOwnProperty.call(m, "unarchiveChats"))
                     w.uint32(8).bool(m.unarchiveChats);
+                if (m.unarchiveChannels != null && Object.hasOwnProperty.call(m, "unarchiveChannels"))
+                    w.uint32(16).bool(m.unarchiveChannels);
                 return w;
             };
 
@@ -127172,6 +140345,10 @@ export const proto = $root.proto = (() => {
                             m.unarchiveChats = r.bool();
                             break;
                         }
+                    case 2: {
+                            m.unarchiveChannels = r.bool();
+                            break;
+                        }
                     default:
                         r.skipType(t & 7, n);
                         break;
@@ -127198,6 +140375,9 @@ export const proto = $root.proto = (() => {
                 if (d.unarchiveChats != null) {
                     m.unarchiveChats = Boolean(d.unarchiveChats);
                 }
+                if (d.unarchiveChannels != null) {
+                    m.unarchiveChannels = Boolean(d.unarchiveChannels);
+                }
                 return m;
             };
 
@@ -127213,6 +140393,11 @@ export const proto = $root.proto = (() => {
                     d.unarchiveChats = m.unarchiveChats;
                     if (o.oneofs)
                         d._unarchiveChats = "unarchiveChats";
+                }
+                if (m.unarchiveChannels != null && Object.hasOwnProperty.call(m, "unarchiveChannels")) {
+                    d.unarchiveChannels = m.unarchiveChannels;
+                    if (o.oneofs)
+                        d._unarchiveChannels = "unarchiveChannels";
                 }
                 return d;
             };
@@ -134180,6 +147365,8 @@ export const proto = $root.proto = (() => {
         WebMessageInfo.prototype.scheduledMessageMetadata = null;
         WebMessageInfo.prototype.decisionId = null;
         WebMessageInfo.prototype.decisionSources = $util.emptyArray;
+        WebMessageInfo.prototype.eventInviteAdditionalMetadata = null;
+        WebMessageInfo.prototype.groupHistoryLastCountedMessageTimestamp = null;
 
         let $oneOfFields;
 
@@ -134549,6 +147736,18 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WebMessageInfo.prototype, "_eventInviteAdditionalMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["eventInviteAdditionalMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WebMessageInfo.prototype, "_groupHistoryLastCountedMessageTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["groupHistoryLastCountedMessageTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         WebMessageInfo.create = function create(properties) {
             return new WebMessageInfo(properties);
         };
@@ -134726,6 +147925,10 @@ export const proto = $root.proto = (() => {
                 for (var i = 0; i < m.decisionSources.length; ++i)
                     w.uint32(666).string(m.decisionSources[i]);
             }
+            if (m.eventInviteAdditionalMetadata != null && Object.hasOwnProperty.call(m, "eventInviteAdditionalMetadata"))
+                $root.proto.EventInviteAdditionalMetadata.encode(m.eventInviteAdditionalMetadata, w.uint32(674).fork(), q + 1).ldelim();
+            if (m.groupHistoryLastCountedMessageTimestamp != null && Object.hasOwnProperty.call(m, "groupHistoryLastCountedMessageTimestamp"))
+                w.uint32(680).uint64(m.groupHistoryLastCountedMessageTimestamp);
             return w;
         };
 
@@ -135060,6 +148263,14 @@ export const proto = $root.proto = (() => {
                         if (!(m.decisionSources && m.decisionSources.length))
                             m.decisionSources = [];
                         m.decisionSources.push(r.string());
+                        break;
+                    }
+                case 84: {
+                        m.eventInviteAdditionalMetadata = $root.proto.EventInviteAdditionalMetadata.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 85: {
+                        m.groupHistoryLastCountedMessageTimestamp = r.uint64();
                         break;
                     }
                 default:
@@ -136108,9 +149319,161 @@ export const proto = $root.proto = (() => {
             case 240:
                 m.messageStubType = 240;
                 break;
+            case "BIZ_CALLBACK_DISABLED":
+            case 244:
+                m.messageStubType = 244;
+                break;
+            case "BIZ_CALLBACK_ENABLED":
+            case 247:
+                m.messageStubType = 247;
+                break;
             case "EPHEMERAL_CHANGED_FOR_COEX":
             case 248:
                 m.messageStubType = 248;
+                break;
+            case "UGC_BOT_PROFILE_UPDATED":
+            case 249:
+                m.messageStubType = 249;
+                break;
+            case "ORDER_EPHEMERAL_EXEMPTION":
+            case 250:
+                m.messageStubType = 250;
+                break;
+            case "GROUP_DEFAULT_SUB_GROUP_DEMOTE":
+            case 251:
+                m.messageStubType = 251;
+                break;
+            case "BIZ_BUSINESS_BROADCAST_ENTRY_POINT":
+            case 252:
+                m.messageStubType = 252;
+                break;
+            case "BOT_INLINE_TOS_CHAT":
+            case 253:
+                m.messageStubType = 253;
+                break;
+            case "CAMEO_CHAT_CREATED":
+            case 254:
+                m.messageStubType = 254;
+                break;
+            case "SENDER_SIDE_CONTACT_INFO":
+            case 255:
+                m.messageStubType = 255;
+                break;
+            case "CAMEO_TRANSITIONED":
+            case 256:
+                m.messageStubType = 256;
+                break;
+            case "CAMEO_REGISTERED_WITH_NEW_CHAT":
+            case 257:
+                m.messageStubType = 257;
+                break;
+            case "PRIVACY_SYSTEM_MESSAGE":
+            case 258:
+                m.messageStubType = 258;
+                break;
+            case "BIZ_AI_LEARNING_ENABLED_DISCLOSURE":
+            case 259:
+                m.messageStubType = 259;
+                break;
+            case "BIZ_AI_LEARNING_DISABLED_DISCLOSURE":
+            case 260:
+                m.messageStubType = 260;
+                break;
+            case "BIZ_AI_REPLIES_MUTED_HISTORICAL_CHAT":
+            case 261:
+                m.messageStubType = 261;
+                break;
+            case "INVITE_FROM_IG":
+            case 262:
+                m.messageStubType = 262;
+                break;
+            case "GROUP_ADMIN_FIRST_JOIN_VIA_LINK":
+            case 263:
+                m.messageStubType = 263;
+                break;
+            case "GROUP_ADMIN_FLOOD_JOIN_VIA_LINK":
+            case 264:
+                m.messageStubType = 264;
+                break;
+            case "BIZ_AI_REPLIES_MUTED_IRRELEVANT_HISTORICAL_CHAT":
+            case 265:
+                m.messageStubType = 265;
+                break;
+            case "PENDING_INVITE_CREATED":
+            case 266:
+                m.messageStubType = 266;
+                break;
+            case "CAMEO_CHAT_EXPIRED":
+            case 267:
+                m.messageStubType = 267;
+                break;
+            case "GROUP_PUSHNAME_SHARED":
+            case 270:
+                m.messageStubType = 270;
+                break;
+            case "BIZ_POST_SEND_OPT_OUT":
+            case 271:
+                m.messageStubType = 271;
+                break;
+            case "BB_PRO_BROADCAST_CHAT_CARD":
+            case 272:
+                m.messageStubType = 272;
+                break;
+            case "BOT_PROACTIVE_MESSAGE_ENABLED":
+            case 273:
+                m.messageStubType = 273;
+                break;
+            case "BOT_PROACTIVE_MESSAGE_DISABLED":
+            case 274:
+                m.messageStubType = 274;
+                break;
+            case "BOT_PROACTIVE_MESSAGE_FIRST_TIME":
+            case 275:
+                m.messageStubType = 275;
+                break;
+            case "DYNAMIC_AUDIENCE_LIST_CREATE":
+            case 276:
+                m.messageStubType = 276;
+                break;
+            case "DYNAMIC_AUDIENCE_LIST_UPDATE_LINK":
+            case 277:
+                m.messageStubType = 277;
+                break;
+            case "CHAT_WITH_BUSINESS_IN_DIRECTORY":
+            case 283:
+                m.messageStubType = 283;
+                break;
+            case "META_AI_THREAD_CREATED":
+            case 284:
+                m.messageStubType = 284;
+                break;
+            case "META_AI_CONNECTOR_LINKED":
+            case 285:
+                m.messageStubType = 285;
+                break;
+            case "SPLIT_PAYMENT_MARKED_AS_PAID":
+            case 289:
+                m.messageStubType = 289;
+                break;
+            case "POLL_OPTIONS_REMOVED":
+            case 290:
+                m.messageStubType = 290;
+                break;
+            case "POLL_ADDED_OPTION_REMOVED":
+            case 291:
+                m.messageStubType = 291;
+                break;
+            case "POLL_OPTION_ADDED":
+            case 292:
+                m.messageStubType = 292;
+                break;
+            case "GROUP_CUSTOM_REACTIONS":
+            case 293:
+                m.messageStubType = 293;
+                break;
+            case "SCHEDULED_MESSAGE_DELETED":
+            case 294:
+                m.messageStubType = 294;
                 break;
             }
             if (d.clearMedia != null) {
@@ -136447,6 +149810,21 @@ export const proto = $root.proto = (() => {
                 for (var i = 0; i < d.decisionSources.length; ++i) {
                     m.decisionSources[i] = String(d.decisionSources[i]);
                 }
+            }
+            if (d.eventInviteAdditionalMetadata != null) {
+                if (!$util.isObject(d.eventInviteAdditionalMetadata))
+                    throw TypeError(".proto.WebMessageInfo.eventInviteAdditionalMetadata: object expected");
+                m.eventInviteAdditionalMetadata = $root.proto.EventInviteAdditionalMetadata.fromObject(d.eventInviteAdditionalMetadata, n + 1);
+            }
+            if (d.groupHistoryLastCountedMessageTimestamp != null) {
+                if ($util.Long)
+                    m.groupHistoryLastCountedMessageTimestamp = $util.Long.fromValue(d.groupHistoryLastCountedMessageTimestamp, true);
+                else if (typeof d.groupHistoryLastCountedMessageTimestamp === "string")
+                    m.groupHistoryLastCountedMessageTimestamp = parseInt(d.groupHistoryLastCountedMessageTimestamp, 10);
+                else if (typeof d.groupHistoryLastCountedMessageTimestamp === "number")
+                    m.groupHistoryLastCountedMessageTimestamp = d.groupHistoryLastCountedMessageTimestamp;
+                else if (typeof d.groupHistoryLastCountedMessageTimestamp === "object")
+                    m.groupHistoryLastCountedMessageTimestamp = new $util.LongBits(d.groupHistoryLastCountedMessageTimestamp.low >>> 0, d.groupHistoryLastCountedMessageTimestamp.high >>> 0).toNumber(true);
             }
             return m;
         };
@@ -136873,6 +150251,21 @@ export const proto = $root.proto = (() => {
                     d.decisionSources[j] = m.decisionSources[j];
                 }
             }
+            if (m.eventInviteAdditionalMetadata != null && Object.hasOwnProperty.call(m, "eventInviteAdditionalMetadata")) {
+                d.eventInviteAdditionalMetadata = $root.proto.EventInviteAdditionalMetadata.toObject(m.eventInviteAdditionalMetadata, o, q + 1);
+                if (o.oneofs)
+                    d._eventInviteAdditionalMetadata = "eventInviteAdditionalMetadata";
+            }
+            if (m.groupHistoryLastCountedMessageTimestamp != null && Object.hasOwnProperty.call(m, "groupHistoryLastCountedMessageTimestamp")) {
+                if (typeof BigInt !== "undefined" && o.longs === BigInt)
+                    d.groupHistoryLastCountedMessageTimestamp = typeof m.groupHistoryLastCountedMessageTimestamp === "number" ? BigInt(m.groupHistoryLastCountedMessageTimestamp) : $util.Long.fromBits(m.groupHistoryLastCountedMessageTimestamp.low >>> 0, m.groupHistoryLastCountedMessageTimestamp.high >>> 0, true).toBigInt();
+                else if (typeof m.groupHistoryLastCountedMessageTimestamp === "number")
+                    d.groupHistoryLastCountedMessageTimestamp = o.longs === String ? String(m.groupHistoryLastCountedMessageTimestamp) : m.groupHistoryLastCountedMessageTimestamp;
+                else
+                    d.groupHistoryLastCountedMessageTimestamp = o.longs === String ? longToString(m.groupHistoryLastCountedMessageTimestamp, true) : o.longs === Number ? longToNumber(m.groupHistoryLastCountedMessageTimestamp, true) : m.groupHistoryLastCountedMessageTimestamp;
+                if (o.oneofs)
+                    d._groupHistoryLastCountedMessageTimestamp = "groupHistoryLastCountedMessageTimestamp";
+            }
             return d;
         };
 
@@ -137140,7 +150533,45 @@ export const proto = $root.proto = (() => {
             values[valuesById[228] = "IDENTITY_TRUST_REVOKED"] = 228;
             values[valuesById[230] = "CTWA_CONSUMER_DISCLOSURE"] = 230;
             values[valuesById[240] = "CHANGE_ACP2_SETTING"] = 240;
+            values[valuesById[244] = "BIZ_CALLBACK_DISABLED"] = 244;
+            values[valuesById[247] = "BIZ_CALLBACK_ENABLED"] = 247;
             values[valuesById[248] = "EPHEMERAL_CHANGED_FOR_COEX"] = 248;
+            values[valuesById[249] = "UGC_BOT_PROFILE_UPDATED"] = 249;
+            values[valuesById[250] = "ORDER_EPHEMERAL_EXEMPTION"] = 250;
+            values[valuesById[251] = "GROUP_DEFAULT_SUB_GROUP_DEMOTE"] = 251;
+            values[valuesById[252] = "BIZ_BUSINESS_BROADCAST_ENTRY_POINT"] = 252;
+            values[valuesById[253] = "BOT_INLINE_TOS_CHAT"] = 253;
+            values[valuesById[254] = "CAMEO_CHAT_CREATED"] = 254;
+            values[valuesById[255] = "SENDER_SIDE_CONTACT_INFO"] = 255;
+            values[valuesById[256] = "CAMEO_TRANSITIONED"] = 256;
+            values[valuesById[257] = "CAMEO_REGISTERED_WITH_NEW_CHAT"] = 257;
+            values[valuesById[258] = "PRIVACY_SYSTEM_MESSAGE"] = 258;
+            values[valuesById[259] = "BIZ_AI_LEARNING_ENABLED_DISCLOSURE"] = 259;
+            values[valuesById[260] = "BIZ_AI_LEARNING_DISABLED_DISCLOSURE"] = 260;
+            values[valuesById[261] = "BIZ_AI_REPLIES_MUTED_HISTORICAL_CHAT"] = 261;
+            values[valuesById[262] = "INVITE_FROM_IG"] = 262;
+            values[valuesById[263] = "GROUP_ADMIN_FIRST_JOIN_VIA_LINK"] = 263;
+            values[valuesById[264] = "GROUP_ADMIN_FLOOD_JOIN_VIA_LINK"] = 264;
+            values[valuesById[265] = "BIZ_AI_REPLIES_MUTED_IRRELEVANT_HISTORICAL_CHAT"] = 265;
+            values[valuesById[266] = "PENDING_INVITE_CREATED"] = 266;
+            values[valuesById[267] = "CAMEO_CHAT_EXPIRED"] = 267;
+            values[valuesById[270] = "GROUP_PUSHNAME_SHARED"] = 270;
+            values[valuesById[271] = "BIZ_POST_SEND_OPT_OUT"] = 271;
+            values[valuesById[272] = "BB_PRO_BROADCAST_CHAT_CARD"] = 272;
+            values[valuesById[273] = "BOT_PROACTIVE_MESSAGE_ENABLED"] = 273;
+            values[valuesById[274] = "BOT_PROACTIVE_MESSAGE_DISABLED"] = 274;
+            values[valuesById[275] = "BOT_PROACTIVE_MESSAGE_FIRST_TIME"] = 275;
+            values[valuesById[276] = "DYNAMIC_AUDIENCE_LIST_CREATE"] = 276;
+            values[valuesById[277] = "DYNAMIC_AUDIENCE_LIST_UPDATE_LINK"] = 277;
+            values[valuesById[283] = "CHAT_WITH_BUSINESS_IN_DIRECTORY"] = 283;
+            values[valuesById[284] = "META_AI_THREAD_CREATED"] = 284;
+            values[valuesById[285] = "META_AI_CONNECTOR_LINKED"] = 285;
+            values[valuesById[289] = "SPLIT_PAYMENT_MARKED_AS_PAID"] = 289;
+            values[valuesById[290] = "POLL_OPTIONS_REMOVED"] = 290;
+            values[valuesById[291] = "POLL_ADDED_OPTION_REMOVED"] = 291;
+            values[valuesById[292] = "POLL_OPTION_ADDED"] = 292;
+            values[valuesById[293] = "GROUP_CUSTOM_REACTIONS"] = 293;
+            values[valuesById[294] = "SCHEDULED_MESSAGE_DELETED"] = 294;
             return values;
         })();
 
